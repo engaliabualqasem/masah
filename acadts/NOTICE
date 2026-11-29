@@ -1,0 +1,4 @@
+acad-ts (@node-projects/acad-ts) v3.10.0, MIT licence, used only to WRITE .dwg files when the user taps the experimental "save DWG" button.
+Copyright (c) 2026 Jochen Kuhner. Portions Copyright (c) 2021 Albert Domenech (ACadSharp, MIT). Full licence text: LICENSE-acad-ts-MIT in this folder.
+The file acad-ts.min.js is the unmodified published bundle dist/index-min.js of that package.
+"DWG" and "AutoCAD" name a file format and a product of Autodesk; this app is not affiliated with or certified by Autodesk.

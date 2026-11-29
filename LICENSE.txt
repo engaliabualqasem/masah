@@ -4,5 +4,8 @@ Anyone may use this app free of charge.
 Copying the source, changing it, selling it or republishing it as your own requires the owner's written permission.
 The app is provided as is, without warranty. Results depend on the measurements the user types in and must be checked before any legal or construction use.
 
-Third-party code: none. No libraries, fonts or CDNs are used.
+Third-party code (shipped unmodified, no CDNs):
+- cadkit-wasm 0.5.4 (MIT OR Apache-2.0) in cadkit/ - reads DXF/DWG. See cadkit/NOTICE, LICENSE-MIT, LICENSE-APACHE, THIRD-PARTY-NOTICES.txt.
+- acad-ts 3.10.0 (MIT) in acadts/ - writes DWG. It includes code ported from ACadSharp (MIT, (c) Albert Domenech). See acadts/NOTICE and LICENSE-acad-ts-MIT.
+No fonts or CDNs are used.
 Sokkia is a trademark of its owner. This app has no affiliation with Sokkia.

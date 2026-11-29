@@ -1,4 +1,4 @@
-const CACHE='masah-87627ce902';
+const CACHE='masah-39db78e55a';
 const FILES=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/owner.jpg'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k.startsWith('masah-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
