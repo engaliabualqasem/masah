@@ -7,8 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="مساح">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>مساح | حاسبة المساحة الهندسية</title>
 <style>
@@ -127,6 +127,45 @@
   .edu .ex b.k{color:#92400E;}
   .edu ol{padding-inline-start:20px; margin:6px 0;} .edu li{margin:6px 0; line-height:1.7; font-size:14.5px;}
   .edu .src{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.6; direction:ltr; text-align:left;}
+  .cp-deg{font-size:44px;font-weight:800;color:#0f766e;line-height:1.1;direction:ltr}
+  .cp-word{font-size:22px;font-weight:700;color:#0f172a;margin-bottom:8px}
+  .cp-msg{font-size:14px;color:#b45309;margin:8px 0;min-height:18px}
+  .sk-files{display:flex;gap:6px;align-items:center;margin-bottom:4px}
+  .sk-files select{flex:1;min-width:0;padding:9px;border:1px solid #CBD5E1;border-radius:10px;font-size:15px;font-family:inherit;background:#fff}
+  .sk-files .btn{width:auto;margin:0;padding:9px 10px;font-size:14px;white-space:nowrap}
+  .sk-saved{font-size:13px;color:#0f766e;min-height:18px;margin-bottom:8px}.sk-saved.bad{color:#b91c1c;font-weight:700}
+  #sk-title{padding:10px;border:1px solid #CBD5E1;border-radius:10px;font-size:16px;font-family:inherit}
+  .sk-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+  .sk-modes button{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:2px solid #CBD5E1;border-radius:10px;padding:6px 2px;font-size:13px;color:#334155;font-family:inherit}
+  .sk-modes button.on{border-color:#0f766e;background:#ecfdf5;color:#0f766e;font-weight:700}
+  .sk-tools{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+  .sk-colors button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #CBD5E1;margin-inline-end:6px}
+  .sk-colors button.on{box-shadow:0 0 0 3px #0f766e}
+  .sk-widths button{width:44px;height:30px;background:#fff;border:2px solid #CBD5E1;border-radius:8px;margin-inline-end:4px;padding:0 6px}
+  .sk-widths button.on{border-color:#0f766e}.sk-widths i{display:block;background:#0f172a;border-radius:3px}
+  .sk-ic{width:40px;height:34px;background:#fff;border:2px solid #CBD5E1;border-radius:8px;color:#334155;padding:0;display:flex;align-items:center;justify-content:center}
+  .sk-ic:first-of-type{margin-inline-start:auto}
+  .sk-cap{font-size:13px;color:#475569;min-height:18px;margin:2px 0 6px}
+  .sk-bar{display:flex;gap:6px;align-items:center;background:#fffbeb;border:1px solid #f59e0b;border-radius:10px;padding:6px 8px;margin-bottom:6px}
+  .sk-bar{flex-wrap:wrap}.sk-dim{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px dashed #f59e0b;padding-top:6px}.sk-dim span{flex-basis:100%;font-size:13px;color:#92400e}.sk-dim input{flex:1;min-width:0;padding:8px;font-size:16px;border:1px solid #CBD5E1;border-radius:8px}.sk-dim small{flex-basis:100%;font-size:12px;color:#92400e}
+  .sk-bar[hidden]{display:none}.sk-bar input{flex:1;min-width:0;padding:8px;font-size:18px;border:1px solid #CBD5E1;border-radius:8px}
+  .sk-bar .btn{padding:8px 14px;width:auto;margin:0}
+  #sk-canvas{width:100%;aspect-ratio:4/5;background:#fff;border:2px solid #CBD5E1;border-radius:10px;touch-action:none;display:block;-webkit-user-select:none;user-select:none}
+  #sk-img{display:none;width:100%}
+  .sk-share{display:flex;gap:8px;margin-top:10px}.sk-share .btn{flex:1;margin:0}
+  #sd-print img{width:100%;max-height:250mm;width:auto;max-width:100%;display:block;margin:0 auto}
+  @media print{ #tool-sides.printing .card{display:none !important} #tool-sides.printing #sd-print{display:block !important} #tool-sketch #sk-canvas,#tool-sketch .sk-ui{display:none !important} #tool-sketch #sk-img{display:block !important;border:1px solid #999;width:auto;max-width:100%;max-height:210mm;margin:0 auto} #tool-sketch .card{border:none} }
+  .sd-pick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+  .sd-pick button{background:#fff;border:2px solid #CBD5E1;border-radius:10px;padding:4px 2px 3px;font-size:11px;color:#334155;font-family:inherit}
+  .sd-pick button.on{border-color:#0F766E;background:#F0FDFA;color:#0F766E;font-weight:700}
+  .sd-pick svg{width:100%;height:44px;display:block}
+  .sd-part{display:flex;align-items:center;gap:8px;border-bottom:1px solid #E2E8F0;padding:7px 2px;font-size:14px}
+  .sd-part b{flex:1}
+  .sd-part button{border:0;background:#FEE2E2;color:#991B1B;border-radius:8px;width:28px;height:28px;font-size:15px}
+  .sd-cap{font-size:13px;color:#475569;text-align:center;min-height:1.4em}
+  .legend{background:#F0FDFA;border:1px solid #99F6E4;border-radius:10px;padding:8px 10px;margin:10px 0;font-size:13px;line-height:1.8}
+  .legend b{display:block;color:#0F766E}
+  .gtab{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}.gtab th,.gtab td{border-bottom:1px solid #E2E8F0;padding:5px 4px;text-align:start}
   .edu .warn{background:#FEF2F2; border:1px solid #FCA5A5; color:#7F1D1D; border-radius:10px; padding:8px 10px; font-size:13px; margin:8px 0; line-height:1.7;}
   .edu .nv{background:#EFF6FF; border:1px solid #BFDBFE; color:#1E3A8A; border-radius:10px; padding:8px 10px; font-size:13px; margin:8px 0; line-height:1.7;}
   .edu .dev{direction:ltr; unicode-bidi:isolate; font-family:ui-monospace,Menlo,Consolas,monospace; background:#E2E8F0; border-radius:5px; padding:0 4px; font-size:13px; white-space:nowrap;}
@@ -146,6 +185,7 @@
   .edu .devp .sk span.hl,.edu .devp .hk span.hl{background:#F59E0B; border-color:#B45309; font-weight:800;}
   .edu .devp .hk{display:flex; justify-content:center; gap:8px; margin-top:6px;} .edu .devp .hk span{background:#CBD5E1; border:1.5px solid #64748B; border-radius:6px; padding:3px 12px; font-size:11.5px; font-family:ui-monospace,Menlo,Consolas,monospace;}
   .edu .devp .cap{direction:rtl; font-size:10.5px; color:#475569; text-align:center; margin-top:5px; line-height:1.5;} html[lang=en] .edu .devp .cap{direction:ltr;}
+  .edu .devp svg.lcd{width:100%;max-width:340px;display:block;margin:6px auto 2px}
   .edu .devp .nv{margin-top:6px;font-size:11px;font-weight:700;text-align:center;color:#92400E;}
   .edu .devp.unv .scr{background:#FEF3C7; border-style:dashed; color:#78350F;}
   .edu .obj{background:#F0FDF4; border-inline-start:4px solid #16A34A; border-radius:8px; padding:8px 10px; margin:6px 0; font-size:14px; line-height:1.7;}
@@ -165,7 +205,7 @@
   </svg>
   <div>
     <h1>مساح</h1>
-    <div id="owner-hdr" class="owner"><img class="avatar" alt="" width="36" height="36" src="owner.jpg"><span class="names"><b id="owner-ar" data-keep>م. علي ابو القاسم</b><span id="owner-en" dir="ltr">Eng. Ali Abu Al-Qasim</span></span></div>
+    <div id="owner-hdr" class="owner"><img class="avatar" alt="" width="36" height="36" src="icons/owner.jpg"><span class="names"><b id="owner-ar" data-keep>م. علي ابو القاسم</b><span id="owner-en" dir="ltr">Eng. Ali Abu Al-Qasim</span></span></div>
     <p>حاسبة المساحة الهندسية — الحسابات تتم على جهازك، وتعمل بدون إنترنت بعد أول فتح</p>
   </div>
   <div class="lang-wrap">
@@ -233,6 +273,46 @@
       </div>
       <svg id="plot" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet"></svg>
     </div>
+  </section>
+
+  <!-- ============ SIDES + DIAGONAL AREA ============ -->
+  <section class="tool" id="tool-sides">
+    <div class="card">
+      <h2>المساحة من الأضلاع والوتر</h2>
+      <div class="sd-pick" id="sd-pick" role="group"></div>
+      <div class="sd-cap" id="sd-cap"></div>
+      <svg id="sd-svg" viewBox="0 0 400 310" preserveAspectRatio="xMidYMid meet" style="width:100%;margin:6px 0"></svg>
+      <label id="sd-dir-l">اتجاه AB</label>
+      <select id="sd-dir"><option value="0">شمال</option><option value="45">شمال شرق</option><option value="90">شرق</option><option value="135">جنوب شرق</option><option value="180">جنوب</option><option value="225">جنوب غرب</option><option value="270">غرب</option><option value="315">شمال غرب</option></select>
+      <div id="sd-fields"></div>
+      <button class="btn" id="sd-calc">احسب المساحة</button>
+      <div class="err" id="sd-err"></div>
+      <div class="result" id="sd-result">
+        <div class="big" id="sd-m2"></div>
+        <div class="line" id="sd-egy"></div>
+        <div class="sub" id="sd-note"></div>
+      </div>
+      <div id="sd-warn"></div>
+      <button class="btn accent" id="sd-add" style="display:none">+ أضف للمجموع</button>
+    </div>
+    <div class="card" id="sd-tot-card">
+      <h2 id="sd-tot-h">مجموع الأجزاء</h2>
+      <svg id="sd-split" viewBox="0 0 200 70" style="width:100%;max-width:240px;display:block;margin:2px auto"><polygon points="10,60 20,10 100,8 100,60" fill="#0F766E22" stroke="#0F766E" stroke-width="2"/><polygon points="100,8 190,16 180,62 100,60" fill="#B4530922" stroke="#B45309" stroke-width="2"/><text x="55" y="38" font-size="18" font-weight="800" text-anchor="middle" fill="#0F766E">1</text><text x="143" y="42" font-size="18" font-weight="800" text-anchor="middle" fill="#B45309">2</text></svg>
+      <div class="sd-cap" id="sd-tot-cap"></div>
+      <div id="sd-parts-list"></div>
+      <div class="result" id="sd-total">
+        <div class="big" id="sd-tot-m2"></div>
+        <div class="line" id="sd-tot-egy"></div>
+        <div class="sub" id="sd-tot-warn"></div>
+      </div>
+      <button class="btn small" id="sd-clear" style="display:none">امسح الكل</button>
+    </div>
+    <div class="card" id="sd-rep" style="display:none">
+      <h2 id="sd-rep-h">تقرير</h2>
+      <div class="sk-share"><button class="btn" id="sd-share" type="button">شارك PDF</button><button class="btn ghost" id="sd-pdf" type="button">احفظ PDF</button><button class="btn ghost" id="sd-dxf" type="button">حفظ DXF</button></div>
+      <div class="sd-cap" id="sd-rep-msg"></div>
+    </div>
+    <div id="sd-print" style="display:none"><img id="sd-pimg" alt=""></div>
   </section>
 
   <!-- ============ FORWARD (COGO) ============ -->
@@ -339,6 +419,42 @@
   </section>
 
   <!-- ============ UNITS ============ -->
+  <section class="tool" id="tool-compass">
+    <div class="card" style="text-align:center">
+      <h2>البوصلة</h2>
+      <svg id="cp-svg" viewBox="0 0 320 320" style="width:100%;max-width:340px;margin:6px auto;display:block"></svg>
+      <div class="cp-deg" id="cp-deg">--</div>
+      <div class="cp-word" id="cp-word"> </div>
+      <button class="btn" id="cp-on" type="button">شغّل البوصلة</button>
+      <div class="cp-msg" id="cp-msg"></div>
+      <p class="hint">تقريبية، وبتشاور على الشمال المغناطيسي. مش للشغل الدقيق. امسك الموبايل أفقي وبعيد عن الحديد.</p>
+    </div>
+  </section>
+  <section class="tool" id="tool-sketch">
+    <div class="card">
+      <h2>رسم بالقلم</h2>
+      <div class="sk-files sk-ui"><select id="sk-list" aria-label="رسوماتي"></select><button type="button" class="btn ghost" id="sk-new">+ رسم جديد</button><button type="button" class="btn ghost" id="sk-del">حذف</button></div>
+      <div class="sk-saved sk-ui" id="sk-saved"></div>
+      <input type="text" id="sk-title" class="sk-ui" placeholder="اسم الرسم، مثلًا: الشقة" maxlength="60" style="width:100%;margin-bottom:8px">
+      <div class="sk-modes sk-ui" id="sk-modes" role="group">
+        <button type="button" data-m="pen" class="on"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z"/></svg><span>قلم</span></button>
+        <button type="button" data-m="line"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 L20 6"/><path d="M4 14 L4 22 M20 2 L20 10"/></svg><span>خط بطول</span></button>
+        <button type="button" data-m="txt"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6 L19 6 M12 6 L12 20"/></svg><span>اسم</span></button>
+      </div>
+      <div class="sk-tools sk-ui">
+        <span class="sk-colors" id="sk-colors"><button type="button" data-c="#0f172a" style="background:#0f172a" class="on" aria-label="أسود"></button><button type="button" data-c="#dc2626" style="background:#dc2626" aria-label="أحمر"></button><button type="button" data-c="#2563eb" style="background:#2563eb" aria-label="أزرق"></button></span>
+        <span class="sk-widths" id="sk-widths"><button type="button" data-w="5" class="on" aria-label="رفيع"><i style="height:2px"></i></button><button type="button" data-w="10" aria-label="سميك"><i style="height:6px"></i></button></span>
+        <button type="button" id="sk-undo" class="sk-ic" aria-label="تراجع"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 L4 12 L9 17"/><path d="M4 12 L15 12 C18 12 20 14 20 17"/></svg></button>
+        <button type="button" id="sk-clear" class="sk-ic" aria-label="مسح الكل"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7 L19 7 M9 7 L9 4 L15 4 L15 7 M7 7 L8 20 L16 20 L17 7"/></svg></button>
+      </div>
+      <div class="sk-cap sk-ui" id="sk-cap"></div>
+      <div class="sk-bar sk-ui" id="sk-bar" hidden><span id="sk-bar-l"></span><input id="sk-bar-i" type="text" inputmode="decimal"><button type="button" class="btn" id="sk-bar-ok">✓</button><button type="button" class="btn ghost" id="sk-bar-no">✕</button><div class="sk-dim" id="sk-bar-dim"><span>مساحة الغرفة (اختياري)</span><input id="sk-bar-a" type="text" inputmode="decimal" placeholder="الطول (م)"><b>×</b><input id="sk-bar-b" type="text" inputmode="decimal" placeholder="العرض (م)"><small>للغرفة المستطيلة فقط. غير مستطيلة؟ استخدم شاشة «المساحة من الأضلاع».</small></div></div>
+      <canvas id="sk-canvas" width="2000" height="2500"></canvas>
+      <img id="sk-img" alt="">
+      <div class="sk-ui sk-share"><button class="btn" id="sk-share" type="button">شارك PDF</button><button class="btn ghost" id="sk-pdf" type="button">احفظ PDF</button><button class="btn ghost" id="sk-dxf" type="button">حفظ DXF</button></div>
+      <p class="hint sk-ui">في نافذة الطباعة اختار «حفظ في الملفات» أو شارك كـ PDF.</p>
+    </div>
+  </section>
   <section class="tool" id="tool-units">
     <div class="card">
       <h2>تحويل وحدات المساحة</h2>
@@ -678,7 +794,7 @@
 
 <script>
 /* ---------- الواجهة ثنائية اللغة: العربية/English (ترجمة العرض فقط، لا تمس الحسابات) ---------- */
-const I18N_EN = {"،":",","، أو ارفع ملف":", or upload a file","، أو بين":", or between","، اختياري للقفل الزاوي":", optional for angular closure","، دقة الهاتف عادة":", phone accuracy is usually","، قارنه بحساب يدوي قبل الاعتماد":", compare it with a hand calculation before relying on it","، والعكس":", and vice versa","، وتم اختبار مطابقته لصيغة ملفك نفسه":", and its match to your file's own format was tested","، وسيحوّلها التطبيق إلى إحداثيات جغرافية ويرشدك إليها من موقعك الحالي":", and the app converts them to geographic coordinates and guides you to it from your current location","، وليس بديلًا عن جهاز التوتال ستيشن":", and it is not a substitute for the total station","آيفون":"iPhone","أحمر":"Red","أدخل":"Enter","أدخل إحداثيات البداية وسمت أول ضلع":"Enter the start coordinates and the azimuth of the first side","أدخل إحداثيات النقطة كما في ملف الجهاز":"Enter the point coordinates as they appear in the instrument file","أدخل إحداثيات نقطة النهاية المعلومة":"Enter the coordinates of the known end point","أدخل القراءة الأمامية على نقطة التغيير ثم الخلفية الجديدة":"Enter the foresight reading on the change point, then the new backsight","أدخل المحطات بالترتيب":"Enter the stations in order","القراءة المطلوبة = منسوب سطح الميزان (HI) − المنسوب المطلوب. أدخل المنسوب التصميمي لتحصل على القراءة المطلوبة، ثم أدخل قراءتك الفعلية لتحصل على الحفر":"Enter the design level to get the required reading, then your actual reading to get the cut","أدخل المنسوب المخطط":"Enter the planned level","أدخل النقاط بالترتيب حول محيط القطعة":"Enter the points in order around the plot boundary","أدخل شرق":"Enter easting","أدخل قراءة واحدة على الأقل":"Enter at least one reading","أدخل منسوب المكتب المعلوم وقراءتك الخلفية عليه لحساب منسوب الأداة":"Enter the known benchmark level and your backsight on it to compute the instrument height","أدخل منسوب المكتب والقراءة الخلفية":"Enter the benchmark level and the backsight","أدخل منسوب نقطة البداية":"Enter the start point level","أزرق":"Blue","أسطر غير مفهومة في السطح الأول":"Unreadable lines in the first surface","أسطر غير مفهومة في السطح الثاني":"Unreadable lines in the second surface","أضف النقاط المعدلة إلى الجوب":"Add the adjusted points to the job","أضيفت":"Added","أعلى":"High","أفضل دقة":"Best accuracy","أقطار مختارة":"Selected diagonals","أقل من":"Less than","أكر":"Acre","أكمل إحداثيات كل النقاط أولاً":"Complete the coordinates of all points first","أكمل الزاوية عند المحطة":"Complete the angle at the station","أكمل المسافة من المحطة":"Complete the distance from the station","أكمل كل الحقول":"Fill in all fields","أكمل معاملات الشبكة المخصصة":"Complete the custom grid parameters","أمامية":"Forward","أمثلة":"Examples","أهداف التوقيع":"Setting-out targets","أو":"or","أو امشِ بضع خطوات":"or walk a few steps","أو شمال":"or north","أولاً":"first","إحداثيات الشبكة":"Grid coordinates","إزاحة شرق":"False easting","إزاحة شمال":"False northing","إسقاط محلي":"Local projection","إضافة صف":"Add row","إضافة محطة":"Add station","إضافة نقطة":"Add point","إضافة نقطة من":"Add a point from","إضافة هدف":"Add target","إلى":"to","إلى خط العرض والطول بالدرجات العشرية و":"to latitude and longitude in decimal degrees and ","إما مقابل":"either against","إن لم يظهر اتجاه البوصلة":"If the compass direction does not show","إيقاف":"Stop","ابدأ الإرشاد":"Start guidance","اتجاه الزوايا":"Angle direction","اتجاه هاتفك":"Your phone heading","اتجاه ومسافة":"Direction & distance","احسب":"Calculate","احسب التقفيل":"Compute closure","احسب الكميات":"Calculate quantities","احسب المساحة":"Calculate area","احسب المناسيب":"Calculate levels","احسب النقطة الجديدة":"Calculate the new point","احسب منسوب الأداة":"Calculate instrument height","اختار نقطتين غير متجاورتين واضغط":"Pick two non-adjacent points and tap","اختياري":"optional","اختياري لقفل المنسوب":"optional, for level closure","اختياري، لحساب خطأ القفل":"optional, to compute the closure error","استهداف":"Navigate","استهداف نقطة من ملف":"Target a point from an SDR file","استيراد ملف":"Import file","اسم":"Name","اسم الجوب":"Job name","اضغط":"Tap","اكتمل المتوسط":"Averaging complete","الأداة مناسبة":"The tool is suitable","الأرض":"Ground","الأضلاع":"Sides","الأقطار":"Diagonals","الإجمالي":"Total","الإحداثيات المعدلة":"Adjusted coordinates","الإدخال يقبل عشري مثل":"Input accepts decimal like","الإرشاد الحي في الموقع":"Live guidance on site","الإهليج":"Ellipsoid","الاتجاه":"Direction","الازيموث":"Azimuth","البداية":"Start","البنفسجي الممتد":"Extended Purple","التحويل من":"The conversion from","التصميمي":"Design","التوزيع بوديتش التقريبي وليس مربعات صغرى":"Bowditch distribution is approximate, not least squares","الجديد":"New","الحجوم بدون معامل انتفاش":"Volumes exclude a swell factor","الحزام الأحمر":"Red Belt","الحزام الأزرق":"Blue Belt","الحزام البنفسجي":"Purple Belt","الحساب على مثلثات تصل نقاطك مباشرة، فيعتمد على كفاية النقاط وتوزيعها":"The calculation is on triangles that connect your points directly, so it depends on how many points you have and how they are spread","الحسابات تتم على جهازك، وتعمل بدون إنترنت بعد أول فتح":"Calculations run on your device, and it works without internet after the first open","الحفر":"Cut","الخريطة":"Map","الخطأ الخطي":"Linear error","الدقة":"Precision","الدقة الآن":"Precision now","الذهاب والعودة داخل الأداة متسق على مستوى المليمتر، لكن هذا لا يعني دقة":"The round trip inside the tool is consistent at millimetre level, but that does not mean an accuracy of","الردم":"Fill","الزاوية":"Angle","الزاوية المقاسة عند كل محطة":"The angle measured at each station","الزوايا استُخدمت كما رُصدت":"Angles were used as observed","السطح الثاني يحتاج":"The second surface needs","السطح بعد الحفر":"Surface after excavation","السطح قبل الحفر":"Surface before excavation","السطح يحتاج":"The surface needs","السمت":"Azimuth","السمت يجب أن يكون بين":"The azimuth must be between","الشبكة":"Grid","الشبكة المخصصة لا تطبّق تحويل مرجع":"A custom grid does not apply a datum shift","الشمال":"North","الصافي":"Net","الضلع":"Side","الطبيعة":"Ground","الطول":"Length","العرض شمال":"Latitude is north","الغلاف المحدب للنقاط":"The convex hull of the points","القراءة الخلفية":"Backsight reading","القطر":"Diagonal","القيمة":"Value","المتصفح لا يدعم":"The browser does not support","المحطة":"Station","المحيط":"Perimeter","المخطط":"Planned","المرصود عند العودة للبداية":"Observed on returning to the start","المساحة":"Area","المساحة من الإحداثيات":"Area from coordinates","المسافة":"Distance","المسافة للهدف":"Distance to target","المسافة م":"Distance m","المسافة والسمت بين نقطتين":"Distance and azimuth between two points","المضلع يتقاطع ذاتيًا بين الضلع":"The polygon self-intersects between side","المعدل":"Adjusted","المغلق يحتاج":"A closed traverse needs","المقدار":"Magnitude","المنسوب":"Level","المنسوب المخطط":"Planned level","المنسوب المخطط يُقاس عند أول نقطة في القائمة؛ والميل يتغير منه بمعدل":"The planned level is measured at the first point in the list; the slope changes from it at a rate of","المنسوب المعلوم لنقطة النهاية":"Known level of the end point","الموجب":"positive","الميزان":"Leveling","المُصدَّر بنفس تخطيط ملف جهازك":"Exported in the same layout as your instrument file","النتيجة":"Result","النتيجة خارج النطاق":"Result out of range","النتيجة خارج نطاق مصر التقريبي، تأكد من اختيار الحزام الصحيح وترتيب":"The result is outside the approximate Egypt range, check the selected belt and the E/N order","النقاط تُضاف بإحداثيات المضلع كما أدخلتها":"Points are added with the traverse coordinates as you entered them","النقاط محفوظة على جهازك فقط":"Points are saved on your device only","النقطة":"Point","النقطة خارج نطاق مصر التقريبي":"The point is outside the approximate Egypt range","النهاية المعلومة":"Known end","الهاتف":"Phone","الهاتف عادة":"Phone is usually","الهدف":"Target","الوتر بين نقطتين غير متجاورتين":"The chord between two non-adjacent points","الوحدات":"Units","الوضع":"Mode","انتشار القراءات حتى":"Reading spread up to","انضغاط":"compaction","بالدرجات العشرية":"in decimal degrees","بالدرجات من الشمال مع عقارب الساعة":"in degrees from north, clockwise","بالمتر":"in metres","بدء التسجيل":"Start recording","بدون خطأ خطي":"No linear error","بدون قفل زاوي":"No angular closure","بصراحة":"honestly","بعد نقطة تغيير عند منسوب":"After a change point at level","بناء جوب نقاط":"Build a point job","بوديتش":"Bowditch","بين نقطتين":"Between two points","توقيع":"Set out","توقيع منسوب بالقامة":"Set out a level with a staff","تحويل وإرشاد":"Convert and guide","تحويل وتوقيع الهدف":"Convert and set target","تحويل وحدات المساحة":"Area unit converter","تسجيل":"Record","تسجيل نقطة من":"Record a point from","تصدير":"Export","تعذر التحويل لهذه القيم":"Could not convert these values","تعذر تحديد الموقع":"Could not get location","تعذر تفعيل البوصلة":"Could not enable the compass","تفعيل البوصلة":"Enable compass","تقريبية":"approximate","تقفيل تام":"Perfect closure","تقفيل مضلع":"Traverse closure","تم تجاهل":"ignored","تنبيه":"Note","توزيع الخطأ بطريقة بوديتش":"Error distribution by the Bowditch method","توزيع تقريبي شائع، وليس مربعات صغرى":"Common approximate distribution, not least squares","ثانية":"seconds","ثبّت الهدف أولاً بزر التحويل بالأعلى":"Set the target first with the convert button above","ثبّت الهدف بزر التحويل أولاً":"Set the target first with the convert button","ثواني":"seconds","ثوانٍ":"seconds","جديد":"new","جديدة":"new","جمع القراءات":"Collect readings","جنوب":"South","جنوب والطول شرق":"south and longitude is east","حاسبة المساحة الهندسية":"Engineering survey calculator","حدود":"Limits","حدود التحويل الرسمي نفسه":"the limits of the official transformation itself","حدود الدقة":"Accuracy limits","حدود الدقة بصدق":"Accuracy limits, honestly","حدود المنطقة":"Boundary of the area","حذف":"Delete","حرف الاتجاه":"Direction letter","حرّك الهاتف على شكل":"Move the phone in a figure of","حساب إحداثيات من اتجاه ومسافة":"Compute coordinates from direction and distance","حساب الكميات":"Quantities calculation","حفر":"Cut","حفظ النقطة في الجوب":"Save the point to the job","حوالي":"about","حوّل إلى":"Convert to","حوّل إلى درجات":"Convert to degrees","خط الطول":"Longitude","خط العرض":"Latitude","خط العرض يجب":"Latitude must be","خط طول الأصل":"Origin longitude","خط عرض الأصل":"Origin latitude","خطأ القفل":"Closure error","خطأ القفل الزاوي":"Angular closure error","خطأ قفل المنسوب":"Level closure error","درجات":"degrees","دقائق":"minutes","دقة":"accuracy","دقة التحويل من مرجع":"The conversion accuracy from the datum","دقتها أقل من الأحزمة المعروفة":"its accuracy is lower than the known belts","راجع القراءات أو وزّع الخطأ":"Check the readings or distribute the error","راجع المدخلات":"Check the inputs","راجع النظام المختار والإحداثيات":"Check the selected system and the coordinates","راجع ترتيب النقاط؛ المساحة والأطوال قد لا تكون صحيحة":"Check the point order; the area and lengths may be wrong","ردم":"Fill","رقم النقطة":"Point number","زوايا":"angles","زيادة حفر يُرحَّل":"surplus cut to haul away","سجلات":"records","سجّل أول نقطة أو استورد ملف":"Record the first point or import a file","سطحان":"Two surfaces","سطحين":"two surfaces","سلسلة":"chain","سم":"cm","سمت أول ضلع":"Azimuth of first side","سمت الختام عند النهاية":"Closing azimuth at the end","سمت الختام يتطلب زاوية مقاسة عند محطة النهاية":"The closing azimuth needs a measured angle at the end station","سهم":"sahm","شبكة الإحداثيات للحفظ":"Grid for saving","شبكة مخصصة":"Custom grid","شرق":"East","شرق الأولى":"East of the first","شرق الثانية":"East of the second","شرقها":"easting","شمال":"North","شمال الأولى":"North of the first","شمال الثانية":"North of the second","شمال النقطة المعلومة":"North of the known point","صف نقطة التغيير يحمل":"The change point row holds","صيغة الزاوية غير مفهومة":"Angle format not understood","طبيعة قبل وبعد":"Ground before and after","طبيعة مقابل منسوب مخطط":"Ground against planned level","طريقة منسوب الأداة":"Instrument height method","عجز يحتاج توريد ردم":"shortfall, fill must be imported","عشري أو":"decimal or","عكس عقارب الساعة":"counterclockwise","على مكتب أو نقطة مفقودة ثم التحقق بالجهاز، وليست للتوقيع الدقيق":"on an office or lost point, then verify with the instrument, and it is not for precise setting out","على نقطة التغيير":"on the change point","عند":"at","عند نقل الجهاز":"When moving the instrument","غرب":"West","غير متطابق":"Mismatch","فتح في خرائط":"Open in maps","فحص حسابي":"Arithmetic check","فدان":"Feddan","فدان إنجليزي":"English acre","فرق المناسيب":"Level difference","فقط مسافة آخر محطة تُترك فارغة":"only the last station distance is left empty","في الاتجاهين":"in both directions","في المضلع المفتوح اترك مسافة المحطة الأخيرة فارغة":"In an open traverse leave the last station distance empty","في المفتوح":"In an open traverse","في الملف":"In the file","قبل وبعد الحفر":"Before and after excavation","قد لا تكون على شبكة الجوب المختارة":"may not be on the selected job grid","قراءة":"Reading","قراءة أمامية":"Foresight reading","قراءة خلفية":"Backsight reading","قراءة خلفية،":"Backsight reading,","قراءة فعلية":"Actual reading","قراءة مطلوبة":"Required reading","قطر":"Diagonal","قيراط":"Qirat","كأرقام":"as numbers","كل الأقطار":"All diagonals","كل سطر نقطة":"Each line is a point","كميات":"Quantities","كود":"Code","لا أقطار":"No diagonals","لا توجد منطقة مشتركة بين السطحين":"There is no common area between the two surfaces","لا نقاط بعد":"No points after","لا يرى ما بين النقاط ولا الأسطح الرأسية":"it does not see between points or vertical surfaces","لكل متر":"per metre","لكل هدف":"For each target","لكنه لم يُختبَر بعد بالاستيراد الفعلي في الجهاز أو برامجه":"but it has not yet been tested by actually importing into the instrument or its software","للعثور":"to find","لم تصل أي قراءة":"No reading arrived","لم يُدخل سمت ختام":"No closing azimuth entered","لم يُسمح بالوصول للبوصلة":"Compass access was not allowed","لم يُعثر على سجلات":"No records found","لنقطة التغيير":"for the change point","م":"m","م على محيط":"m on a perimeter of","متر":"metre","متر مربع":"Square metre","متر وليست مساحية":"metre and not a survey area","متر، وتحويل مرجع":"metres, and the datum transformation","متطابق":"Match","متوسط قراءات":"Average of readings","مثال":"Example","مثل":"like","مثل مكتب أو نقطة كنترول ضاعت في الموقع":"like a benchmark or control point lost on site","مثلث خارج المنطقة المشتركة":"triangles outside the common area","مجموع":"Sum","محطات على الأقل والمفتوح محطتين":"stations at least, and an open traverse two stations","محول الحزام":"Belt converter","مخصصة":"custom","مدة المتوسط":"Averaging time","مرصود":"observed","مساح":"Masah","مساحة الحفر":"Cut area","مساحة الردم":"Fill area","مساحة تقريبية":"approximate area","مسافات":"distances","مستوى أفقي أو مائل":"horizontal or sloped plane","مسح الجوب":"Clear job","مسح كل نقاط الجوب؟":"Clear all job points?","مصر":"Egypt","مضلع":"Traverse","مظبوط":"correct","مع عقارب الساعة":"clockwise","معالم، صور، ملاحظات موقع":"features, photos, site notes","معامل المقياس":"Scale factor","معًا":"together","مغلق":"Closed","مفتوح بين نقطتين معلومتين":"Open between two known points","مقبول عادة لأعمال المواقع العامة":"usually acceptable for general site work","ملاحظة":"Note","ملف":"File","مم":"mm","مم مقابل نقطة حقيقية":"mm against a real point","مم، شمال":"mm, north","من الشبكة إلى درجات":"From grid to degrees","من المكتب":"from the benchmark","من درجات إلى الشبكة":"From degrees to grid","من نقاط الطبيعة":"from ground points","من وحدة":"From unit","مناسب لتوثيق مواقع تقريبية":"suitable for documenting approximate locations","منسوب":"Level","منسوب البداية":"Start level","منسوب المكتب":"Benchmark level","منسوب النهاية":"End level","منسوب تصميمي":"Design level","منسوب مخطط":"Planned level","منسوب نقطة البداية":"Start point level","ميل شرقي":"East slope","ميل شمالي":"North slope","نظام الإحداثيات":"Coordinate system","نقاط":"Points","نقاط الجوب الحالي":"Current job points","نقاط الطبيعة":"Ground points","نقاط على الأقل":"points at least","نقاط غير على استقامة واحدة على الأقل":"points not on a single line at least","نقطة":"point","نقطة إلى الجوب":"point to the job","نقطة تغيير":"Change point","نموذج أولي لم يُجرَّب ميدانيًا":"Prototype, not tested in the field","نوع المضلع":"Traverse type","هدف":"target","هكتار":"Hectare","و":"and","والضلع":"and side","والمسافة منها للمحطة التالية":"and the distance from it to the next station","وامنح إذن الموقع":"and grant location permission","وخط الطول":"and longitude","وسيطة،":"and easting","وشرق":"and northing","وشمال":"intermediate,","وصلت":"arrived","وُزع بالتساوي على الزوايا":"distributed equally over the angles","وُزع بالتناسب مع المسافة المتراكمة":"distributed in proportion to the cumulative distance","يبدو أن العرض والطول مقلوبان":"Latitude and longitude look swapped","يحسب بالمثلثات":"Computes by triangles","يسار":"Left","يضيف":"adds","يعود للبداية":"closes back to the start","يلزم":"needs","يمر على تحويل مرجع":"passes through the datum transformation","يمكن إضافة نقطة من":"You can add a point from","يمين":"Right","أو شمال/جنوب/شرق/غرب":"or north/south/east/west","العرض شمال/جنوب والطول شرق/غرب":"latitude is north/south and longitude is east/west","شمال/جنوب/شرق/غرب":"north/south/east/west","الرئيسية":"Home","أدوات المساحة الهندسية في جيبك":"Engineering survey tools in your pocket","مساحة ومحيط وأقطار قطعة الأرض من الإحداثيات":"Area, perimeter and diagonals of a plot from coordinates","دفتر الميزان مع فحص القفل":"Level book with closure check","تقفيل مضلع مغلق أو مفتوح":"Closed or open traverse closure","حفر وردم بالمثلثات":"Cut and fill by triangles","الوصول لنقطة بالـ":"Reach a point by","محول الحزام / DMS":"Belt / DMS converter","الحزام الأحمر و":"Red Belt and ","ودرجات/دقائق/ثواني":"and degrees/minutes/seconds","تسجيل نقاط":"Record","وملفات":"and","فدان وقيراط وسهم وهكتار":"Feddan, qirat, sahm and hectare","نموذج أولي لم يُجرَّب ميدانيًا، قارن النتائج بحساب يدوي قبل الاعتماد":"Prototype, not field-tested. Compare results with a hand calculation before relying on them"};
+const I18N_EN = {"،":",","، أو ارفع ملف":", or upload a file","، أو بين":", or between","، اختياري للقفل الزاوي":", optional for angular closure","، دقة الهاتف عادة":", phone accuracy is usually","، قارنه بحساب يدوي قبل الاعتماد":", compare it with a hand calculation before relying on it","، والعكس":", and vice versa","، وتم اختبار مطابقته لصيغة ملفك نفسه":", and its match to your file's own format was tested","، وسيحوّلها التطبيق إلى إحداثيات جغرافية ويرشدك إليها من موقعك الحالي":", and the app converts them to geographic coordinates and guides you to it from your current location","، وليس بديلًا عن جهاز التوتال ستيشن":", and it is not a substitute for the total station","آيفون":"iPhone","أحمر":"Red","أدخل":"Enter","أدخل إحداثيات البداية وسمت أول ضلع":"Enter the start coordinates and the azimuth of the first side","أدخل إحداثيات النقطة كما في ملف الجهاز":"Enter the point coordinates as they appear in the instrument file","أدخل إحداثيات نقطة النهاية المعلومة":"Enter the coordinates of the known end point","أدخل القراءة الأمامية على نقطة التغيير ثم الخلفية الجديدة":"Enter the foresight reading on the change point, then the new backsight","أدخل المحطات بالترتيب":"Enter the stations in order","القراءة المطلوبة = منسوب سطح الميزان (HI) − المنسوب المطلوب. أدخل المنسوب التصميمي لتحصل على القراءة المطلوبة، ثم أدخل قراءتك الفعلية لتحصل على الحفر":"Enter the design level to get the required reading, then your actual reading to get the cut","أدخل المنسوب المخطط":"Enter the planned level","أدخل النقاط بالترتيب حول محيط القطعة":"Enter the points in order around the plot boundary","أدخل شرق":"Enter easting","أدخل قراءة واحدة على الأقل":"Enter at least one reading","أدخل منسوب المكتب المعلوم وقراءتك الخلفية عليه لحساب منسوب الأداة":"Enter the known benchmark level and your backsight on it to compute the instrument height","أدخل منسوب المكتب والقراءة الخلفية":"Enter the benchmark level and the backsight","أدخل منسوب نقطة البداية":"Enter the start point level","أزرق":"Blue","أسطر غير مفهومة في السطح الأول":"Unreadable lines in the first surface","أسطر غير مفهومة في السطح الثاني":"Unreadable lines in the second surface","أضف النقاط المعدلة إلى الجوب":"Add the adjusted points to the job","أضيفت":"Added","أعلى":"High","أفضل دقة":"Best accuracy","أقطار مختارة":"Selected diagonals","أقل من":"Less than","أكر":"Acre","أكمل إحداثيات كل النقاط أولاً":"Complete the coordinates of all points first","أكمل الزاوية عند المحطة":"Complete the angle at the station","أكمل المسافة من المحطة":"Complete the distance from the station","أكمل كل الحقول":"Fill in all fields","أكمل معاملات الشبكة المخصصة":"Complete the custom grid parameters","أمامية":"Forward","أمثلة":"Examples","أهداف التوقيع":"Setting-out targets","أو":"or","أو امشِ بضع خطوات":"or walk a few steps","أو شمال":"or north","أولاً":"first","إحداثيات الشبكة":"Grid coordinates","إزاحة شرق":"False easting","إزاحة شمال":"False northing","إسقاط محلي":"Local projection","إضافة صف":"Add row","إضافة محطة":"Add station","إضافة نقطة":"Add point","إضافة نقطة من":"Add a point from","إضافة هدف":"Add target","إلى":"to","إلى خط العرض والطول بالدرجات العشرية و":"to latitude and longitude in decimal degrees and ","إما مقابل":"either against","إن لم يظهر اتجاه البوصلة":"If the compass direction does not show","إيقاف":"Stop","ابدأ الإرشاد":"Start guidance","اتجاه الزوايا":"Angle direction","اتجاه هاتفك":"Your phone heading","اتجاه ومسافة":"Direction & distance","احسب":"Calculate","احسب التقفيل":"Compute closure","احسب الكميات":"Calculate quantities","احسب المساحة":"Calculate area","احسب المناسيب":"Calculate levels","احسب النقطة الجديدة":"Calculate the new point","احسب منسوب الأداة":"Calculate instrument height","اختار نقطتين غير متجاورتين واضغط":"Pick two non-adjacent points and tap","اختياري":"optional","اختياري لقفل المنسوب":"optional, for level closure","اختياري، لحساب خطأ القفل":"optional, to compute the closure error","استهداف":"Navigate","استهداف نقطة من ملف":"Target a point from an SDR file","استيراد ملف":"Import file","اسم":"Name","اسم الجوب":"Job name","اضغط":"Tap","اكتمل المتوسط":"Averaging complete","الأداة مناسبة":"The tool is suitable","الأرض":"Ground","الأضلاع":"Sides","الأقطار":"Diagonals","الإجمالي":"Total","الإحداثيات المعدلة":"Adjusted coordinates","الإدخال يقبل عشري مثل":"Input accepts decimal like","الإرشاد الحي في الموقع":"Live guidance on site","الإهليج":"Ellipsoid","الاتجاه":"Direction","الازيموث":"Azimuth","البداية":"Start","البنفسجي الممتد":"Extended Purple","التحويل من":"The conversion from","التصميمي":"Design","التوزيع بوديتش التقريبي وليس مربعات صغرى":"Bowditch distribution is approximate, not least squares","الجديد":"New","الحجوم بدون معامل انتفاش":"Volumes exclude a swell factor","الحزام الأحمر":"Red Belt","الحزام الأزرق":"Blue Belt","الحزام البنفسجي":"Purple Belt","الحساب على مثلثات تصل نقاطك مباشرة، فيعتمد على كفاية النقاط وتوزيعها":"The calculation is on triangles that connect your points directly, so it depends on how many points you have and how they are spread","الحسابات تتم على جهازك، وفتح الصفحة يحتاج إنترنت":"Calculations run on your device, opening the page needs internet","الحفر":"Cut","الخريطة":"Map","الخطأ الخطي":"Linear error","الدقة":"Precision","الدقة الآن":"Precision now","الذهاب والعودة داخل الأداة متسق على مستوى المليمتر، لكن هذا لا يعني دقة":"The round trip inside the tool is consistent at millimetre level, but that does not mean an accuracy of","الردم":"Fill","الزاوية":"Angle","الزاوية المقاسة عند كل محطة":"The angle measured at each station","الزوايا استُخدمت كما رُصدت":"Angles were used as observed","السطح الثاني يحتاج":"The second surface needs","السطح بعد الحفر":"Surface after excavation","السطح قبل الحفر":"Surface before excavation","السطح يحتاج":"The surface needs","السمت":"Azimuth","السمت يجب أن يكون بين":"The azimuth must be between","الشبكة":"Grid","الشبكة المخصصة لا تطبّق تحويل مرجع":"A custom grid does not apply a datum shift","الشمال":"North","الصافي":"Net","الضلع":"Side","الطبيعة":"Ground","الطول":"Length","العرض شمال":"Latitude is north","الغلاف المحدب للنقاط":"The convex hull of the points","القراءة الخلفية":"Backsight reading","القطر":"Diagonal","القيمة":"Value","المتصفح لا يدعم":"The browser does not support","المحطة":"Station","المحيط":"Perimeter","المخطط":"Planned","المرصود عند العودة للبداية":"Observed on returning to the start","المساحة":"Area","المساحة من الإحداثيات":"Area from coordinates","المسافة":"Distance","المسافة للهدف":"Distance to target","المسافة م":"Distance m","المسافة والسمت بين نقطتين":"Distance and azimuth between two points","المضلع يتقاطع ذاتيًا بين الضلع":"The polygon self-intersects between side","المعدل":"Adjusted","المغلق يحتاج":"A closed traverse needs","المقدار":"Magnitude","المنسوب":"Level","المنسوب المخطط":"Planned level","المنسوب المخطط يُقاس عند أول نقطة في القائمة؛ والميل يتغير منه بمعدل":"The planned level is measured at the first point in the list; the slope changes from it at a rate of","المنسوب المعلوم لنقطة النهاية":"Known level of the end point","الموجب":"positive","الميزان":"Leveling","المُصدَّر بنفس تخطيط ملف جهازك":"Exported in the same layout as your instrument file","النتيجة":"Result","النتيجة خارج النطاق":"Result out of range","النتيجة خارج نطاق مصر التقريبي، تأكد من اختيار الحزام الصحيح وترتيب":"The result is outside the approximate Egypt range, check the selected belt and the E/N order","النقاط تُضاف بإحداثيات المضلع كما أدخلتها":"Points are added with the traverse coordinates as you entered them","النقاط محفوظة على جهازك فقط":"Points are saved on your device only","النقطة":"Point","النقطة خارج نطاق مصر التقريبي":"The point is outside the approximate Egypt range","النهاية المعلومة":"Known end","الهاتف":"Phone","الهاتف عادة":"Phone is usually","الهدف":"Target","الوتر بين نقطتين غير متجاورتين":"The chord between two non-adjacent points","الوحدات":"Units","الوضع":"Mode","انتشار القراءات حتى":"Reading spread up to","انضغاط":"compaction","بالدرجات العشرية":"in decimal degrees","بالدرجات من الشمال مع عقارب الساعة":"in degrees from north, clockwise","بالمتر":"in metres","بدء التسجيل":"Start recording","بدون خطأ خطي":"No linear error","بدون قفل زاوي":"No angular closure","بصراحة":"honestly","بعد نقطة تغيير عند منسوب":"After a change point at level","بناء جوب نقاط":"Build a point job","بوديتش":"Bowditch","بين نقطتين":"Between two points","توقيع":"Set out","توقيع منسوب بالقامة":"Set out a level with a staff","تحويل وإرشاد":"Convert and guide","تحويل وتوقيع الهدف":"Convert and set target","تحويل وحدات المساحة":"Area unit converter","تسجيل":"Record","تسجيل نقطة من":"Record a point from","تصدير":"Export","تعذر التحويل لهذه القيم":"Could not convert these values","تعذر تحديد الموقع":"Could not get location","تعذر تفعيل البوصلة":"Could not enable the compass","تفعيل البوصلة":"Enable compass","تقريبية":"approximate","تقفيل تام":"Perfect closure","تقفيل مضلع":"Traverse closure","تم تجاهل":"ignored","تنبيه":"Note","توزيع الخطأ بطريقة بوديتش":"Error distribution by the Bowditch method","توزيع تقريبي شائع، وليس مربعات صغرى":"Common approximate distribution, not least squares","ثانية":"seconds","ثبّت الهدف أولاً بزر التحويل بالأعلى":"Set the target first with the convert button above","ثبّت الهدف بزر التحويل أولاً":"Set the target first with the convert button","ثواني":"seconds","ثوانٍ":"seconds","جديد":"new","جديدة":"new","جمع القراءات":"Collect readings","جنوب":"South","جنوب والطول شرق":"south and longitude is east","حاسبة المساحة الهندسية":"Engineering survey calculator","حدود":"Limits","حدود التحويل الرسمي نفسه":"the limits of the official transformation itself","حدود الدقة":"Accuracy limits","حدود الدقة بصدق":"Accuracy limits, honestly","حدود المنطقة":"Boundary of the area","حذف":"Delete","حرف الاتجاه":"Direction letter","حرّك الهاتف على شكل":"Move the phone in a figure of","حساب إحداثيات من اتجاه ومسافة":"Compute coordinates from direction and distance","حساب الكميات":"Quantities calculation","حفر":"Cut","حفظ النقطة في الجوب":"Save the point to the job","حوالي":"about","حوّل إلى":"Convert to","حوّل إلى درجات":"Convert to degrees","خط الطول":"Longitude","خط العرض":"Latitude","خط العرض يجب":"Latitude must be","خط طول الأصل":"Origin longitude","خط عرض الأصل":"Origin latitude","خطأ القفل":"Closure error","خطأ القفل الزاوي":"Angular closure error","خطأ قفل المنسوب":"Level closure error","درجات":"degrees","دقائق":"minutes","دقة":"accuracy","دقة التحويل من مرجع":"The conversion accuracy from the datum","دقتها أقل من الأحزمة المعروفة":"its accuracy is lower than the known belts","راجع القراءات أو وزّع الخطأ":"Check the readings or distribute the error","راجع المدخلات":"Check the inputs","راجع النظام المختار والإحداثيات":"Check the selected system and the coordinates","راجع ترتيب النقاط؛ المساحة والأطوال قد لا تكون صحيحة":"Check the point order; the area and lengths may be wrong","ردم":"Fill","رقم النقطة":"Point number","زوايا":"angles","زيادة حفر يُرحَّل":"surplus cut to haul away","سجلات":"records","سجّل أول نقطة أو استورد ملف":"Record the first point or import a file","سطحان":"Two surfaces","سطحين":"two surfaces","سلسلة":"chain","سم":"cm","سمت أول ضلع":"Azimuth of first side","سمت الختام عند النهاية":"Closing azimuth at the end","سمت الختام يتطلب زاوية مقاسة عند محطة النهاية":"The closing azimuth needs a measured angle at the end station","سهم":"sahm","شبكة الإحداثيات للحفظ":"Grid for saving","شبكة مخصصة":"Custom grid","شرق":"East","شرق الأولى":"East of the first","شرق الثانية":"East of the second","شرقها":"easting","شمال":"North","شمال الأولى":"North of the first","شمال الثانية":"North of the second","شمال النقطة المعلومة":"North of the known point","صف نقطة التغيير يحمل":"The change point row holds","صيغة الزاوية غير مفهومة":"Angle format not understood","طبيعة قبل وبعد":"Ground before and after","طبيعة مقابل منسوب مخطط":"Ground against planned level","طريقة منسوب الأداة":"Instrument height method","عجز يحتاج توريد ردم":"shortfall, fill must be imported","عشري أو":"decimal or","عكس عقارب الساعة":"counterclockwise","على مكتب أو نقطة مفقودة ثم التحقق بالجهاز، وليست للتوقيع الدقيق":"on an office or lost point, then verify with the instrument, and it is not for precise setting out","على نقطة التغيير":"on the change point","عند":"at","عند نقل الجهاز":"When moving the instrument","غرب":"West","غير متطابق":"Mismatch","فتح في خرائط":"Open in maps","فحص حسابي":"Arithmetic check","فدان":"Feddan","فدان إنجليزي":"English acre","فرق المناسيب":"Level difference","فقط مسافة آخر محطة تُترك فارغة":"only the last station distance is left empty","في الاتجاهين":"in both directions","في المضلع المفتوح اترك مسافة المحطة الأخيرة فارغة":"In an open traverse leave the last station distance empty","في المفتوح":"In an open traverse","في الملف":"In the file","قبل وبعد الحفر":"Before and after excavation","قد لا تكون على شبكة الجوب المختارة":"may not be on the selected job grid","قراءة":"Reading","قراءة أمامية":"Foresight reading","قراءة خلفية":"Backsight reading","قراءة خلفية،":"Backsight reading,","قراءة فعلية":"Actual reading","قراءة مطلوبة":"Required reading","قطر":"Diagonal","قيراط":"Qirat","كأرقام":"as numbers","كل الأقطار":"All diagonals","كل سطر نقطة":"Each line is a point","كميات":"Quantities","كود":"Code","لا أقطار":"No diagonals","لا توجد منطقة مشتركة بين السطحين":"There is no common area between the two surfaces","لا نقاط بعد":"No points after","لا يرى ما بين النقاط ولا الأسطح الرأسية":"it does not see between points or vertical surfaces","لكل متر":"per metre","لكل هدف":"For each target","لكنه لم يُختبَر بعد بالاستيراد الفعلي في الجهاز أو برامجه":"but it has not yet been tested by actually importing into the instrument or its software","للعثور":"to find","لم تصل أي قراءة":"No reading arrived","لم يُدخل سمت ختام":"No closing azimuth entered","لم يُسمح بالوصول للبوصلة":"Compass access was not allowed","لم يُعثر على سجلات":"No records found","لنقطة التغيير":"for the change point","م":"m","م على محيط":"m on a perimeter of","متر":"metre","متر مربع":"Square metre","متر وليست مساحية":"metre and not a survey area","متر، وتحويل مرجع":"metres, and the datum transformation","متطابق":"Match","متوسط قراءات":"Average of readings","مثال":"Example","مثل":"like","مثل مكتب أو نقطة كنترول ضاعت في الموقع":"like a benchmark or control point lost on site","مثلث خارج المنطقة المشتركة":"triangles outside the common area","مجموع":"Sum","محطات على الأقل والمفتوح محطتين":"stations at least, and an open traverse two stations","محول الحزام":"Belt converter","مخصصة":"custom","مدة المتوسط":"Averaging time","مرصود":"observed","مساح":"Masah","مساحة الحفر":"Cut area","مساحة الردم":"Fill area","مساحة تقريبية":"approximate area","مسافات":"distances","مستوى أفقي أو مائل":"horizontal or sloped plane","مسح الجوب":"Clear job","مسح كل نقاط الجوب؟":"Clear all job points?","مصر":"Egypt","مضلع":"Traverse","مظبوط":"correct","مع عقارب الساعة":"clockwise","معالم، صور، ملاحظات موقع":"features, photos, site notes","معامل المقياس":"Scale factor","معًا":"together","مغلق":"Closed","مفتوح بين نقطتين معلومتين":"Open between two known points","مقبول عادة لأعمال المواقع العامة":"usually acceptable for general site work","ملاحظة":"Note","ملف":"File","مم":"mm","مم مقابل نقطة حقيقية":"mm against a real point","مم، شمال":"mm, north","من الشبكة إلى درجات":"From grid to degrees","من المكتب":"from the benchmark","من درجات إلى الشبكة":"From degrees to grid","من نقاط الطبيعة":"from ground points","من وحدة":"From unit","مناسب لتوثيق مواقع تقريبية":"suitable for documenting approximate locations","منسوب":"Level","منسوب البداية":"Start level","منسوب المكتب":"Benchmark level","منسوب النهاية":"End level","منسوب تصميمي":"Design level","منسوب مخطط":"Planned level","منسوب نقطة البداية":"Start point level","ميل شرقي":"East slope","ميل شمالي":"North slope","نظام الإحداثيات":"Coordinate system","نقاط":"Points","نقاط الجوب الحالي":"Current job points","نقاط الطبيعة":"Ground points","نقاط على الأقل":"points at least","نقاط غير على استقامة واحدة على الأقل":"points not on a single line at least","نقطة":"point","نقطة إلى الجوب":"point to the job","نقطة تغيير":"Change point","نموذج أولي لم يُجرَّب ميدانيًا":"Prototype, not tested in the field","نوع المضلع":"Traverse type","هدف":"target","هكتار":"Hectare","و":"and","والضلع":"and side","والمسافة منها للمحطة التالية":"and the distance from it to the next station","وامنح إذن الموقع":"and grant location permission","وخط الطول":"and longitude","وسيطة،":"and easting","وشرق":"and northing","وشمال":"intermediate,","وصلت":"arrived","وُزع بالتساوي على الزوايا":"distributed equally over the angles","وُزع بالتناسب مع المسافة المتراكمة":"distributed in proportion to the cumulative distance","يبدو أن العرض والطول مقلوبان":"Latitude and longitude look swapped","يحسب بالمثلثات":"Computes by triangles","يسار":"Left","يضيف":"adds","يعود للبداية":"closes back to the start","يلزم":"needs","يمر على تحويل مرجع":"passes through the datum transformation","يمكن إضافة نقطة من":"You can add a point from","يمين":"Right","أو شمال/جنوب/شرق/غرب":"or north/south/east/west","العرض شمال/جنوب والطول شرق/غرب":"latitude is north/south and longitude is east/west","شمال/جنوب/شرق/غرب":"north/south/east/west","الرئيسية":"Home","أدوات المساحة الهندسية في جيبك":"Engineering survey tools in your pocket","مساحة ومحيط وأقطار قطعة الأرض من الإحداثيات":"Area, perimeter and diagonals of a plot from coordinates","دفتر الميزان مع فحص القفل":"Level book with closure check","تقفيل مضلع مغلق أو مفتوح":"Closed or open traverse closure","حفر وردم بالمثلثات":"Cut and fill by triangles","الوصول لنقطة بالـ":"Reach a point by","محول الحزام / DMS":"Belt / DMS converter","الحزام الأحمر و":"Red Belt and ","ودرجات/دقائق/ثواني":"and degrees/minutes/seconds","تسجيل نقاط":"Record","وملفات":"and","فدان وقيراط وسهم وهكتار":"Feddan, qirat, sahm and hectare","نموذج أولي لم يُجرَّب ميدانيًا، قارن النتائج بحساب يدوي قبل الاعتماد":"Prototype, not field-tested. Compare results with a hand calculation before relying on them"};
 let LANG = 'ar';
 try{ const sv = localStorage.getItem('masah.lang'); if(sv==='en' || sv==='ar') LANG = sv; }catch(e){}
 const AR_RE = /[\u0600-\u06FF]/;
@@ -690,12 +806,19 @@ Object.assign(I18N_EN,{"للمبتدئين": "For beginners", "تدريب مبس
 Object.assign(I18N_EN,{"نسخة للعمل بدون إنترنت": "Offline copy", "تنزّل التطبيق كله كملف واحد. لم يُتحقق بعد أن الآيفون يفتحه من تطبيق الملفات والحاسبات تعمل. جرّبه قبل الاعتماد عليه بدون إنترنت.": "Downloads the whole app as one file. It has not been verified yet that iPhone opens it from the Files app with the calculators working. Test it before relying on it offline.", "تنزيل نسخة من التطبيق": "Download a copy of the app", "نُزّلت النسخة: masah.html": "Copy downloaded: masah.html", "تعذر التنزيل من هذه الصفحة.": "Could not download from this page."});
 Object.assign(I18N_EN,{"منحنيات ومقاطع": "Curves and sections", "منحنى أفقي، مساحة المقطع العرضي وكميات الطريق": "Horizontal curve, cross-section area and road quantities", "منحنى أفقي بسيط": "Simple horizontal curve", "منحنى دائري بسيط. أدخل نصف القطر وزاوية الانحراف Δ ومرحلة نقطة التقاطع PI. تظهر عناصر المنحنى وجدول التوقيع بزوايا الانحراف والأوتار من بداية المنحنى PC. المراحل بالمتر.": "A simple circular curve. Enter the radius, the deflection angle Δ and the chainage of the intersection point PI. You get the curve elements and a set-out table with deflection angles and chords from the start of the curve PC. Chainages are in metres.", "نصف القطر R (م)": "Radius R (m)", "زاوية الانحراف Δ (درجة)": "Deflection angle Δ (deg)", "مرحلة PI (م)": "PI chainage (m)", "الفاصل بين النقاط (م)": "Point interval (m)", "احسب المنحنى": "Calculate curve", "مقطع عرضي: مساحة الحفر والردم": "Cross section: cut and fill area", "اكتب سطر لكل نقطة من الأرض الطبيعية: البعد عن المحور (م) ثم المنسوب (م)، والبعد سالب لليسار. المساحة بين الأرض ومنسوب التأسيس.": "One line per natural-ground point: offset from the centreline (m) then level (m); offset is negative to the left. The area is between the ground and the formation level.", "منسوب التأسيس (م)": "Formation level (m)", "احسب المساحة": "Calculate area", "كميات بين المقاطع (متوسط المساحتين)": "Quantities between sections (average end area)", "سطر لكل مقطع: المرحلة، مساحة الحفر، مساحة الردم (م²). الحجم = المسافة × متوسط المساحتين. تقريب جيد للمقاطع القريبة، ولا يغني عن حساب أدق عند تغيّر الأرض بشدة.": "One line per section: chainage, cut area, fill area (m²). Volume = distance × average of the two areas. A good approximation for close sections; use a finer method where the ground changes sharply.", "احسب الأحجام": "Calculate volumes", "أدخل نصف القطر والزاوية ومرحلة PI.": "Enter the radius, angle and PI chainage.", "الفاصل يجب أن يكون أكبر من صفر.": "The interval must be greater than zero.", "نصف القطر أكبر من صفر والزاوية بين 0 و180.": "Radius must be above zero and the angle between 0 and 180.", "المرحلة": "Chainage", "طول القوس": "Arc length", "زاوية الانحراف": "Deflection angle", "الوتر من PC": "Chord from PC", "T المماس، L طول المنحنى، LC الوتر الطويل، E المسافة الخارجية، M السهم الأوسط. الجدول بالانحراف من PC. تأكد من مرحلة PI من رسوماتك.": "T tangent, L curve length, LC long chord, E external distance, M middle ordinate. The table is by deflection from PC. Check the PI chainage against your drawings.", "أدخل نقطتين على الأقل (بعد، منسوب) ومنسوب التأسيس.": "Enter at least two points (offset, level) and the formation level.", "حفر": "Cut", "ردم": "Fill", "أدخل مقطعين على الأقل: مرحلة، حفر، ردم.": "Enter at least two sections: chainage, cut, fill.", "من": "From", "إلى": "To"});
 Object.assign(I18N_EN,{'تصدير':'Export','استيراد':'Import','ملف SDR':'SDR file','CSV أو DXF':'CSV or DXF'});
+Object.assign(I18N_EN,{"المساحة من الأضلاع والوتر": "Area from sides and diagonal", "لو معاك أطوال الأضلاع بالمتر من الشريط أو الليزر. القطعة الرباعية تتقسم بالوتر لمثلثين.": "Use this when you have the side lengths in metres from a tape or laser. A four-sided plot is split by the diagonal into two triangles.", "شكل القطعة": "Plot shape", "أربعة أضلاع ووتر": "Four sides and a diagonal", "مثلث (3 أضلاع)": "Triangle (3 sides)", "الضلع AB (م)": "Side AB (m)", "الضلع BC (م)": "Side BC (m)", "الضلع CD (م)": "Side CD (m)", "الضلع DA (م)": "Side DA (m)", "الضلع CA (م)": "Side CA (m)", "الوتر AC (م)": "Diagonal AC (m)", "الوتر BD (اختياري، للتأكد)": "Diagonal BD (optional, for checking)", "احسب المساحة": "Calculate area", "المحيط: ": "Perimeter: ", "المثلث الأول ABC: ": "First triangle ABC: ", "المثلث الثاني ACD: ": "Second triangle ACD: ", "الحساب بمعادلة هيرون على كل مثلث. القطعة مفترض أن الوتر AC داخلها. النتيجة مبنية على الأطوال فقط، ولا تعوّض عن الرفع بالإحداثيات للقطع الكبيرة.": "The calculation uses Heron's formula on each triangle. The diagonal AC is assumed to lie inside the plot. The result is based on lengths only and does not replace a coordinate survey for large plots.", "المساحة من الأضلاع": "Area from sides", "مساحة قطعة من أطوال الأضلاع والوتر (هيرون)": "Plot area from side lengths and a diagonal (Heron)", "أدخل كل الأطوال أرقامًا أكبر من صفر": "Enter every length as a number greater than zero", "الأطوال لا تكوّن مثلثًا: مجموع أي ضلعين لازم يكون أكبر من الثالث. راجع القياسات.": "These lengths cannot form a triangle: the sum of any two sides must be greater than the third. Check the measurements.", "المثلث الثاني (CD وDA والوتر) غير ممكن: مجموع أي ضلعين لازم يكون أكبر من الثالث. راجع القياسات.": "The second triangle (CD, DA and the diagonal) is not possible: the sum of any two sides must be greater than the third. Check the measurements.", "قطر BD مع AB وDA لا يكوّن مثلثًا. راجع القياسات.": "BD with AB and DA does not form a triangle. Check the measurements.", "قطر BD مع BC وCD لا يكوّن مثلثًا. راجع القياسات.": "BD with BC and CD does not form a triangle. Check the measurements.", "دقة النتيجة من دقة القياس: خطأ 1 سم في كل ضلع يغيّر المساحة بمقدار صغير. قارن بحساب يدوي قبل الاعتماد.": "The result is only as accurate as the measurements. Compare with a hand calculation before relying on it.", "القطعة مقعّرة عند أحد الأركان: القطر BD خارج القطعة. الحساب صحيح بشرط أن الوتر AC داخل القطعة.": "The plot has a concave corner: diagonal BD lies outside the plot. The result is valid only if diagonal AC is inside the plot.", "الفرق بين الحسابين أكبر من 0.5%. راجع قياس الأضلاع والأوتار.": "The two calculations differ by more than 0.5%. Check the side and diagonal measurements.", "مساحة بالقطر BD": "Area using diagonal BD", "الفرق": "Difference", "طول BD المتوقع من القياسات": "BD expected from the measurements"});
+Object.assign(I18N_EN,{"كل حرف يعني إيه؟": "What does each letter mean?", "A وB وC وD: أركان القطعة، بالترتيب وإنت ماشي حواليها.": "A, B, C and D are the corners of the plot, in order as you walk around it.", "AB وBC وCD وDA: أضلاع القطعة، كل ضلع من ركن للركن اللي بعده.": "AB, BC, CD and DA are the sides of the plot, each one from a corner to the next corner.", "AC وBD: الوتر، خط مستقيم بين ركنين مش جنب بعض. الوتر AC لازم يعدّي جوه القطعة.": "AC and BD are the diagonals: a straight line between two corners that are not next to each other. Diagonal AC must run inside the plot.", "اتجاه الضلع AB على الأرض": "Direction of side AB on the ground", "ناحية الشمال": "Towards north", "ناحية الشمال الشرقي": "Towards northeast", "ناحية الشرق": "Towards east", "ناحية الجنوب الشرقي": "Towards southeast", "ناحية الجنوب": "Towards south", "ناحية الجنوب الغربي": "Towards southwest", "ناحية الغرب": "Towards west", "ناحية الشمال الغربي": "Towards northwest", "ترتيب الأركان A ثم B ثم C ثم D": "Order of corners A, B, C, D", "يمين (مع عقارب الساعة)": "Right (clockwise)", "يسار (عكس عقارب الساعة)": "Left (anticlockwise)", "اتجاه AB هو الاتجاه من A إلى B. اختار أقرب اتجاه، والتطبيق يحسب أسماء باقي الأركان والأضلاع.": "The direction of AB is the direction from A to B. Pick the nearest one and the app works out the names of the other corners and sides.", "إزاي أقيس؟": "How do I measure?", "1. اختار ركن وسمّيه A. امشي حوالين القطعة وسمّي الأركان B وC وD بالترتيب، بنفس الدوران اللي اخترته فوق.": "1. Choose a corner and call it A. Walk around the plot and name the corners B, C and D in order, turning the same way you chose above.", "2. قيس كل ضلع بشريط مشدود: AB من A إلى B، وبعده BC وCD وDA. واحد ماسك أول الشريط عند الحرف الأول، والتاني ماسك الشريط عند الحرف التاني.": "2. Measure each side with a tight tape: AB from A to B, then BC, CD and DA. One person holds the start of the tape at the first letter, the other holds the tape at the second letter.", "3. قيس الوتر AC بين الركنين A وC، بشريط مشدود جوه القطعة. اكتب كل رقم في خانته.": "3. Measure diagonal AC between corners A and C with a tight tape across the plot. Write each number in its box.", "4. لو تقدر، قيس الوتر BD كمان. التطبيق يقارنه بالمتوقع ويكشف لو في قياس غلط.": "4. If you can, measure diagonal BD too. The app compares it with the expected length and shows if a measurement is wrong.", "الاتجاهات تقريبية على قد ما اخترت اتجاه AB.": "Directions are only as accurate as the direction you chose for AB.", "الحساب بمعادلة هيرون على كل مثلث. القطعة مفترض أن الوتر AC داخلها. النتيجة مبنية على الأطوال فقط، ولا تعوّض عن الرفع بالإحداثيات للقطع الكبيرة. الاتجاهات تقريبية على قد ما اخترت اتجاه AB.": "The calculation uses Heron's formula on each triangle. The diagonal AC is assumed to lie inside the plot. The result is based on lengths only and does not replace a coordinate survey for large plots. Directions are only as accurate as the direction you chose for AB."});
+Object.assign(I18N_EN,{"تقرير":"Report","حفظ DXF":"Save DXF","شارك PDF":"Share PDF","مساحة الغرفة (اختياري)":"Room area (optional)","الطول (م)":"Length (m)","العرض (م)":"Width (m)","للغرفة المستطيلة فقط. غير مستطيلة؟ استخدم شاشة «المساحة من الأضلاع».":"For rectangular rooms only. Not rectangular? Use the Area from sides screen.","+ رسم جديد":"+ New sketch","حذف":"Delete","رسوماتي":"My sketches","رسم بالقلم":"Pen sketch","ارسم بإصبعك أو القلم، واكتب الأطوال بالمتر، واحفظ PDF":"Draw with your finger or pencil, type lengths in metres, save a PDF","اسم الرسم، مثلًا: الشقة":"Name of the sketch, e.g. Apartment","قلم":"Pen","خط بطول":"Line with length","اسم":"Name","احفظ PDF":"Save PDF","في نافذة الطباعة اختار «حفظ في الملفات» أو شارك كـ PDF.":"In the print window choose Save to Files, or share as PDF.","أسود":"Black","أحمر":"Red","أزرق":"Blue","رفيع":"Thin","سميك":"Thick","تراجع":"Undo","مسح الكل":"Clear all"});
+Object.assign(I18N_EN,{"البوصلة":"Compass","شغّل البوصلة":"Start compass","اتجاه الشمال والجنوب والشرق والغرب":"North, south, east and west","تقريبية، وبتشاور على الشمال المغناطيسي. مش للشغل الدقيق. امسك الموبايل أفقي وبعيد عن الحديد.":"Approximate, and it points to magnetic north. Not for precise work. Hold the phone flat and away from iron."});
+Object.assign(I18N_EN,{"+ أضف للمجموع": "+ Add to total", "مجموع الأجزاء": "Total of parts", "امسح الكل": "Clear all"});
 Object.assign(I18N_EN,{"العمل بدون إنترنت": "Working offline", "افتح التطبيق مرة واحدة وأنت متصل بالإنترنت ليحفظ نفسه على الجهاز، وبعدها يعمل بدونه. على الآيفون: شارك ثم أضف إلى الشاشة الرئيسية. جرّب بوضع الطيران قبل الاعتماد عليه في الموقع.": "Open the app once while online so it saves itself on the device, then it works without internet. On iPhone: Share, then Add to Home Screen. Test it in airplane mode before relying on it on site.", "الوضع بدون إنترنت غير متاح في هذا الفتح.": "Offline mode is not available in this session.", "جاهز: التطبيق محفوظ على جهازك للعمل بدون إنترنت.": "Ready: the app is saved on your device and works offline.", "تعذر تفعيل الوضع بدون إنترنت.": "Could not turn on offline mode."});
 const I18N_KEYS = Object.keys(I18N_EN).sort((a,b)=> b.length-a.length);
-const I18N_RE = new RegExp('(?<![\\u0600-\\u06FF])(?:' + I18N_KEYS.map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|') + ')(?![\\u0600-\\u06FF])','g');
+const I18N_BODY = '(?:' + I18N_KEYS.map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|') + ')(?![\\u0600-\\u06FF])';
+let I18N_LB = true, I18N_RE;
+try{ I18N_RE = new RegExp('(?<![\\u0600-\\u06FF])' + I18N_BODY, 'g'); }catch(e){ I18N_LB = false; I18N_RE = new RegExp(I18N_BODY, 'g'); }  /* old Safari (<16.4): no lookbehind, check previous char by hand */
 function trText(s){
   if(typeof s!=='string' || !AR_RE.test(s) && !/[\u0660-\u0669]/.test(s)) return s;
-  return s.replace(I18N_RE, m=>I18N_EN[m])
+  return s.replace(I18N_RE, I18N_LB ? (m=>I18N_EN[m]) : ((m,off,str)=> (off>0 && /[\u0600-\u06FF]/.test(str.charAt(off-1))) ? m : I18N_EN[m]))
           .replace(/[\u0660-\u0669]/g, d=>String(d.charCodeAt(0)-0x660)).replace(/\u066C/g,',').replace(/\u066B/g,'.');
 }
 function tr(s){ return LANG==='en' ? trText(s) : s; }
@@ -1709,7 +1832,81 @@ const MasahEngine = (() => {
   }
   function prismoidal(A1,Am,A2,d){ return d/6*(A1+4*Am+A2); }
 
-  return { curveElements, curveStations, sectionAreas, endAreaVolumes, prismoidal, get FEDDAN_M2(){return FEDDAN_M2;}, dxfExport, dxfParse, csvParse, csvSafeCell, xlsxBuild, zipStore, crc32, xmlEsc, get QIRAT_M2(){return QIRAT_M2;}, get SAHM_M2(){return SAHM_M2;}, UNITS, escHtml, setFeddan, parseDegrees, dmsRound, traverseChecks, gridInputCheck, pointsQuality, polygonArea, perimeter, forward, inverse, toDMS, formatDMS, toEgyptian, convertArea, leveling, latLonToLocal, GRIDS, tmForward, tmInverse, gridToWgs84, wgs84ToGrid, distanceM, bearingDeg, meanFix, sdr33Record, sdr33Export, sdr33Parse, csvExport, hiFromBS, requiredReading, levelFromReading, cutFill, changePoint, normAz, traverse, polygonDetails, segmentsProperlyIntersect, parseAngle, dmsToDeg, formatDMSp, gridToDMS, delaunay, makeSurface, surfaceZ, prismVolumes, earthwork, parsePointsText, curvRefr, riseFall, levelMisclosure, allowableMisclosureMm, levelAdjust, reciprocalLeveling, backsightAzimuth, turnAngle, resection, heightResection, mlm, lineSetOut, pointToLine, arcFromChord, arcSetOut };
+  // ----- مساحة من الأضلاع والقطر (Heron) -----
+  function heronArea(a,b,c){
+    const t=[a,b,c].sort((x,y)=>y-x), x=t[0], y=t[1], z=t[2];
+    const q=(x+(y+z))*(z-(x-y))*(z+(x-y))*(x+(y-z));
+    return q>0 ? Math.sqrt(q)/4 : 0;
+  }
+  function triangleValid(a,b,c){
+    if(![a,b,c].every(v=>isFinite(v)&&v>0)) return false;
+    const m=Math.max(a,b,c), r=a+b+c-m;
+    return m < r*(1-1e-9);
+  }
+  // رباعي ABCD: الأضلاع AB BC CD DA والقطر AC (داخل القطعة). قطر BD اختياري للمقارنة.
+  function sidesQuadArea(ab,bc,cd,da,ac,bd){
+    if(![ab,bc,cd,da,ac].every(v=>isFinite(v)&&v>0)) return {error:'nonpos'};
+    if(!triangleValid(ab,bc,ac)) return {error:'tri1'};
+    if(!triangleValid(cd,da,ac)) return {error:'tri2'};
+    const t1=heronArea(ab,bc,ac), t2=heronArea(cd,da,ac);
+    const bx=(ab*ab-bc*bc+ac*ac)/(2*ac), by=Math.sqrt(Math.max(ab*ab-bx*bx,0));
+    const dx=(da*da-cd*cd+ac*ac)/(2*ac), dy=-Math.sqrt(Math.max(da*da-dx*dx,0));
+    const pts={A:{x:0,y:0},B:{x:bx,y:by},C:{x:ac,y:0},D:{x:dx,y:dy}};
+    const bdPred=Math.hypot(bx-dx,by-dy);
+    const out={area:t1+t2,t1,t2,perimeter:ab+bc+cd+da,pts,bdPred};
+    // هل القطر الثاني داخل القطعة؟ (تقاطع BD مع المحور AC)
+    out.convex = (by-dy)>0 && (bx+(dx-bx)*by/(by-dy))>0 && (bx+(dx-bx)*by/(by-dy))<ac;
+    if(bd!=null && isFinite(bd)){
+      if(!(bd>0)) return {error:'nonpos'};
+      if(!triangleValid(ab,da,bd)) return {error:'tri3'};
+      if(!triangleValid(bc,cd,bd)) return {error:'tri4'};
+      out.areaBD=heronArea(ab,da,bd)+heronArea(bc,cd,bd);
+      out.bdDiff=bd-bdPred;
+      out.areaDiff=out.areaBD-out.area;
+    }
+    return out;
+  }
+  function sidesTriangleArea(ab,bc,ca){
+    if(![ab,bc,ca].every(v=>isFinite(v)&&v>0)) return {error:'nonpos'};
+    if(!triangleValid(ab,bc,ca)) return {error:'tri1'};
+    const cx=(ab*ab+ca*ca-bc*bc)/(2*ab), cy=-Math.sqrt(Math.max(ca*ca-cx*cx,0));
+    return {area:heronArea(ab,bc,ca),perimeter:ab+bc+ca,pts:{A:{x:0,y:0},B:{x:ab,y:0},C:{x:cx,y:cy}}};
+  }
+  // توجيه المخطط على الأرض: AB باتجاه سمت معيّن، والترتيب مع/عكس عقارب الساعة. يرجع إحداثيات شرق/شمال.
+  const COMPASS8 = ['N','NE','E','SE','S','SW','W','NW'];
+  function compassIdx(az){ return Math.round((((az%360)+360)%360)/45)%8; }
+  function orientPlot(pts, order, azAB, clockwise){
+    // pts محلية (x,y) بترتيب order يلف مع عقارب الساعة بالبناء
+    const P={}; order.forEach(k=>{ P[k]={x:pts[k].x,y:clockwise?pts[k].y:-pts[k].y}; });
+    const a=P[order[0]], b=P[order[1]];
+    const phi=Math.atan2(b.y-a.y,b.x-a.x), al=(90-azAB)*Math.PI/180-phi, c=Math.cos(al), sn=Math.sin(al);
+    const out={};
+    order.forEach(k=>{ const dx=P[k].x-a.x, dy=P[k].y-a.y; out[k]={e:dx*c-dy*sn, n:dx*sn+dy*c}; });
+    return out;
+  }
+  function azimuthOf(p,q){ let z=Math.atan2(q.e-p.e,q.n-p.n)*180/Math.PI; if(z<0) z+=360; return z; }
+  // مضلع من n ضلع (3 إلى 8): الأضلاع بالترتيب AB BC CD ... وآخر ضلع راجع إلى A، والأقطار من A (AC, AD, ...)
+  function sidesFanArea(sides, diags){
+    const n=sides.length;
+    if(n<3||n>8||diags.length!==n-3) return {error:'shape'};
+    if(![...sides,...diags].every(v=>isFinite(v)&&v>0)) return {error:'nonpos'};
+    const D=[0,sides[0]]; for(let k=2;k<=n-2;k++) D[k]=diags[k-2]; D[n-1]=sides[n-1];
+    if(n===3) D[2]=sides[2];
+    const tri=[], areas=[]; let th=0; const ang=[0]; let total=0;
+    for(let k=1;k<=n-2;k++){
+      const a=D[k], b=sides[k], c=D[k+1];
+      if(!triangleValid(a,b,c)) return {error:'tri', k};
+      const ar=heronArea(a,b,c); areas.push(ar);
+      const cs=Math.max(-1,Math.min(1,(a*a+c*c-b*b)/(2*a*c))); total+=Math.acos(cs); ang.push(total);
+    }
+    if(total>=2*Math.PI-1e-9) return {error:'wide'};
+    const pts={A:{x:0,y:0}}; const names='ABCDEFGH';
+    for(let k=1;k<=n-1;k++){ const th2=ang[k-1]; pts[names[k]]={x:D[k]*Math.cos(th2), y:-D[k]*Math.sin(th2)}; }
+    return {area:areas.reduce((x,y)=>x+y,0), areas, perimeter:sides.reduce((x,y)=>x+y,0), pts, n, angleSumDeg:total*180/Math.PI};
+  }
+  function triFlat(a,b,c){ const m=Math.max(a,b,c); return 2*heronArea(a,b,c)/(m*m) < 0.05; }
+  function polyConvex(P,names){ let sg=0; const n=names.length; for(let i=0;i<n;i++){ const a=P[names[i]],b=P[names[(i+1)%n]],c=P[names[(i+2)%n]]; const cr=(b.e-a.e)*(c.n-b.n)-(b.n-a.n)*(c.e-b.e); if(Math.abs(cr)<1e-9) continue; const sn=cr>0?1:-1; if(sg===0) sg=sn; else if(sn!==sg) return false; } return true; }
+  return { curveElements, curveStations, sectionAreas, endAreaVolumes, prismoidal, get FEDDAN_M2(){return FEDDAN_M2;}, dxfExport, dxfParse, csvParse, csvSafeCell, xlsxBuild, zipStore, crc32, xmlEsc, get QIRAT_M2(){return QIRAT_M2;}, get SAHM_M2(){return SAHM_M2;}, UNITS, escHtml, setFeddan, parseDegrees, dmsRound, traverseChecks, gridInputCheck, pointsQuality, polygonArea, heronArea, triangleValid, sidesQuadArea, sidesTriangleArea, sidesFanArea, triFlat, polyConvex, orientPlot, azimuthOf, compassIdx, COMPASS8, perimeter, forward, inverse, toDMS, formatDMS, toEgyptian, convertArea, leveling, latLonToLocal, GRIDS, tmForward, tmInverse, gridToWgs84, wgs84ToGrid, distanceM, bearingDeg, meanFix, sdr33Record, sdr33Export, sdr33Parse, csvExport, hiFromBS, requiredReading, levelFromReading, cutFill, changePoint, normAz, traverse, polygonDetails, segmentsProperlyIntersect, parseAngle, dmsToDeg, formatDMSp, gridToDMS, delaunay, makeSurface, surfaceZ, prismVolumes, earthwork, parsePointsText, curvRefr, riseFall, levelMisclosure, allowableMisclosureMm, levelAdjust, reciprocalLeveling, backsightAzimuth, turnAngle, resection, heightResection, mlm, lineSetOut, pointToLine, arcFromChord, arcSetOut };
 })();
 /*ENGINE-END*/
 
@@ -1718,6 +1915,7 @@ const $ = id => document.getElementById(id);
 const esc = v => MasahEngine.escHtml(v);
 const SETTINGS = Object.assign({ feddan:4200.833, angConst:30, precLimit:5000, lvTolMm:20 }, (function(){ try{ return JSON.parse(localStorage.getItem('masah.settings')||'{}'); }catch(e){ return {}; } })());
 try{ MasahEngine.setFeddan(SETTINGS.feddan); }catch(e){ SETTINGS.feddan=4200.833; }
+(function(){ const D={ feddan:4200.833, angConst:30, precLimit:5000, lvTolMm:20 }; Object.keys(D).forEach(k=>{ const v=Number(SETTINGS[k]); SETTINGS[k]=(isFinite(v)&&v>0&&v<1e9)?v:D[k]; }); })();
 function saveSettings(){ try{ localStorage.setItem('masah.settings', JSON.stringify(SETTINGS)); }catch(e){} }
 const fmt = (x, d=3) => Number(x).toFixed(d);
 
@@ -1737,8 +1935,8 @@ function addPointRow(name, n, e){
   const tb = document.querySelector('#area-table tbody');
   const tr = document.createElement('tr');
   tr.innerHTML = '<td><input class="p-name" value="' + esc(name||('P'+(tb.children.length+1))) + '"></td>' +
-                 '<td><input class="p-n" type="number" step="any" inputmode="decimal" value="' + (n??'') + '"></td>' +
-                 '<td><input class="p-e" type="number" step="any" inputmode="decimal" value="' + (e??'') + '"></td>' +
+                 '<td><input class="p-n" type="number" step="any" inputmode="decimal" value="'+esc(n??'')+'"></td>' +
+                 '<td><input class="p-e" type="number" step="any" inputmode="decimal" value="'+esc(e??'')+'"></td>' +
                  '<td><button class="del" title="حذف">✕</button></td>';
   tr.querySelector('.del').addEventListener('click', ()=> tr.remove());
   tb.appendChild(tr);
@@ -1790,7 +1988,7 @@ $('calc-area').addEventListener('click', ()=>{
   const area = MasahEngine.polygonArea(points);
   const per = MasahEngine.perimeter(points);
   const egy = MasahEngine.toEgyptian(area);
-  $('area-m2').textContent = area.toLocaleString('ar-EG', {maximumFractionDigits:2}) + ' م²';
+  $('area-m2').textContent = area.toLocaleString('en-US', {maximumFractionDigits:2}) + ' م²';
   $('area-egy').textContent = '≈ ' + egy.feddan + ' فدان + ' + egy.qirat + ' قيراط + ' + egy.sahm + ' سهم + ' + egy.m2.toFixed(1) + ' م²';
   $('area-perim').textContent = 'المحيط: ' + fmt(per,2) + ' م';
   $('area-note').textContent = note;
@@ -1902,9 +2100,9 @@ function addLvRow(st, bs, is, fs){
   const tb = document.querySelector('#lv-table tbody');
   const tr = document.createElement('tr');
   tr.innerHTML = '<td><input class="l-st" value="'+esc(st||('S'+(tb.children.length+1)))+'"></td>' +
-    '<td><input class="l-bs" type="number" step="any" inputmode="decimal" value="'+(bs??'')+'"></td>' +
-    '<td><input class="l-is" type="number" step="any" inputmode="decimal" value="'+(is??'')+'"></td>' +
-    '<td><input class="l-fs" type="number" step="any" inputmode="decimal" value="'+(fs??'')+'"></td>' +
+    '<td><input class="l-bs" type="number" step="any" inputmode="decimal" value="'+esc(bs??'')+'"></td>' +
+    '<td><input class="l-is" type="number" step="any" inputmode="decimal" value="'+esc(is??'')+'"></td>' +
+    '<td><input class="l-fs" type="number" step="any" inputmode="decimal" value="'+esc(fs??'')+'"></td>' +
     '<td><button class="del">✕</button></td>';
   tr.querySelector('.del').addEventListener('click', ()=> tr.remove());
   tb.appendChild(tr);
@@ -1942,8 +2140,8 @@ function addTrRow(name, angle, dist, z){
   const tr = document.createElement('tr');
   tr.innerHTML = '<td><input class="t-nm" value="'+esc(name||('S'+(tb.children.length+1)))+'"></td>'
     + '<td><input class="t-an" type="text" inputmode="text" dir="ltr" placeholder="90 04 30" value="'+esc(angle??'')+'"></td>'
-    + '<td><input class="t-di" type="number" step="any" inputmode="decimal" value="'+(dist??'')+'"></td>'
-    + '<td><input class="t-z" type="number" step="any" inputmode="decimal" value="'+(z??'')+'"></td>'
+    + '<td><input class="t-di" type="number" step="any" inputmode="decimal" value="'+esc(dist??'')+'"></td>'
+    + '<td><input class="t-z" type="number" step="any" inputmode="decimal" value="'+esc(z??'')+'"></td>'
     + '<td><button class="del">✕</button></td>';
   tr.querySelector('.del').addEventListener('click', ()=>tr.remove());
   tb.appendChild(tr);
@@ -2029,11 +2227,11 @@ $('tr-calc').addEventListener('click', ()=>{
 // ----- Units -----
 function runUnits(){
   const v = parseFloat($('un-val').value);
-  if(isNaN(v)){ $('un-out').innerHTML=''; return; }
+  if(!isFinite(v)||v<0||v>1e15){ $('un-out').innerHTML=(isFinite(v)&&v<0)?'<p class="hint">اكتب رقم موجب</p>':''; return; }
   const r = MasahEngine.convertArea(v, $('un-from').value);
   const names = {m2:'متر مربع', feddan:'فدان', qirat:'قيراط', sahm:'سهم', hectare:'هكتار', acre:'أكر'};
   $('un-out').innerHTML = Object.keys(names).map(k=>
-    '<div class="conv-cell"><div class="v">'+ r[k].toLocaleString('ar-EG',{maximumFractionDigits:4}) +'</div><div class="u">'+names[k]+'</div></div>').join('');
+    '<div class="conv-cell"><div class="v">'+ r[k].toLocaleString('en-US',{maximumFractionDigits:4}) +'</div><div class="u">'+names[k]+'</div></div>').join('');
 }
 $('un-val').addEventListener('input', runUnits);
 $('un-from').addEventListener('change', runUnits);
@@ -2193,7 +2391,9 @@ drawNav();
 
 // ----- Record job -----
 let JOB = { name:'JOB1', grid:'EG_RED', points:[] };
-try{ const saved = JSON.parse(localStorage.getItem('masah.job.v1')||'null'); if(saved && saved.points) JOB = saved; }catch(e){}
+function jobOk(j){ return !!(j && typeof j==='object' && Array.isArray(j.points) && j.points.every(p=>p&&typeof p==='object')); }
+function jobFix(j){ j.name=String(j.name==null?'':j.name).slice(0,80); if(!MasahEngine.GRIDS[j.grid]) j.grid='EG_RED'; return j; }
+try{ const saved = JSON.parse(localStorage.getItem('masah.job.v1')||'null'); if(jobOk(saved)) JOB = jobFix(saved); }catch(e){}
 function persistJob(){ try{ localStorage.setItem('masah.job.v1', JSON.stringify(JOB)); }catch(e){} }
 (function initRcGrid(){
   const sel = $('rc-grid');
@@ -2326,9 +2526,9 @@ function addStakeRow(target, actual){
   const n = tb.children.length + 1;
   const tr = document.createElement('tr');
   tr.innerHTML = '<td>هدف ' + n + '</td>'
-    + '<td><input class="st-t" type="number" step="any" inputmode="decimal" value="' + (target??'') + '"></td>'
+    + '<td><input class="st-t" type="number" step="any" inputmode="decimal" value="'+esc(target??'')+'"></td>'
     + '<td class="st-req">—</td>'
-    + '<td><input class="st-a" type="number" step="any" inputmode="decimal" value="' + (actual??'') + '"></td>'
+    + '<td><input class="st-a" type="number" step="any" inputmode="decimal" value="'+esc(actual??'')+'"></td>'
     + '<td class="st-res">—</td>'
     + '<td><button class="del">✕</button></td>';
   tr.querySelector('.del').addEventListener('click', ()=> tr.remove());
@@ -2537,7 +2737,7 @@ function pjSnapshot(){
   return { fields, tables, job: JSON.parse(JSON.stringify(JOB)) };
 }
 function pjRestore(snap){
-  JOB = snap.job && snap.job.points ? snap.job : JOB; persistJob(); $('job-name').value = JOB.name||'';
+  JOB = jobOk(snap.job) ? jobFix(snap.job) : JOB; persistJob(); $('job-name').value = JOB.name||'';
   Object.keys(snap.fields||{}).forEach(id=>{ const el=document.getElementById(id); if(!el) return; if(el.type==='checkbox') el.checked=!!snap.fields[id]; else el.value=snap.fields[id]; });
   for(const t in PJ_TABLES){ const tb=document.querySelector(t+' tbody'); if(!tb) continue; tb.innerHTML=''; (snap.tables&&snap.tables[t]||[]).forEach(r=>{
     if(t==='#area-table') addPointRow(r[0],r[1],r[2]); else if(t==='#lv-table') addLvRow(r[0],r[1],r[2],r[3]); else if(t==='#tr-table') addTrRow(r[0],r[1],r[2],r[3]); else if(t==='#st-table') addStakeRow(r[0],r[1]); }); }
@@ -2624,7 +2824,7 @@ const EDU = (function(){
   function field(id, ar, en, val){ return '<label>'+B(ar,en)+'</label><input type="number" step="any" inputmode="decimal" id="'+id+'" value="'+val+'" dir="ltr">'; }
   function out(id, ok, html){ const d=$(id); d.className='calcres'+(ok?'':' err'); d.innerHTML=html; d.hidden=false; }
   function guard(id, fn){ try{ fn(); }catch(e){ out(id,false,'<span class="lng-ar" data-keep style="direction:rtl;display:block;text-align:right">'+e.message+'</span><span class="lng-en" data-keep>Cannot calculate: '+(e.message.indexOf('عدد')===0?'not enough observations for this method':e.message.indexOf('نصف')===0?'radius is less than half the chord':e.message)+'</span>'); } }
-  function card(h, body){ return '<div class="card">'+h+body+'</div>'; }
+  function card(h, body){ return '<div class="card">'+h+(body==null?'':body)+'</div>'; }
   const mathLTR = t => t.replace(/(?:[A-Za-zΣ√]+\s*)?[\d.]+(?:\s*[=+−×÷]\s*[\dA-Za-zΣ√().]+)+/g, m=>'<bdi dir="ltr">'+m+'</bdi>');
   const ex = (ar,en)=> BD('ex','<b class="k">مثال:</b> '+mathLTR(ar),'<b class="k">Example:</b> '+en);
   const fx = t => '<div class="fx">'+t+'</div>';
@@ -2721,57 +2921,105 @@ const EDU = (function(){
     'arc']
   };
 
-  // رسم توضيحي للشاشة: كلمات الدليل فقط، بدون محاكاة شكل الجهاز الحقيقي
+  // ---- Device screens: my own drawings of the Sokkia iM-50 LCD. Layout and wording follow the operator's manual (doc 1025821-02-A), page numbers are the printed ones.
+  const BAT='\u25AE';
+  function lcdSvg(sp){
+    const W=340, lh=21, x0=11, y0=21, nL=Math.max((sp.l||[]).length,5), H=Math.max(150, 14+nL*lh+(sp.k?38:8)), CH=9.1;
+    const esc2=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    let o='<svg class="lcd" viewBox="0 0 '+W+' '+H+'" font-family="DejaVu Sans Mono,Menlo,Consolas,monospace" font-size="15" role="img" aria-hidden="true">';
+    o+='<rect x="2" y="2" width="'+(W-4)+'" height="'+(H-4)+'" rx="8" fill="#F4F6F1" stroke="'+(sp.u?'#B45309':'#1f2937')+'" stroke-width="2.5"'+(sp.u?' stroke-dasharray="6 4"':'')+'/>';
+    (sp.l||[]).forEach((raw,i)=>{ const y=y0+i*lh; let L=raw, R=null, invL=false, invR=false, ind=0;
+      if(L.charAt(0)==='>'){ ind=1; L=L.slice(1); }
+      if(L.charAt(0)==='#'){ invL=true; L=L.slice(1); }
+      const p=L.indexOf('|'); if(p>=0){ R=L.slice(p+1); L=L.slice(0,p); if(R.charAt(0)==='#'){ invR=true; R=R.slice(1); } }
+      const x=x0+ind*13; let tx=x;
+      if(i===0 && sp.tc){ tx=(W-L.length*CH)/2; }
+      if(invL){ o+='<rect x="'+(x-3)+'" y="'+(y-15)+'" width="'+(L.length*CH+8)+'" height="'+(lh-2)+'" fill="#111827"/>'; }
+      o+='<text x="'+tx+'" y="'+y+'" fill="'+(invL?'#F4F6F1':'#111827')+'">'+esc2(L)+'</text>';
+      if(R!=null){ const rw=invR?(sp.rw||190):0; if(invR) o+='<rect x="'+(W-14-rw+2)+'" y="'+(y-15)+'" width="'+(rw)+'" height="'+(lh-2)+'" fill="#111827"/>';
+        o+='<text x="'+(W-16)+'" y="'+y+'" text-anchor="end" fill="'+(invR?'#F4F6F1':'#111827')+'">'+esc2(R)+'</text>'; }
+    });
+    if(false) o+='<text x="'+(W-14)+'" y="'+(y0+lh*2.2)+'" font-size="11" fill="#111827">'+BAT+'</text>';
+    if(sp.more) o+='<text x="'+(W-14)+'" y="'+(y0+lh*(nL-1))+'" font-size="11" fill="#111827">'+(sp.more==='up'?'\u25B2':'\u25BC')+'</text>';
+    if(sp.pg) o+='<rect x="'+(W-34)+'" y="'+(H-56)+'" width="24" height="17" fill="#111827"/><text x="'+(W-22)+'" y="'+(H-43)+'" font-size="12" text-anchor="middle" fill="#F4F6F1">'+esc2(sp.pg)+'</text>';
+    if(sp.k){ const kw=(W-20)/4; [0,1,2,3].forEach(i=>{ const t=sp.k[i]; if(!t) return; const on=(Array.isArray(sp.p)&&sp.p.includes(i)); const kx=10+i*kw;
+      o+='<rect x="'+(kx+2)+'" y="'+(H-31)+'" width="'+(kw-4)+'" height="21" rx="2" fill="'+(on?'#111827':'#F4F6F1')+'" stroke="#111827" stroke-width="1.5"/><text x="'+(kx+kw/2)+'" y="'+(H-16)+'" font-size="'+(t.length>6?11:13)+'" text-anchor="middle" fill="'+(on?'#F4F6F1':'#111827')+'">'+esc2(t)+'</text>'; }); }
+    return o+'</svg>';
+  }
+  const AR_ = '\u2192';
   const SCR = {
-   bs:[null,
-    {t:'', l:['Coord.','Occ.Orien.','Observation','EDM'], h:1, k:[], v:1},
-    {t:'', l:['N0:     0.000','E0:     0.000','Z0:     <Null>','PT','HI      1.200m'], h:null, k:['LOAD','BS AZ','BS NEZ','RESEC'], hk:null, v:1, kh:[]},
-    {l:['(BS AZ)','(azimuth entry screen)'], k:['','','',''], u:1, kh:[]},
-    {l:['Azmth ...','(BS NEZ)'], k:['','YES','',''], kh:[1], u:1},
-    {l:['(MEAS)'], k:['','','MEAS',''], kh:[2], u:1}],
+   bs:[
+    [{l:['Coord.','>#Occ. Orien.','>Observation','>EDM'], p:45}],
+    [{l:['N0:|#0.000','E0:|0.000','Z0:|<Null>','PT  AUTO100000','HI|1.200m'], k:['LOAD','BS AZ','BS NEZ','RESEC'], more:'down', bat:1, p:45}],
+    [{l:['Backsight','Take BS',"ZA|40\u00B0 23' 13\"","HA-R|40\u00B0 42' 15\"",'HA-R|#'], k:['REC','','','OK'], p:[45], pr:[3], rw:150, pp:45}],
+    [{l:['Backsight','NBS:|#100.000','EBS:|100.000','ZBS:|<Null>'], k:['LOAD','','','OK'], rw:190, pp:48},
+     {l:['Backsight','Take BS',"ZA|89\u00B0 59' 55\"","HA-R|117\u00B0 32' 20\"","Azmth|45\u00B0 00' 00\""], k:['REC','MEAS','NO','YES'], pp:48, bat:1}],
+    [{l:['BS Hdist check','','calc HD|15.000m','obs HD|13.000m','dHD|2.000m'], k:['REC','HT','','OK'], pp:48}]],
    resec:[
-    {l:['N0:     0.000','E0:     0.000','Z0:     <Null>','PT','HI      1.200m'], k:['LOAD','BS AZ','BS NEZ','RESEC'], kh:[3], v:1},
-    {t:'Resection.', l:['NEZ','Elevation'], h:0, k:[], v:1},
-    {l:['(sight the point)'], k:['','MEAS','YES','NEXT'], kh:[1], u:1},
-    {l:['(enough data)'], k:['','','CALC',''], kh:[2], u:1},
-    {l:['(residuals)'], k:['OMIT','RE_CALC','RE_MEAS','ADD'], u:1, kh:[]},
-    {l:['(finish)'], k:['','','','OK'], kh:[3], u:1},
-    null],
-   elev:[
-    {l:['N0:     0.000','E0:     0.000','Z0:     <Null>','PT','HI      1.200m'], k:['LOAD','BS AZ','BS NEZ','RESEC'], kh:[3], v:1},
-    {t:'Resection.', l:['NEZ','Elevation'], h:1, k:[], v:1}, null, null],
-   line:[
-    {l:['(OBS page 2)'], k:['MENU','TILT','H-SET','EDM'], kh:[0], v:1},
-    {l:['(Define baseline)','(1st / 2nd point)'], k:['LOAD','REC','MEAS','OK'], kh:[2], v:1, t:'Define 1st PT'},
+    [{l:['N0:|0.000','E0:|0.000','Z0:|<Null>','PT  PNT-001','HI|1.200m'], k:['LOAD','BS AZ','BS NEZ','RESEC'], p:[3], more:'down', bat:1, pp:49},
+     {l:['Resection.','>#NEZ','>Elevation','>Setting'], pp:49}],
     null,
-    {l:['Incr      1.000m','Line      0.000m','Offset    0.000m'], k:['','','OFFSET','OK'], kh:[3], v:1, t:'Set-out line'},
-    {t:'Set-out line', l:['Point','Line'], h:1, k:[], v:1}],
+    [{l:['Resection    1st PT','SD','ZA|80\u00B0 30\' 10"','HA-R|120\u00B0 10\' 00"'], k:['','','ANGLE','MEAS'], pp:51, bat:1},
+     {l:['Resection    1st PT','SD|525.450m','ZA|80\u00B0 30\' 10"','HA-R|120\u00B0 10\' 00"','HR|#1.400m'], k:['','','NO','YES'], pp:51, rw:120},
+     {l:['1st PT','Np :|#20.000','Ep :|30.000','Zp :|40.000','HR|10.000m'], k:['LOAD','REC','NEXT',''], tc:1, pp:51}],
+    [{l:['3rd PT','Np :|#20.000','Ep :|30.000','Zp :|40.000','HR|10.000m'], k:['LOAD','REC','NEXT','CALC'], tc:1, pp:52},
+     {l:['N|100.001','E|100.000','Z|9.999','\u03C3N|0.0014m','\u03C3E|0.0007m'], k:['RESULT','','','OK'], p:[0], pp:52},
+     {l:['\u03C3N|\u03C3E','1st|-0.001  0.001','*2nd|0.005  0.010','3rd|-0.001  0.001','4th|-0.003  -0.002'], k:['OMIT','RE_CALC','RE_MEAS','ADD'], more:'down', pp:52}],
+    [{l:['Resection','','Set azimuth'], k:['','','NO','YES'], pp:52}],
+    [{l:['Setting','F1/F2 Obs|:Yes','Z|:On'], pp:53},
+     {l:['Resection    1st R','SD','ZA|80\u00B0 30\' 10"','HA-R|120\u00B0 10\' 00"'], k:['','','ANGLE','MEAS'], pp:53, bat:1}]],
+   elev:[
+    [{l:['Resection.','>NEZ','>#Elevation','>Setting'], pp:55}],
+    [{l:['Resection    1st PT','SD','ZA|80\u00B0 42\' 15"','HA-R|140\u00B0 49\' 15"'], k:['','','','MEAS'], p:[3], pp:55, bat:1}],
+    [{l:['Z|10.000','','\u03C3Z|0.0022m'], k:['RESULT','','','OK'], pp:55}],
+    [{l:['1st PT','','Zp :|#11.891','HR|0.100m'], k:['LOAD','REC','NEXT','CALC'], tc:1, pp:55}]],
+   line:[
+    [{l:['(OBS page 2)'], k:['MENU','TILT','H-SET','EDM'], p:[0], u:1, pp:null}],
+    [{l:['Define 1st PT','Np:|#0.000','Ep:|0.000','Zp:|0.000'], k:['LOAD','REC','MEAS','OK'], tc:1, pp:67},
+     {l:['Np:|113.464','Ep:|91.088','Zp:|12.122','ZA|90\u00B0 00\' 00"','HA-R|120\u00B0 10\' 00"'], k:['REC','HT','MEAS','OK'], pp:67, bat:1}],
+    [{l:['Azmth|93\u00B0 20\' 31"','Hcalc|13.003m','Hmeas|17.294m','ScaleX|#1.000091','ScaleY|1.000091'], k:['Sy=1','Sy=Sx','','OK'], more:'down', pp:68, rw:130}],
+    [{l:['Set-out line','>#Point','>Line'], pp:68},
+     {l:['Set-out line','Incr|1.000m','Line|#0.000m','Offset|0.000m'], k:['OFFSET','\u25BC','\u25B2','OK'], pp:69, rw:100},
+     {l:['Set-out line','N|111.796','E|94.675','Z|12.024'], k:['REC','','','S-O'], pp:69}],
+    [{l:['Set-out line','>Point','>#Line'], pp:71},
+     {l:['Set-out line','Offset|#0.000m'], k:['','','','MEAS'], pp:71, bat:1, rw:110},
+     {l:['Set-out line','SD|525.450m','ZA|80\u00B0 30\' 15"','HA-R|120\u00B0 10\' 00"','HR|#1.400m'], k:['','','NO','YES'], pp:71, rw:120},
+     {l:['Set-out line','Offline|-0.004m','Cut|0.006m','Length|12.917m'], k:['REC','','','MEAS'], pp:71, bat:1}]],
    mlm:[
-    {l:['(OBS page 3)'], k:['MLM','OFFSET','TOPO','S-O'], kh:[0], v:1},
-    {l:['Occ.Orien.','MLM'], h:1, k:[], v:1},
-    {l:['(sight target 1)'], k:['','','MEAS',''], kh:[2], u:1, t:'Set PT1'},
-    {l:['(sight target 2)'], k:['MLM','','',''], kh:[0], u:1},
-    {l:['(SD  HD  VD ...)'], k:['S/%','MOVE','COORD',''], u:1, kh:[]}],
+    [{l:['MLM','>Occ.Orien.','>#MLM'], pp:94}],
+    [{l:['MLM','Set PT1','SD','ZA|80\u00B0 42\' 15"','HA-R|140\u00B0 42\' 15"'], k:['MOVE','','MEAS','MLM'], pg:'P1', bat:1, pp:94}],
+    [{l:['MLM','Set PT2','SD|0.123m','ZA|80\u00B0 42\' 15"','HA-R|140\u00B0 42\' 15"'], k:['MOVE','REC','MEAS','MLM'], pg:'P1', bat:1, pp:94},
+     {l:['MLM','','SD|20.757m','HD|27.345m','VD|1.012m'], k:['MOVE','REC','MEAS','MLM'], pg:'P1', bat:1, pp:95}],
+    [{l:['MLM','','SD|20.757m','HD|27.345m','VD|1.012m'], k:['COORD','','S/%','Tgt.h'], pg:'P2', bat:1, pp:95},
+     {l:['Target height','PT1|#1.500m','PT2|1.500m'], k:['','','','OK'], pp:95, rw:120}]],
    arc:[
-    {l:['REM','Area calc.','S-O Line','S-O Arc','P-Project','PT to line'], h:3, k:[], v:1, t:'MENU'},
-    {t:'Set-out arc', l:['Define arc','Set-out arc'], h:0, k:[], u:1},
-    {t:'Select Pt.', l:['To','To/Center','To/Intersect','Center','Intersect','Center/Intersect'], h:0, k:[], v:1},
-    {l:['Direction: Left','Radius:   <Null>','Angle:    <Null>','Arc:      <Null>','Chord:    141.421m','Tan In:   <Null>','Bk tan:   <Null>'], k:[], v:1},
-    {l:['Direction: Right','Radius: 100.000m','Angle: 90\u00B000\u203200\u2033','Arc: 157.080m','Chord: 141.421m'], k:['','CENTER','INTSCT','OK'], kh:[], v:1},
-    {l:['Incr','Arc  (or CHORD)','Offset  (+ right)'], k:[], u:1}]
+    [{l:['REM','Area calc.','S-O Line','#S-O Arc','P-Project','PT to line'], more:'down', pp:72},
+     {l:['Set-out arc','>Stn.Orien.','>#Define arc','>Set-out arc'], pp:72}],
+    [{l:['Select Pt.','','>#To'], k:['','','','OK'], tc:1, pp:73}],
+    [{l:['To Pt.','Np :|#0.000','Ep :|0.000','Zp :|0.000'], k:['LOAD','REC','MEAS','OK'], tc:1, pp:73},
+     {l:['Direction:|#Left','Radius :|<Null>','Angle  :|<Null>','Arc    :|<Null>','Chord  :|141.421m'], k:['','','','OK'], more:'down', pp:73, rw:70}],
+    [{l:['Direction:|#Right','Radius :|100.000m','Angle  :|90\u00B000\'00"','Arc    :|157.080m','Chord  :|141.421m'], k:['CENTER','INTSCT','','OK'], more:'down', pp:73, rw:70}],
+    null,
+    [{l:['Set-out arc','Incr   :|1.000m','Arc    :|#20.000m','Offset :|5.000m'], k:['CHORD','\u25BC','\u25B2','OK'], pg:'P1', pp:77, rw:110},
+     {l:['Set-out arc','N|118.874','E|106.894','Z|12.546'], k:['REC','','','S-O'], pp:77}]]
   };
-  SCR.bs = SCR.bs.slice(1);
-  SCR.resec = [[SCR.resec[1]], null, [SCR.resec[2]], [SCR.resec[3],SCR.resec[4]], [SCR.resec[5]], null];
-  SCR.elev = [[SCR.elev[1]], null, null, null];
-  SCR.mlm = [[SCR.mlm[0],SCR.mlm[1]],[SCR.mlm[2]],[SCR.mlm[3]],[SCR.mlm[4]]];
-  SCR.arc = [[SCR.arc[0],SCR.arc[1]],[SCR.arc[2]],[SCR.arc[3]],[SCR.arc[4]],null,[SCR.arc[5]]];
+  function panelSvg(){
+    const kk=(x,y,t,w)=>'<rect x="'+x+'" y="'+y+'" width="'+(w||34)+'" height="20" rx="3" fill="#F4F6F1" stroke="#111827" stroke-width="1.3"/><text x="'+(x+(w||34)/2)+'" y="'+(y+14)+'" font-size="10" text-anchor="middle" fill="#111827">'+t+'</text>';
+    let o='<svg class="lcd" viewBox="0 0 340 190" font-family="DejaVu Sans Mono,Menlo,Consolas,monospace" role="img" aria-hidden="true"><rect x="2" y="2" width="336" height="186" rx="10" fill="#E5E7EB" stroke="#1f2937" stroke-width="2.5"/>';
+    o+='<rect x="14" y="14" width="170" height="86" rx="4" fill="#DCE8D5" stroke="#111827" stroke-width="2"/><text x="99" y="62" font-size="11" text-anchor="middle" fill="#111827">Display</text>';
+    [0,1,2,3].forEach(i=>{o+=kk(14+i*43,108,'F'+(i+1),38);});
+    o+=kk(14,134,'ESC',38)+kk(57,134,'B.S.',38)+kk(100,134,'SHIFT',38)+kk(143,134,'FUNC',38);
+    o+=kk(196,14,'\u2605',34)+kk(236,14,'\u2600',34)+kk(280,14,'ON',40);
+    ['7 8 9','4 5 6','1 2 3','0 . \u00B1'].forEach((r,j)=>r.split(' ').forEach((c,i)=>{o+=kk(196+i*42,44+j*24,c,36);}));
+    o+=kk(280,140,'ENT',40)+kk(196,164,'\u25C4',30)+kk(232,164,'\u25BC',30)+kk(268,164,'\u25B2',30)+kk(304,164,'\u25BA',30);
+    return o+'</svg>';
+  }
   function devp(sp){
     if(Array.isArray(sp)) return sp.map(devp).join('');
     if(!sp) return '';
-    const L = (sp.l||[]).map((x,i)=>'<div class="ln'+(sp.h===i?' hl':'')+'">'+x.replace(/</g,'&lt;')+'</div>').join('');
-    const K = (sp.k&&sp.k.length) ? '<div class="sk">'+[0,1,2,3].map(i=>'<span'+((sp.kh||[]).includes(i)?' class="hl"':'')+'>'+((sp.k[i]||'')||'&nbsp;')+'</span>').join('')+'</div>' : '';
-    const cap = sp.u ? B('رسم توضيحي. شكل هذه الشاشة غير مؤكد من الدليل. الأزرار فقط للإرشاد.','Illustration. The look of this screen is NOT verified from the manual. Keys shown only as a guide.') : B('رسم توضيحي بسيط، مش شكل الجهاز الحقيقي. الكلمات منقولة من الدليل.','Simple illustration, not the real device look. The words are taken from the manual.');
-    return '<div class="devp'+(sp.u?' unv':'')+'"><div class="scr">'+(sp.t?'<div class="tt">'+sp.t+'</div>':'')+L+(sp.u?'<div class="nv" data-keep>'+B('— غير مؤكد —','— not verified —')+'</div>':'')+'</div>'+K+'<div class="cap" data-keep>'+cap+'</div></div>';
+    const cap = sp.u ? B('رسم توضيحي. شكل هذه الشاشة غير مؤكد من الدليل. الأزرار فقط للإرشاد.','Illustration. The look of this screen is NOT verified in the manual. Keys are shown only as a guide.') : B('رسم توضيحي بإيدي مبني على شاشة الدليل (iM-50، ص.'+(sp.pp||(typeof sp.p==='number'?sp.p:''))+').','My own drawing, based on the manual screen (iM-50, p.'+(sp.pp||(typeof sp.p==='number'?sp.p:''))+').');
+    const keys = sp.k ? B('الزر المضغوط يظهر أسود.','The key being pressed is shown black.') : '';
+    return '<div class="devp'+(sp.u?' unv':'')+'">'+lcdSvg(sp)+(sp.u?'<div class="nv" data-keep>'+B('— غير مؤكد —','— not verified —')+'</div>':'')+'<div class="cap" data-keep>'+cap+'</div></div>';
   }
 
   const META = {
@@ -2796,8 +3044,9 @@ const EDU = (function(){
   }
   function tsHtml(){
     let h = BD('nv','تدريب وحاسبات للرياضيات فقط. أسماء القوائم والأزرار بالأسفل منقولة من الأدلة الرسمية للـ Sokkia iM-50 series (يشمل iM-52) والـ Topcon ES series فقط. أي موديل آخر (مثل Topcon GT أو OS أو غيرها) لم يُتحقق منه، فارجع لدليل جهازك. الصور رسومات توضيحية من إعدادي وليست من الدليل.','Training plus calculators, for the math only. Menu and key names below are taken from the official manuals for the Sokkia iM-50 series (which includes the iM-52) and the Topcon ES series only. Any other model (for example Topcon GT, OS or others) is NOT verified, so use your own instrument manual. The pictures are my own illustrations, not manual images.');
-    h += '<div class="card"><div class="mdl" id="ts-model"><button type="button" data-m="im" class="on">'+B('Sokkia iM-50 series (iM-52)','Sokkia iM-50 series (iM-52)')+'</button><button type="button" data-m="es">'+B('Topcon ES series','Topcon ES series')+'</button><button type="button" data-m="other">'+B('موديل آخر','Other model')+'</button></div><div id="ts-model-note"></div></div>';
+    h += '<div class="card"><div class="mdl" id="ts-model"><button type="button" data-m="im" class="on">'+B('Sokkia iM-50 series (iM-52)','Sokkia iM-50 series (iM-52)')+'</button><button type="button" data-m="es" hidden style="display:none">'+B('Topcon ES series','Topcon ES series')+'</button><button type="button" data-m="other">'+B('موديل آخر','Other model')+'</button></div><div id="ts-model-note"></div></div>';
     h += '<div id="ts-body">';
+    h += '<div class="card"><h3>'+B('لوحة المفاتيح (رسم تخطيطي)','Key panel (schematic)')+'</h3><div class="devp">'+panelSvg()+'<div class="cap" data-keep>'+B('رسم تخطيطي بإيدي، مش بالمقياس ولا بترتيب الأزرار بالظبط. الأسماء من دليل iM-50 ص.15. شوف الجهاز نفسه.','Schematic drawn by me, not to scale and key positions are approximate. Names from the iM-50 manual p.15. Check your instrument.')+'</div></div></div>';
     h += '<div class="card">'+topic('setup')+'</div>';
     h += '<div class="card">'+topic('bs')+'<div class="sim">'+B('<b>محاكي: سمت الخلفية وزاوية الدائرة الأفقية</b>','<b>Simulator: backsight azimuth and horizontal circle</b>')+'<div class="row"><div>'+field('bs-n0','N للمحطة','Station N','100')+'</div><div>'+field('bs-e0','E للمحطة','Station E','100')+'</div></div><div class="row"><div>'+field('bs-nb','N للخلفية','Backsight N','100')+'</div><div>'+field('bs-eb','E للخلفية','Backsight E','200')+'</div></div><div class="row"><div>'+field('bs-nt','N للهدف','Target N','200')+'</div><div>'+field('bs-et','E للهدف','Target E','100')+'</div></div><button class="btn" id="bs-go" type="button">'+B('احسب','Calculate')+'</button><div id="bs-out" class="calcres" hidden></div><div class="hint">'+sim+'</div></div></div>';
     h += '<div class="card">'+topic('resec')+'<div class="sim">'+B('<b>محاكي: التقاطع الخلفي (Resection) بالمربعات الصغرى</b>','<b>Simulator: least-squares resection</b>')+'<label>'+B('نقطة معلومة في كل سطر: N E قراءة الدائرة الأفقية (درجات عشرية) المسافة (اختياري). استخدم - لتخطي قيمة.','One known point per line: N E horizontal circle reading (decimal degrees) distance (optional). Use - to skip a value.')+'</label><textarea id="rs-in" dir="ltr" spellcheck="false">200 100 323.0 100.0\n80 260 60.125 161.245\n-40 120 134.8699 141.421\n120 -60 240.125 161.245</textarea>'+field('rs-gn','تقدير أولي N','Rough start N','90')+field('rs-ge','تقدير أولي E','Rough start E','110')+'<button class="btn" id="rs-go" type="button">'+B('احسب','Calculate')+'</button><div id="rs-out" class="calcres" hidden></div><div class="hint">'+B('البيانات الافتراضية مصنوعة من محطة معروفة (100، 100)، فيجب أن تعود النتيجة إليها. الحل ببداية تقريبية، فاستخدم نقطة قريبة من المحطة. الجهاز قد يستخدم خوارزمية ووزنًا مختلفين، فتتوقع فروقًا صغيرة.','The default data was generated from a known station (100, 100), so the result should return it. The solver starts from a rough point, so give one near the station. The instrument may use a different algorithm and weighting, so expect small differences.')+'</div><div class="hint">'+sim+'</div></div></div>';
@@ -2880,14 +3129,593 @@ const EDU = (function(){
 })();
 EDU.build();
 
+// ----- Sides + diagonal area -----
+(function(){
+  const g=id=>$(id), val=id=>{ const e=g(id); if(!e) return NaN; const v=e.value.trim(); return v===''?NaN:parseFloat(v); };
+  const L2=(a,e)=> (typeof LANG!=='undefined'&&LANG==='en')?e:a;
+  const NM='ABCDEFGH';
+  const SHAPES={
+    tri :{n:3, ar:'مثلث', en:'Triangle', pts:[[.1,.15],[.35,.92],[.95,.25]]},
+    quad:{n:4, ar:'رباعي', en:'4 sides', pts:[[.08,.1],[.15,.9],[.92,.8],[.85,.08]]},
+    pent:{n:5, ar:'خماسي', en:'5 sides', pts:[[.1,.2],[.1,.8],[.5,.98],[.92,.6],[.75,.05]]},
+    hex :{n:6, ar:'سداسي', en:'6 sides', pts:[[.1,.3],[.15,.8],[.5,.98],[.9,.8],[.92,.3],[.5,.05]]},
+    bend:{n:4, ar:'فيه انحناء', en:'With a bend', pts:[[.5,.55],[.05,.95],[.95,.95],[.5,.02]]}
+  };
+  let SHAPE='quad';
+  const ERRS={nonpos:['أدخل كل الأطوال أرقامًا أكبر من صفر','Enter every length as a number greater than zero'],tri1:['الأطوال لا تكوّن مثلثًا. راجع القياسات.','These lengths cannot form a triangle. Check the measurements.'],tri2:['المثلث ACD غير ممكن. راجع القياسات.','Triangle ACD is not possible. Check the measurements.'],tri3:['BD مع AB وDA لا يكوّن مثلثًا. راجع القياسات.','BD with AB and DA does not form a triangle. Check the measurements.'],tri4:['BD مع BC وCD لا يكوّن مثلثًا. راجع القياسات.','BD with BC and CD does not form a triangle. Check the measurements.'],wide:['الأطوال لا تقفل الشكل. راجع القياسات.','These lengths do not close the shape. Check the measurements.']};
+  const DIRN=[['شمال','North'],['شمال شرق','Northeast'],['شرق','East'],['جنوب شرق','Southeast'],['جنوب','South'],['جنوب غرب','Southwest'],['غرب','West'],['شمال غرب','Northwest']];
+  const dirW=a=>{ const d=DIRN[MasahEngine.compassIdx(a)]||DIRN[0]; return L2(d[0],d[1]); };
+  function sideNames(n){ const o=[]; for(let i=0;i<n;i++) o.push(NM[i]+NM[(i+1)%n]); return o; }
+  function diagNames(n){ const o=[]; for(let k=2;k<=n-2;k++) o.push('A'+NM[k]); return o; }
+  let VALS={}; let LAST=null; let PARTS=[]; let LASTRES=null;
+  function saveVals(){ document.querySelectorAll('#sd-fields input').forEach(i=>{ VALS[SHAPE+':'+i.id]=i.value; }); }
+  function buildFields(){
+    const n=SHAPES[SHAPE].n, sn=sideNames(n), dn=diagNames(n); let h='';
+    const f=(id,lab)=>'<div><label data-l="'+lab+'">'+lab+'</label><input type="number" step="any" id="'+id+'" inputmode="decimal" value="'+esc(VALS[SHAPE+':'+id]||'')+'"></div>';
+    const items=[]; sn.forEach((x,i)=>items.push(f('sd-s'+i,x))); dn.forEach((x,i)=>items.push(f('sd-d'+i,x)));
+    if(n===4) items.push(f('sd-bd','BD'));
+    for(let i=0;i<items.length;i+=2) h+='<div class="row">'+items[i]+(items[i+1]||'')+'</div>';
+    g('sd-fields').innerHTML=h; unit();
+  }
+  function unit(){ document.querySelectorAll('#sd-fields label').forEach(l=>{ const k=l.dataset.l; l.textContent = k+(k==='BD'?L2(' (م، اختياري)',' (m, optional)'):L2(' (م)',' (m)')); }); }
+  function pickIcons(){
+    g('sd-pick').innerHTML=Object.keys(SHAPES).map(k=>{ const S=SHAPES[k]; const P=S.pts;
+      const pl=P.map(p=>(8+p[0]*84).toFixed(1)+','+(48-p[1]*40).toFixed(1)).join(' ');
+      return '<button type="button" data-shape="'+k+'" class="'+(k===SHAPE?'on':'')+'"><svg viewBox="0 0 100 52"><polygon points="'+pl+'" fill="#0F766E22" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/></svg>'+L2(S.ar,S.en)+'</button>'; }).join('');
+    g('sd-pick').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ saveVals(); SHAPE=b.dataset.shape; LASTRES=null; updRep(); g('sd-result').classList.remove('show'); g('sd-warn').innerHTML=''; clearErr('sd-err'); pickIcons(); buildFields(); template(); }));
+  }
+  function templateP(){ const S=SHAPES[SHAPE], P={}; S.pts.forEach((p,i)=>{ P[NM[i]]={e:p[0]*100,n:p[1]*100}; }); return P; }
+  function draw(P, names, withDir, bendNote){
+    const n=names.length, E=names.map(k=>P[k].e), N=names.map(k=>P[k].n);
+    const x0=Math.min(...E), x1=Math.max(...E), y0=Math.min(...N), y1=Math.max(...N);
+    const W=400,H=310,m=54,mR=108,wA=W-m-mR,hA=H-2*52, k=Math.min(wA/Math.max(x1-x0,1e-9),hA/Math.max(y1-y0,1e-9));
+    const X=p=>m+(p.e-x0)*k+(wA-(x1-x0)*k)/2, Y=p=>H-52-(p.n-y0)*k-(hA-(y1-y0)*k)/2;
+    const C0={e:E.reduce((a,b)=>a+b,0)/n,n:N.reduce((a,b)=>a+b,0)/n}, cx=X(C0), cy=Y(C0);
+    let o='<defs><marker id="sdarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker></defs>';
+    o+='<polygon points="'+names.map(k=>X(P[k]).toFixed(1)+','+Y(P[k]).toFixed(1)).join(' ')+'" fill="#0F766E1f"/>';
+    for(let k=2;k<=n-2;k++) o+='<line x1="'+X(P.A).toFixed(1)+'" y1="'+Y(P.A).toFixed(1)+'" x2="'+X(P[NM[k]]).toFixed(1)+'" y2="'+Y(P[NM[k]]).toFixed(1)+'" stroke="#B45309" stroke-width="1.6" stroke-dasharray="5 4"/>';
+    names.forEach((nm,i)=>{ const q=P[names[(i+1)%n]], p=P[nm]; const xa=X(p),ya=Y(p),xb=X(q),yb=Y(q), mx=(xa+xb)/2, my=(ya+yb)/2;
+      o+='<line x1="'+xa.toFixed(1)+'" y1="'+ya.toFixed(1)+'" x2="'+mx.toFixed(1)+'" y2="'+my.toFixed(1)+'" stroke="#0F766E" stroke-width="2.2" marker-end="url(#sdarr)"/><line x1="'+mx.toFixed(1)+'" y1="'+my.toFixed(1)+'" x2="'+xb.toFixed(1)+'" y2="'+yb.toFixed(1)+'" stroke="#0F766E" stroke-width="2.2"/>';
+      const nmS=nm+names[(i+1)%n]; const ox=mx-cx, oy=my-cy, ol=Math.hypot(ox,oy)||1, lx=mx+ox/ol*(withDir?30:14), ly=my+oy/ol*(withDir?22:13);
+      o+='<text x="'+lx.toFixed(1)+'" y="'+(ly+(withDir?-1:4)).toFixed(1)+'" font-size="12" font-weight="700" text-anchor="middle" fill="#334155">'+nmS+'</text>';
+      if(withDir) o+='<text x="'+lx.toFixed(1)+'" y="'+(ly+11).toFixed(1)+'" font-size="10.5" text-anchor="middle" fill="#0F766E">'+dirW(MasahEngine.azimuthOf(p,q))+'</text>'; });
+    names.forEach(nm=>{ const p=P[nm], ox=X(p)-cx, oy=Y(p)-cy, ol=Math.hypot(ox,oy)||1;
+      o+='<circle cx="'+X(p).toFixed(1)+'" cy="'+Y(p).toFixed(1)+'" r="4" fill="#0F766E"/><text x="'+(X(p)+ox/ol*13).toFixed(1)+'" y="'+(Y(p)+oy/ol*13+5).toFixed(1)+'" font-size="17" font-weight="800" text-anchor="middle" fill="#0f172a">'+nm+'</text>'; });
+    const rx=W-48, ry=46;
+    o+='<g stroke="#475569" stroke-width="1.5" fill="#475569"><line x1="'+rx+'" y1="'+(ry+16)+'" x2="'+rx+'" y2="'+(ry-16)+'"/><path d="M'+rx+' '+(ry-20)+' l-5 9 h10 z"/><line x1="'+(rx-14)+'" y1="'+ry+'" x2="'+(rx+14)+'" y2="'+ry+'"/></g>';
+    o+='<g font-size="11" fill="#0f172a" text-anchor="middle"><text x="'+rx+'" y="'+(ry-24)+'">'+L2('شمال','North')+'</text><text x="'+rx+'" y="'+(ry+30)+'">'+L2('جنوب','South')+'</text><text x="'+(rx+30)+'" y="'+(ry+4)+'">'+L2('شرق','East')+'</text><text x="'+(rx-30)+'" y="'+(ry+4)+'">'+L2('غرب','West')+'</text></g>';
+    g('sd-svg').innerHTML=o;
+  }
+  function caption(){ g('sd-cap').textContent = SHAPE==='bend' ? L2('ابدأ A من الركن الداخل. الخط المنقط يمر جوه القطعة.','Start A at the inward corner. The dashed line runs inside the plot.') : L2('الأسهم: امشي من ركن للتاني بالترتيب. الخط المنقط جوه القطعة.','Arrows: walk corner to corner in order. The dashed line is inside the plot.'); }
+  function template(){ const n=SHAPES[SHAPE].n; draw(templateP(), NM.slice(0,n).split(''), false); caption(); g('sd-dir-l').textContent=L2('اتجاه AB','Direction of AB'); }
+  function run(){
+    clearErr('sd-err'); g('sd-warn').innerHTML=''; g('sd-result').classList.remove('show'); g('sd-add').style.display='none'; LAST=null; LASTRES=null;
+    const n=SHAPES[SHAPE].n, sn=sideNames(n).map((_,i)=>val('sd-s'+i)), dn=diagNames(n).map((_,i)=>val('sd-d'+i));
+    let r;
+    if(n===3) r=MasahEngine.sidesTriangleArea(sn[0],sn[1],sn[2]);
+    else if(n===4){ const bd=val('sd-bd'); r=MasahEngine.sidesQuadArea(sn[0],sn[1],sn[2],sn[3],dn[0], isNaN(bd)?null:bd); }
+    else r=MasahEngine.sidesFanArea(sn,dn);
+    if(r.error){ let m; if(r.error==='tri'){ const k=r.k; const t='A'+NM[k]+NM[k+1]; m=['المثلث '+t+' غير ممكن. راجع القياسات.','Triangle '+t+' is not possible. Check the measurements.']; } else m=ERRS[r.error]||ERRS.nonpos; showErr('sd-err',L2(m[0],m[1])); return; }
+    if(!isFinite(r.area)||r.area<=0||r.area>1e12||Object.keys(r.pts).some(k=>!isFinite(r.pts[k].x)||!isFinite(r.pts[k].y))){ showErr('sd-err',L2('الأطوال كبيرة أو غير منطقية. راجع القياسات.','The lengths are too large or not realistic. Check the measurements.')); return; }
+    const names=NM.slice(0,n).split('');
+    const dirV=parseFloat(g('sd-dir').value);
+    const P=MasahEngine.orientPlot(r.pts,names,isFinite(dirV)?dirV:0,true);
+    const egy=MasahEngine.toEgyptian(r.area);
+    g('sd-m2').textContent = L2(r.area.toLocaleString('en-US',{maximumFractionDigits:2})+' م²', r.area.toLocaleString('en-US',{maximumFractionDigits:2})+' m²');
+    g('sd-egy').textContent = L2('≈ '+egy.feddan+' فدان + '+egy.qirat+' قيراط + '+egy.sahm+' سهم + '+egy.m2.toFixed(1)+' م²','≈ '+egy.feddan+' feddan + '+egy.qirat+' qirat + '+egy.sahm+' sahm + '+egy.m2.toFixed(1)+' m²');
+    let warn='', note='', block=false;
+    const D=[0,sn[0]]; for(let k=2;k<=n-2;k++) D[k]=dn[k-2]; D[n-1]=sn[n-1];
+    let tris=[]; if(n===3) tris=[[sn[0],sn[1],sn[2]]]; else if(n===4) tris=[[sn[0],sn[1],dn[0]],[sn[2],sn[3],dn[0]]]; else for(let k=1;k<=n-2;k++) tris.push([D[k],sn[k],D[k+1]]);
+    const add=t=>{ warn=(warn?warn+' ':'')+t; };
+    if(tris.some(t=>MasahEngine.triFlat(t[0],t[1],t[2]))) add(L2('فيه مثلث مفلطح جدًا: الدقة ضعيفة. غيّر الوتر أو راجع القياس.','A triangle is very flat: accuracy is poor. Change the diagonal or recheck the measurement.'));
+    if(n===4 && r.areaBD!=null){
+      const rel=Math.abs(r.areaDiff)/r.area*100;
+      note=L2('تحقق BD: المتوقع ','BD check: expected ')+'<b>'+fmt(r.bdPred,3)+'</b> '+L2('م، الفرق ','m, difference ')+'<b>'+fmt(r.bdDiff,3)+'</b> '+L2('م','m')+(rel<=0.5?' ✓':'');
+      if(rel>2){ block=true; add(L2('القياسات مش متطابقة (BD). في قياس غلط. صحّحه قبل ما تعتمد الرقم.','The measurements do not agree (BD). One is wrong. Fix it before using this number.')); }
+      else if(rel>0.5) add(L2('BD مختلف شوية عن المتوقع. راجع القياسات.','BD differs a little from the expected value. Recheck the measurements.'));
+    }
+    if(n===4 && r.convex===false && SHAPE!=='bend') add(L2('القطعة فيها انحناء. اختار "فيه انحناء" وابدأ A من الركن الداخل.','The plot has a bend. Pick "With a bend" and start A at the inward corner.'));
+    if(n>=5 && !MasahEngine.polyConvex(P,names)) add(L2('فيه ركن داخل. ابدأ A منه، وتأكد إن كل الخطوط المنقطة جوه القطعة.','There is an inward corner. Start A there and make sure every dashed line is inside the plot.'));
+    LAST = block?null:{shape:SHAPE, area:r.area, warn:!!warn};
+    const relBD=(n===4&&r.areaBD!=null)?Math.abs(r.areaDiff)/r.area*100:0, bdv=n===4?val('sd-bd'):NaN;
+    LASTRES = block?null:{shape:SHAPE,names,P,sn:sn.slice(),dn:dn.slice(),bd:(n===4&&!isNaN(bdv))?bdv:null,area:r.area,bdAmber:relBD>0.5&&relBD<=2};
+    updRep();
+    g('sd-note').innerHTML=note; g('sd-add').style.display=block?'none':''; if(warn) g('sd-warn').innerHTML='<div class="err show">'+esc(warn)+'</div>';
+    g('sd-result').classList.add('show'); draw(P,names,true); caption();
+  }
+
+  const fm2=v=>L2(v.toLocaleString('en-US',{maximumFractionDigits:2})+' م²', v.toLocaleString('en-US',{maximumFractionDigits:2})+' m²');
+  function renderParts(){
+    const has=PARTS.length>0;
+    g('sd-tot-h').textContent=L2('مجموع الأجزاء','Total of parts');
+    g('sd-tot-cap').textContent=has?'':L2('قطعة معقدة؟ قسّمها لأجزاء من غير تداخل، واحسب كل جزء وأضفه.','Complex plot? Split it into parts that do not overlap, calculate each one and add it.');
+    g('sd-split').style.display=has?'none':'';
+    g('sd-parts-list').innerHTML=PARTS.map((x,i)=>'<div class="sd-part"><span>'+(x.warn?'⚠ ':'')+L2('جزء ','Part ')+(i+1)+'</span><b>'+L2(SHAPES[x.shape].ar,SHAPES[x.shape].en)+'</b><span>'+fm2(x.area)+'</span><button type="button" data-i="'+i+'" aria-label="x">✕</button></div>').join('');
+    g('sd-parts-list').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ PARTS.splice(+b.dataset.i,1); renderParts(); }));
+    g('sd-clear').style.display=has?'':'none'; g('sd-clear').textContent=L2('امسح الكل','Clear all');
+    if(has){ const tot=PARTS.reduce((a,x)=>a+x.area,0), e=MasahEngine.toEgyptian(tot);
+      g('sd-tot-m2').textContent=fm2(tot);
+      g('sd-tot-egy').textContent=L2('≈ '+e.feddan+' فدان + '+e.qirat+' قيراط + '+e.sahm+' سهم + '+e.m2.toFixed(1)+' م²','≈ '+e.feddan+' feddan + '+e.qirat+' qirat + '+e.sahm+' sahm + '+e.m2.toFixed(1)+' m²');
+      g('sd-tot-warn').textContent=PARTS.some(x=>x.warn)?L2('⚠ فيه جزء عليه تنبيه. راجعه.','⚠ A part has a warning. Check it.'):'';
+      g('sd-total').classList.add('show'); } else g('sd-total').classList.remove('show');
+    updRep();
+  }
+  g('sd-add').addEventListener('click',()=>{ if(!LAST) return; PARTS.push(LAST); LAST=null; LASTRES=null; VALS={}; buildFields(); g('sd-result').classList.remove('show'); g('sd-warn').innerHTML=''; g('sd-add').style.display='none'; template(); renderParts(); g('sd-tot-card').scrollIntoView({block:'nearest'}); });
+  g('sd-clear').addEventListener('click',()=>{ PARTS=[]; renderParts(); });
+  g('sd-calc').addEventListener('click',run);
+  function refresh(){ pickIcons(); unit(); renderParts(); g('sd-add').textContent=L2('+ أضف للمجموع','+ Add to total'); const shown=g('sd-result').classList.contains('show'); if(shown) run(); else template(); }
+  document.querySelectorAll('button[data-lang]').forEach(b=>b.addEventListener('click',()=>setTimeout(refresh,0)));
+  window.SDX={ addNow(){ g('sd-add').click(); }, demo(shape,vals,dir){ SHAPE=shape; pickIcons(); buildFields(); Object.keys(vals).forEach(k=>{ g(k).value=vals[k]; }); if(dir!=null) g('sd-dir').value=dir; template(); } };
+
+  // ----- report: PDF / share / DXF -----
+  function updRep(){ const show=!!LASTRES||PARTS.length>0; g('sd-rep').style.display=show?'':'none'; g('sd-dxf').style.display=LASTRES?'':'none'; g('sd-rep-h').textContent=L2('تقرير','Report'); if(!show) g('sd-rep-msg').textContent=''; }
+  function repNote(t){ g('sd-rep-msg').textContent=t; setTimeout(()=>{ if(g('sd-rep-msg').textContent===t) g('sd-rep-msg').textContent=''; },7000); }
+  const num=v=>String(v), money=v=>v.toLocaleString('en-US',{maximumFractionDigits:2});
+  function reportCanvas(){
+    const W=1240,H=1754,pc=document.createElement('canvas'); pc.width=W; pc.height=H; const c=pc.getContext('2d'), ar=L2(1,0)===1;
+    const dirNow=()=>ar?'rtl':'ltr', FONT='-apple-system,Helvetica,Arial,sans-serif';
+    c.fillStyle='#fff'; c.fillRect(0,0,W,H); c.textBaseline='middle';
+    const T=(s,x,y,sz,col,wt,al,dir)=>{ c.font=(wt||'normal')+' '+sz+'px '+FONT; c.fillStyle=col; c.textAlign=al||'center'; c.direction=dir||'ltr'; c.fillText(s,x,y); };
+    const d=new Date(), ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    T(L2('المساحة من الأضلاع والوتر','Area from sides and diagonal'),W/2,80,54,'#0f172a','bold','center',dirNow()); T(ds,W/2,138,34,'#475569'); c.strokeStyle='#0F766E'; c.lineWidth=3; c.beginPath(); c.moveTo(60,172); c.lineTo(W-60,172); c.stroke();
+    let y=200;
+    if(LASTRES){
+      const R=LASTRES, names=R.names, n=names.length, P=R.P;
+      const E=names.map(k=>P[k].e), N=names.map(k=>P[k].n), x0=Math.min(...E), x1=Math.max(...E), y0=Math.min(...N), y1=Math.max(...N);
+      const bx=200,by=y+90,bw=W-400,bh=600, k=Math.min(bw/Math.max(x1-x0,1e-9),bh/Math.max(y1-y0,1e-9));
+      const X=p=>bx+(p.e-x0)*k+(bw-(x1-x0)*k)/2, Y=p=>by+bh-(p.n-y0)*k-(bh-(y1-y0)*k)/2;
+      const cx=names.reduce((a,q)=>a+X(P[q]),0)/n, cy=names.reduce((a,q)=>a+Y(P[q]),0)/n;
+      c.beginPath(); names.forEach((q,i)=>{ if(i) c.lineTo(X(P[q]),Y(P[q])); else c.moveTo(X(P[q]),Y(P[q])); }); c.closePath(); c.fillStyle='#0F766E1f'; c.fill(); c.strokeStyle='#0F766E'; c.lineWidth=5; c.lineJoin='round'; c.stroke();
+      const diags=[]; for(let q=2;q<=n-2;q++) diags.push(['A',names[q],R.dn[q-2]]); if(n===4&&R.bd!=null) diags.push(['B','D',R.bd]);
+      c.setLineDash([16,12]); c.strokeStyle='#B45309'; c.lineWidth=3;
+      diags.forEach(dg=>{ c.beginPath(); c.moveTo(X(P[dg[0]]),Y(P[dg[0]])); c.lineTo(X(P[dg[1]]),Y(P[dg[1]])); c.stroke(); }); c.setLineDash([]);
+      diags.forEach((dg,i)=>{ const ax=X(P[dg[0]]),ay=Y(P[dg[0]]),bx2=X(P[dg[1]]),by2=Y(P[dg[1]]); const mx=(ax+bx2)/2+(i?0:0), my=(ay+by2)/2, t=dg[0]+dg[1]+'  '+num(dg[2])+' m'; c.font='bold 28px '+FONT; const w=c.measureText(t).width+16; c.fillStyle='rgba(255,255,255,.9)'; c.fillRect(mx-w/2,my-20,w,40); T(t,mx,my,28,'#B45309','bold'); });
+      names.forEach((q,i)=>{ const p=P[q], p2=P[names[(i+1)%n]], xa=X(p),ya=Y(p),xb=X(p2),yb=Y(p2), mx=(xa+xb)/2, my=(ya+yb)/2, ox=mx-cx, oy=my-cy, ol=Math.hypot(ox,oy)||1;
+        T(q+names[(i+1)%n]+'  '+num(R.sn[i])+' m',mx+ox/ol*70,my+oy/ol*40,32,'#334155','bold'); });
+      names.forEach(q=>{ const p=P[q], ox=X(p)-cx, oy=Y(p)-cy, ol=Math.hypot(ox,oy)||1; c.fillStyle='#0F766E'; c.beginPath(); c.arc(X(p),Y(p),8,0,7); c.fill(); T(q,X(p)+ox/ol*34,Y(p)+oy/ol*34,44,'#0f172a','800'); });
+      const nx=W-140, ny=y+130; c.strokeStyle='#475569'; c.fillStyle='#475569'; c.lineWidth=4; c.beginPath(); c.moveTo(nx,ny+50); c.lineTo(nx,ny-40); c.stroke(); c.beginPath(); c.moveTo(nx,ny-62); c.lineTo(nx-16,ny-34); c.lineTo(nx+16,ny-34); c.closePath(); c.fill(); T('N',nx,ny-88,40,'#0f172a','bold');
+      y=by+bh+150;
+      T(money(R.area)+' m\u00b2',W/2,y,84,'#0f766e','bold'); y+=70;
+      const e=MasahEngine.toEgyptian(R.area);
+      T(L2('≈ '+e.feddan+' فدان + '+e.qirat+' قيراط + '+e.sahm+' سهم + '+e.m2.toFixed(1)+' م²','≈ '+e.feddan+' feddan + '+e.qirat+' qirat + '+e.sahm+' sahm + '+e.m2.toFixed(1)+' m²'),W/2,y,36,'#0f172a','normal','center',dirNow()); y+=52;
+      if(R.bdAmber){ T(L2('تنبيه: BD مختلف شوية عن المتوقع.','Note: BD differs a little from the expected value.'),W/2,y,30,'#B45309','bold','center',dirNow()); y+=48; }
+      y+=30;
+    }
+    if(PARTS.length){
+      c.strokeStyle='#CBD5E1'; c.lineWidth=2; c.beginPath(); c.moveTo(80,y); c.lineTo(W-80,y); c.stroke(); y+=48;
+      T(L2('مجموع الأجزاء','Total of parts'),ar?W-80:80,y,42,'#0f172a','bold',ar?'right':'left',dirNow()); y+=62;
+      PARTS.forEach((x,i)=>{ T(L2('جزء ','Part ')+(i+1)+'   '+L2(SHAPES[x.shape].ar,SHAPES[x.shape].en),ar?W-80:80,y,34,'#334155','normal',ar?'right':'left',dirNow()); T(money(x.area)+' m\u00b2',ar?80:W-80,y,34,'#0f172a','bold',ar?'left':'right'); y+=54; });
+      const tot=PARTS.reduce((a,x)=>a+x.area,0), e2=MasahEngine.toEgyptian(tot);
+      c.strokeStyle='#0F766E'; c.lineWidth=3; c.beginPath(); c.moveTo(80,y-20); c.lineTo(W-80,y-20); c.stroke(); y+=22;
+      T(L2('المجموع','Total'),ar?W-80:80,y,40,'#0f766e','bold',ar?'right':'left',dirNow()); T(money(tot)+' m\u00b2',ar?80:W-80,y,44,'#0f766e','bold',ar?'left':'right'); y+=60;
+      T(L2('≈ '+e2.feddan+' فدان + '+e2.qirat+' قيراط + '+e2.sahm+' سهم + '+e2.m2.toFixed(1)+' م²','≈ '+e2.feddan+' feddan + '+e2.qirat+' qirat + '+e2.sahm+' sahm + '+e2.m2.toFixed(1)+' m²'),ar?W-80:80,y,32,'#0f172a','normal',ar?'right':'left',dirNow());
+    }
+    return pc;
+  }
+  function fnameSD(ext){ const d=new Date(); return 'area-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.'+ext; }
+  function shareOrDownload(bytesOrText,name,type,okMsg){
+    let file=null; try{ file=new File([bytesOrText],name,{type}); }catch(e){}
+    const dl=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([bytesOrText],{type})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000); };
+    if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})) navigator.share({files:[file],title:name.replace(/\.[a-z]+$/,'')}).catch(e=>{ if(e&&e.name!=='AbortError') dl(); });
+    else { dl(); } 
+    repNote(okMsg);
+  }
+  function printPdf(){ const pc=reportCanvas(); g('sd-pimg').src=pc.toDataURL('image/png'); const sec=g('tool-sides'); sec.classList.add('printing'); window.print(); setTimeout(()=>sec.classList.remove('printing'),500); }
+  g('sd-pdf').addEventListener('click',printPdf);
+  g('sd-share').addEventListener('click',()=>{
+    if(!LASTRES&&!PARTS.length) return; let bytes=null; try{ bytes=PDFFROMCANVAS(reportCanvas()); }catch(e){}
+    let file=null; try{ file=new File([bytes],fnameSD('pdf'),{type:'application/pdf'}); }catch(e){}
+    if(!(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))){ repNote(L2('المشاركة المباشرة مش متاحة هنا. استخدمنا الطباعة: اختار حفظ PDF.','Direct sharing is not available here. Using print: choose Save as PDF.')); printPdf(); return; }
+    navigator.share({files:[file],title:'area'}).catch(e=>{ if(e&&e.name!=='AbortError') repNote(L2('تعذرت المشاركة. جرّب «احفظ PDF».','Sharing failed. Try Save PDF.')); });
+  });
+  g('sd-dxf').addEventListener('click',()=>{ if(!LASTRES) return; const r=SDDXF(LASTRES); shareOrDownload(r.text,fnameSD('dxf'),'application/dxf',L2('تم تجهيز ملف DXF بالمتر.','DXF file ready, in metres.')); });
+  window.SDX.pdfBytes=()=>PDFFROMCANVAS(reportCanvas()); window.SDX.dxf=()=>LASTRES?SDDXF(LASTRES).text:null; window.SDX.reportPng=()=>reportCanvas().toDataURL('image/png');
+  updRep();
+  pickIcons(); buildFields(); template(); renderParts();
+})();
+// ----- Standalone compass screen -----
+(function(){
+  const L2=(a,e)=> (typeof LANG!=='undefined'&&LANG==='en')?e:a;
+  const g=id=>document.getElementById(id);
+  const W8=[['شمال','North'],['شمال شرق','Northeast'],['شرق','East'],['جنوب شرق','Southeast'],['جنوب','South'],['جنوب غرب','Southwest'],['غرب','West'],['شمال غرب','Northwest']];
+  let H=null, ON=false, timer=null;
+  function rose(h){
+    const rot = h==null?0:-h;
+    let o='<circle cx="160" cy="160" r="148" fill="#fff" stroke="#CBD5E1" stroke-width="3"/>';
+    o+='<g transform="rotate('+rot.toFixed(1)+' 160 160)">';
+    for(let a=0;a<360;a+=15){ const big=a%90===0, mid=a%45===0; const r1=big?118:mid?126:134; o+='<line x1="160" y1="'+(160-r1)+'" x2="160" y2="16" stroke="'+(big?'#0f172a':'#94A3B8')+'" stroke-width="'+(big?3:1.5)+'" transform="rotate('+a+' 160 160)" style="display:none"/>'; }
+    for(let a=0;a<360;a+=15){ const big=a%90===0, mid=a%45===0; o+='<line x1="160" y1="14" x2="160" y2="'+(big?30:mid?26:21)+'" stroke="'+(big?'#0f172a':'#94A3B8')+'" stroke-width="'+(big?3:1.5)+'" transform="rotate('+a+' 160 160)"/>'; }
+    o+='<path d="M160 52 L174 160 L160 168 L146 160 Z" fill="#dc2626"/><path d="M160 268 L174 160 L160 152 L146 160 Z" fill="#94A3B8"/>';
+    const lab=[['شمال','North',0,'#dc2626'],['شرق','East',90,'#0f172a'],['جنوب','South',180,'#0f172a'],['غرب','West',270,'#0f172a']];
+    lab.forEach(l=>{ const a=l[2]*Math.PI/180, r=96; const x=160+Math.sin(a)*r, y=160-Math.cos(a)*r;
+      o+='<text x="'+x.toFixed(1)+'" y="'+(y+8).toFixed(1)+'" text-anchor="middle" font-size="24" font-weight="800" fill="'+l[3]+'" transform="rotate('+(-rot).toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+')">'+L2(l[0],l[1])+'</text>'; });
+    o+='</g><circle cx="160" cy="160" r="8" fill="#fff" stroke="#0f172a" stroke-width="3"/>';
+    o+='<path d="M160 2 L150 -8 L170 -8 Z" fill="#0f766e" transform="translate(0 12)"/>';
+    return o;
+  }
+  function render(){
+    g('cp-svg').innerHTML=rose(H);
+    if(H==null){ g('cp-deg').textContent='--'; g('cp-word').textContent=' '; }
+    else { const d=Math.round(H)%360; g('cp-deg').textContent=d+'°'; const w=W8[Math.round(H/45)%8]; g('cp-word').textContent=L2(w[0],w[1]); }
+    if(!ON) g('cp-on').textContent=L2('شغّل البوصلة','Start compass');
+  }
+  function onO(e){
+    let h=null;
+    if(typeof e.webkitCompassHeading==='number') h=e.webkitCompassHeading;
+    else if(e.absolute===true && e.alpha!=null) h=(360-e.alpha)%360;
+    else if(e.alpha!=null && e.type==='deviceorientationabsolute') h=(360-e.alpha)%360;
+    if(h!=null){ H=((h%360)+360)%360; g('cp-msg').textContent=''; clearTimeout(timer); render(); }
+  }
+  function nosupport(){ g('cp-msg').textContent=L2('الجهاز أو المتصفح ده مش بيدي اتجاه. جرّب من الموبايل في Safari.','This device or browser gives no heading. Try on a phone in Safari.'); }
+  function start(){
+    g('cp-msg').textContent='';
+    const DO=window.DeviceOrientationEvent;
+    if(!DO){ nosupport(); return; }
+    const go=()=>{ ON=true; g('cp-on').style.display='none';
+      window.addEventListener('deviceorientationabsolute',onO,true); window.addEventListener('deviceorientation',onO,true);
+      timer=setTimeout(()=>{ if(H==null){ ON=false; g('cp-on').style.display=''; nosupport(); } },3000); };
+    if(typeof DO.requestPermission==='function'){
+      DO.requestPermission().then(r=>{ if(r==='granted') go(); else g('cp-msg').textContent=L2('لازم تسمح بالوصول للبوصلة.','You need to allow compass access.'); }).catch(()=> nosupport());
+    } else go();
+  }
+  g('cp-on').addEventListener('click',start);
+  document.addEventListener('click',()=>setTimeout(render,0));
+  const q=new URLSearchParams(location.search).get('compdemo'); if(q!==null) H=parseFloat(q);
+  window.CPX={set(h){H=h;render();}};
+  render();
+})();
+/*SKDXF-START*/
+// Generic DXF writer (R2007, UTF-8 text, metres). ents: {k:'LINE',layer,col,a,b} {k:'TEXT',layer,col,x,y,h,s,rot} {k:'LWP',layer,col,pts,closed}
+function DXFBUILD(ents, layers, ext){
+  const f=n=>Number(n).toFixed(4); const P=[]; const add=(c,v)=>{ P.push(String(c),String(v)); };
+  const enc=s=>String(s==null?'':s).replace(/[\r\n]+/g,' ');
+  let hc=1; const nh=()=>(hc++).toString(16).toUpperCase();
+  const hVPORT=nh(),hLTYPE=nh(),hLAYER=nh(),hSTYLE=nh(),hVIEW=nh(),hUCS=nh(),hAPPID=nh(),hDIM=nh(),hBR=nh(),hMS=nh(),hPS=nh();
+  const E=[]; const ea=(c,v)=>{ E.push(String(c),String(v)); };
+  const ent=(type,layer,col,sub)=>{ ea(0,type); ea(5,nh()); ea(330,hMS); ea(100,'AcDbEntity'); ea(8,layer); if(col!=null) ea(62,col); ea(100,sub); };
+  ents.forEach(e=>{
+    if(e.k==='LINE'){ ent('LINE',e.layer,e.col,'AcDbLine'); ea(10,f(e.a[0])); ea(20,f(e.a[1])); ea(30,f(0)); ea(11,f(e.b[0])); ea(21,f(e.b[1])); ea(31,f(0)); }
+    else if(e.k==='TEXT'){ ent('TEXT',e.layer,e.col,'AcDbText'); ea(10,f(e.x)); ea(20,f(e.y)); ea(30,f(0)); ea(40,f(e.h)); ea(1,enc(e.s)); ea(50,f(e.rot||0)); ea(7,'SKETCH_TEXT'); ea(72,1); ea(11,f(e.x)); ea(21,f(e.y)); ea(31,f(0)); ea(100,'AcDbText'); ea(73,2); }
+    else if(e.k==='LWP'){ ent('LWPOLYLINE',e.layer,e.col,'AcDbPolyline'); ea(90,e.pts.length); ea(70,e.closed?1:0); ea(43,f(0)); e.pts.forEach(p=>{ ea(10,f(p[0])); ea(20,f(p[1])); }); }
+  });
+  add(0,'SECTION'); add(2,'HEADER');
+  add(9,'$ACADVER'); add(1,'AC1021'); add(9,'$HANDSEED'); add(5,(hc+16).toString(16).toUpperCase());
+  add(9,'$INSBASE'); add(10,f(0)); add(20,f(0)); add(30,f(0));
+  add(9,'$EXTMIN'); add(10,f(0)); add(20,f(ext.ymin||0)); add(30,f(0));
+  add(9,'$EXTMAX'); add(10,f(ext.w)); add(20,f(ext.h)); add(30,f(0));
+  add(9,'$MEASUREMENT'); add(70,1); add(9,'$INSUNITS'); add(70,6); add(9,'$LUNITS'); add(70,2); add(9,'$LUPREC'); add(70,2);
+  add(9,'$DWGCODEPAGE'); add(3,'ANSI_1252'); add(0,'ENDSEC');
+  add(0,'SECTION'); add(2,'CLASSES'); add(0,'ENDSEC');
+  add(0,'SECTION'); add(2,'TABLES');
+  const tbl=(name,h,n)=>{ add(0,'TABLE'); add(2,name); add(5,h); add(330,0); add(100,'AcDbSymbolTable'); add(70,n); };
+  tbl('VPORT',hVPORT,0); add(0,'ENDTAB');
+  tbl('LTYPE',hLTYPE,3);
+  [['ByBlock',''],['ByLayer',''],['Continuous','Solid line']].forEach(l=>{ add(0,'LTYPE'); add(5,nh()); add(330,hLTYPE); add(100,'AcDbSymbolTableRecord'); add(100,'AcDbLinetypeTableRecord'); add(2,l[0]); add(70,0); add(3,l[1]); add(72,65); add(73,0); add(40,f(0)); });
+  add(0,'ENDTAB');
+  tbl('LAYER',hLAYER,layers.length+1);
+  [['0',7]].concat(layers).forEach(l=>{ add(0,'LAYER'); add(5,nh()); add(330,hLAYER); add(100,'AcDbSymbolTableRecord'); add(100,'AcDbLayerTableRecord'); add(2,l[0]); add(70,0); add(62,l[1]); add(6,'Continuous'); });
+  add(0,'ENDTAB');
+  tbl('STYLE',hSTYLE,2);
+  [['Standard','txt'],['SKETCH_TEXT','arial.ttf']].forEach(s=>{ add(0,'STYLE'); add(5,nh()); add(330,hSTYLE); add(100,'AcDbSymbolTableRecord'); add(100,'AcDbTextStyleTableRecord'); add(2,s[0]); add(70,0); add(40,f(0)); add(41,f(1)); add(50,f(0)); add(71,0); add(42,f(0.2)); add(3,s[1]); add(4,''); });
+  add(0,'ENDTAB');
+  tbl('VIEW',hVIEW,0); add(0,'ENDTAB'); tbl('UCS',hUCS,0); add(0,'ENDTAB');
+  tbl('APPID',hAPPID,1); add(0,'APPID'); add(5,nh()); add(330,hAPPID); add(100,'AcDbSymbolTableRecord'); add(100,'AcDbRegAppTableRecord'); add(2,'ACAD'); add(70,0); add(0,'ENDTAB');
+  tbl('DIMSTYLE',hDIM,0); add(100,'AcDbDimStyleTable'); add(0,'ENDTAB');
+  tbl('BLOCK_RECORD',hBR,2);
+  [['*Model_Space',hMS],['*Paper_Space',hPS]].forEach(b=>{ add(0,'BLOCK_RECORD'); add(5,b[1]); add(330,hBR); add(100,'AcDbSymbolTableRecord'); add(100,'AcDbBlockTableRecord'); add(2,b[0]); });
+  add(0,'ENDTAB'); add(0,'ENDSEC');
+  add(0,'SECTION'); add(2,'BLOCKS');
+  [['*Model_Space',hMS],['*Paper_Space',hPS]].forEach(b=>{ add(0,'BLOCK'); add(5,nh()); add(330,b[1]); add(100,'AcDbEntity'); add(8,'0'); add(100,'AcDbBlockBegin'); add(2,b[0]); add(70,0); add(10,f(0)); add(20,f(0)); add(30,f(0)); add(3,b[0]); add(1,'');
+    add(0,'ENDBLK'); add(5,nh()); add(330,b[1]); add(100,'AcDbEntity'); add(8,'0'); add(100,'AcDbBlockEnd'); });
+  add(0,'ENDSEC');
+  add(0,'SECTION'); add(2,'ENTITIES'); P.push.apply(P,E); add(0,'ENDSEC');
+  add(0,'SECTION'); add(2,'OBJECTS'); add(0,'DICTIONARY'); add(5,nh()); add(330,0); add(100,'AcDbDictionary'); add(281,1); add(0,'ENDSEC');
+  add(0,'EOF');
+  let out=''; for(let i=0;i<P.length;i+=2) out+=P[i]+'\n'+P[i+1]+'\n';
+  return out;
+}
+// Pen sketch -> DXF. Real-world metres: scale comes from the typed lengths.
+function SKDXF(items, opt){
+  opt = opt||{};
+  const fmt=n=>String(Math.round(n*100)/100);
+  const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+  const dims=items.filter(x=>x.t==='l'&&x.len>0&&dist(x.a,x.b)>=25);
+  if(!dims.length) return {error:'noscale'};
+  const sc=dims.map(x=>x.len/dist(x.a,x.b));
+  const sorted=sc.slice().sort((a,b)=>a-b), med=sorted[sorted.length>>1];
+  const spread=(sorted[sorted.length-1]-sorted[0])/med;
+  const consistent = spread<=0.10;
+  const S = consistent ? med : sc[0];
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; const grow=p=>{ x0=Math.min(x0,p[0]); x1=Math.max(x1,p[0]); y0=Math.min(y0,p[1]); y1=Math.max(y1,p[1]); };
+  items.forEach(it=>{ if(it.t==='l'){ grow(it.a); grow(it.b); } else if(it.t==='p'){ it.pts.forEach(grow); } else if(it.t==='t'){ grow(it.p); } });
+  const X=p=>(p[0]-x0)*S, Y=p=>(y1-p[1])*S;
+  const ext=Math.max((x1-x0)*S,(y1-y0)*S,1);
+  const th=Math.max(0.1,Math.round(ext*0.015*100)/100);
+  const aci=c=>({'#dc2626':1,'#2563eb':5}[c]||7);
+  const ents=[]; let nLines=0,nTexts=0,nPoly=0,nRooms=0; const rooms=[];
+  const text=(layer,col,x,y,h,s,rot)=>{ ents.push({k:'TEXT',layer,col,x,y,h,s,rot}); nTexts++; };
+  const simplify=(pts,tol)=>{ if(pts.length<3) return pts; const keep=new Array(pts.length).fill(false); keep[0]=keep[pts.length-1]=true;
+    (function rec(a,b){ let md=0,mi=-1; const A=pts[a],B=pts[b],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1;
+      for(let i=a+1;i<b;i++){ const d=Math.abs((pts[i][0]-A[0])*dy-(pts[i][1]-A[1])*dx)/L; if(d>md){ md=d; mi=i; } }
+      if(md>tol&&mi>0){ keep[mi]=true; rec(a,mi); rec(mi,b); } })(0,pts.length-1);
+    return pts.filter((_,i)=>keep[i]); };
+  items.forEach(it=>{
+    if(it.t==='l'){
+      const dim=it.len>0&&dist(it.a,it.b)>=25, layer=dim?'SKETCH_LINES':'SKETCH_LINES_NO_DIM';
+      ents.push({k:'LINE',layer,col:aci(it.c),a:[X(it.a),Y(it.a)],b:[X(it.b),Y(it.b)]}); nLines++;
+      if(dim){
+        const ax=X(it.a),ay=Y(it.a),bx=X(it.b),by=Y(it.b), dx=bx-ax, dy=by-ay, d=Math.hypot(dx,dy)||1;
+        let nx=-dy/d, ny=dx/d; if(ny<0||(ny===0&&nx>0)){ nx=-nx; ny=-ny; }
+        let ang=Math.atan2(dy,dx)*180/Math.PI; if(ang>90) ang-=180; if(ang<=-90) ang+=180;
+        text('SKETCH_DIMENSIONS',aci(it.c),(ax+bx)/2+nx*th*0.9,(ay+by)/2+ny*th*0.9,th,String(it.len),ang);
+      }
+    } else if(it.t==='p'){
+      const pts=simplify(it.pts,4); if(pts.length<2) return;
+      ents.push({k:'LWP',layer:'SKETCH_FREEHAND',col:aci(it.c),pts:pts.map(p=>[X(p),Y(p)]),closed:false}); nPoly++;
+    } else if(it.t==='t'){
+      const x=X(it.p), y=Y(it.p); let yy=y;
+      if(it.s){ text('SKETCH_ROOMS',aci(it.c),x,yy,th*1.4,it.s,0); yy-=th*2.2; }
+      if(it.w){ text('SKETCH_ROOMS',aci(it.c),x,yy,th,String(it.w)+' x '+String(it.h),0); yy-=th*1.6; text('SKETCH_ROOMS',aci(it.c),x,yy,th*1.2,fmt(it.w*it.h)+' m\u00b2',0); nRooms++; rooms.push(it.w*it.h); }
+    }
+  });
+  if(rooms.length>=2) text('SKETCH_TOTAL',2,(x1-x0)*S/2,-th*4,th*1.3,'TOTAL '+rooms.length+' rooms: '+fmt(rooms.reduce((a,b)=>a+b,0))+' m\u00b2',0);
+  const LAYERS=[['SKETCH_LINES',7],['SKETCH_LINES_NO_DIM',8],['SKETCH_DIMENSIONS',3],['SKETCH_ROOMS',7],['SKETCH_FREEHAND',7],['SKETCH_TOTAL',2]];
+  const text_=DXFBUILD(ents,LAYERS,{w:(x1-x0)*S,h:(y1-y0)*S,ymin:-th*6});
+  return { text:text_, scale:S, spread, consistent, lines:nLines, texts:nTexts, polylines:nPoly, rooms:nRooms, extentM:[(x1-x0)*S,(y1-y0)*S], textHeight:th };
+}
+// Sides-and-diagonal plot -> DXF. pl: {names,P:{A:{e,n}..} in metres,sn:[sides],dn:[diagonals from A],bd,area}
+function SDDXF(pl){
+  const names=pl.names, n=names.length, P=pl.P, fmt=v=>String(Math.round(v*1000)/1000);
+  let e0=1e18,n0=1e18,e1=-1e18,n1=-1e18; names.forEach(k=>{ e0=Math.min(e0,P[k].e); e1=Math.max(e1,P[k].e); n0=Math.min(n0,P[k].n); n1=Math.max(n1,P[k].n); });
+  const X=k=>P[k].e-e0, Y=k=>P[k].n-n0, ext=Math.max(e1-e0,n1-n0,1), th=Math.max(0.1,Math.round(ext*0.02*100)/100);
+  const ents=[], cx=names.reduce((a,k)=>a+X(k),0)/n, cy=names.reduce((a,k)=>a+Y(k),0)/n;
+  ents.push({k:'LWP',layer:'PLOT_BOUNDARY',col:7,pts:names.map(k=>[X(k),Y(k)]),closed:true});
+  for(let k=2;k<=n-2;k++) ents.push({k:'LINE',layer:'PLOT_DIAGONALS',col:30,a:[X('A'),Y('A')],b:[X(names[k]),Y(names[k])]});
+  if(n===4&&pl.bd!=null) ents.push({k:'LINE',layer:'PLOT_DIAGONALS',col:30,a:[X('B'),Y('B')],b:[X('D'),Y('D')]});
+  const lab=(a,b,s,layer,off)=>{ const ax=X(a),ay=Y(a),bx=X(b),by=Y(b),mx=(ax+bx)/2,my=(ay+by)/2,dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy)||1; let nx=-dy/d,ny=dx/d; if((mx-cx)*nx+(my-cy)*ny<0){ nx=-nx; ny=-ny; }
+    let ang=Math.atan2(dy,dx)*180/Math.PI; if(ang>90) ang-=180; if(ang<=-90) ang+=180; ents.push({k:'TEXT',layer,col:3,x:mx+nx*th*off,y:my+ny*th*off,h:th,s,rot:ang}); };
+  names.forEach((k,i)=>lab(k,names[(i+1)%n],k+names[(i+1)%n]+' '+fmt(pl.sn[i]),'PLOT_DIMENSIONS',1.0));
+  for(let k=2;k<=n-2;k++) lab('A',names[k],'A'+names[k]+' '+fmt(pl.dn[k-2]),'PLOT_DIAGONALS_TEXT',-0.0+0.9);
+  if(n===4&&pl.bd!=null) lab('B','D','BD '+fmt(pl.bd),'PLOT_DIAGONALS_TEXT',0.9);
+  names.forEach(k=>{ const ox=X(k)-cx,oy=Y(k)-cy,ol=Math.hypot(ox,oy)||1; ents.push({k:'TEXT',layer:'PLOT_POINTS',col:7,x:X(k)+ox/ol*th*1.6,y:Y(k)+oy/ol*th*1.6,h:th*1.4,s:k,rot:0}); });
+  ents.push({k:'TEXT',layer:'PLOT_AREA',col:2,x:cx,y:cy,h:th*1.5,s:fmt(Math.round(pl.area*100)/100)+' m\u00b2',rot:0});
+  const nax=(e1-e0)+th*4; ents.push({k:'LINE',layer:'PLOT_NORTH',col:7,a:[nax,0],b:[nax,th*5]}); ents.push({k:'LWP',layer:'PLOT_NORTH',col:7,pts:[[nax-th*0.5,th*4],[nax,th*5],[nax+th*0.5,th*4]],closed:false}); ents.push({k:'TEXT',layer:'PLOT_NORTH',col:7,x:nax,y:th*6.2,h:th*1.2,s:'N',rot:0});
+  const LAYERS=[['PLOT_BOUNDARY',7],['PLOT_DIAGONALS',30],['PLOT_DIAGONALS_TEXT',3],['PLOT_DIMENSIONS',3],['PLOT_POINTS',7],['PLOT_AREA',2],['PLOT_NORTH',7]];
+  return { text:DXFBUILD(ents,LAYERS,{w:nax+th*2,h:Math.max(n1-n0,th*8),ymin:0}), entities:ents.length };
+}
+// Canvas page -> single-page A4 PDF bytes (image page, no outside service)
+function PDFFROMCANVAS(pc){
+  const b64=pc.toDataURL('image/jpeg',0.92).split(',')[1], bin=atob(b64);
+  const jpg=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) jpg[i]=bin.charCodeAt(i);
+  const enc=new TextEncoder(), parts=[], offs=[]; let len=0;
+  const add=u=>{ parts.push(u); len+=u.length; }, addS=t=>add(enc.encode(t));
+  addS('%PDF-1.4\n');
+  const obj=(n,body)=>{ offs[n]=len; addS(n+' 0 obj\n'+body+'\nendobj\n'); };
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>'); obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+  offs[4]=len; addS('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+pc.width+' /Height '+pc.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n'); add(jpg); addS('\nendstream\nendobj\n');
+  const cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q'; obj(5,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+  const xr=len; let x='xref\n0 6\n0000000000 65535 f \n'; for(let i=1;i<=5;i++) x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+  addS(x+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+  const out=new Uint8Array(len); let p=0; parts.forEach(u=>{ out.set(u,p); p+=u.length; }); return out;
+}
+/*SKDXF-END*/
+// ----- Pen sketch screen -----
+(function(){
+  const L2=(a,e)=> (typeof LANG!=='undefined'&&LANG==='en')?e:a;
+  const g=id=>document.getElementById(id);
+  const cv=g('sk-canvas'), ctx=cv.getContext('2d'); ctx.scale(2,2);
+  const VW=1000, VH=1250;
+  let curId=null, items=[], mode='pen', color='#0f172a', width=5, cur=null, pend=null, clearArm=0;
+  const normD=t=>String(t).replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x660)).replace(/\u066B/g,'.').replace(/,/g,'.').trim();
+  const fmt=n=>String(Math.round(n*100)/100);
+  function drawLine(a,b,c,w,dash){ ctx.strokeStyle=c; ctx.lineWidth=w; ctx.lineCap='round'; ctx.setLineDash(dash?[14,12]:[]); ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); ctx.setLineDash([]); }
+  function label(it){
+    if(it.len==null) return;
+    const mx=(it.a[0]+it.b[0])/2, my=(it.a[1]+it.b[1])/2, dx=it.b[0]-it.a[0], dy=it.b[1]-it.a[1], d=Math.hypot(dx,dy)||1;
+    let nx=-dy/d, ny=dx/d; if(ny>0||(ny===0&&nx>0)){ nx=-nx; ny=-ny; }
+    const t=String(it.len)+' '+L2('م','m');
+    ctx.font='bold 40px -apple-system,Helvetica,Arial,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    const w=ctx.measureText(t).width+16, x=mx+nx*34, y=my+ny*34;
+    ctx.fillStyle='rgba(255,255,255,.92)'; ctx.fillRect(x-w/2,y-24,w,48);
+    ctx.fillStyle=it.c; ctx.fillText(t,x,y);
+  }
+  function redraw(){
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,VW,VH);
+    ctx.strokeStyle='#eef2f7'; ctx.lineWidth=1; ctx.setLineDash([]);
+    for(let x=0;x<=VW;x+=50){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,VH); ctx.stroke(); }
+    for(let y=0;y<=VH;y+=50){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(VW,y); ctx.stroke(); }
+    items.forEach(it=>{
+      if(it.t==='p'){ ctx.strokeStyle=it.c; ctx.lineWidth=it.w; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.beginPath(); it.pts.forEach((p,i)=>{ if(i) ctx.lineTo(p[0],p[1]); else ctx.moveTo(p[0],p[1]); }); if(it.pts.length===1) ctx.lineTo(it.pts[0][0]+.1,it.pts[0][1]); ctx.stroke(); }
+      else if(it.t==='l'){ drawLine(it.a,it.b,it.c,it.w); if(it.len!=null){ const dx=it.b[0]-it.a[0], dy=it.b[1]-it.a[1], d=Math.hypot(dx,dy)||1, nx=-dy/d*14, ny=dx/d*14; drawLine([it.a[0]-nx,it.a[1]-ny],[it.a[0]+nx,it.a[1]+ny],it.c,3); drawLine([it.b[0]-nx,it.b[1]-ny],[it.b[0]+nx,it.b[1]+ny],it.c,3); } label(it); }
+      else if(it.t==='t'){ ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle=it.c; let y=it.p[1];
+        if(it.s){ ctx.font='bold 52px -apple-system,Helvetica,Arial,sans-serif'; ctx.fillText(it.s,it.p[0],y); y+=52; }
+        if(it.w){ ctx.font='34px -apple-system,Helvetica,Arial,sans-serif'; ctx.fillText(String(it.w)+' \u00d7 '+String(it.h),it.p[0],y); y+=44; ctx.font='bold 46px -apple-system,Helvetica,Arial,sans-serif'; ctx.fillText(fmt(it.w*it.h)+' '+L2('م\u00b2','m\u00b2'),it.p[0],y); } }
+    });
+    const rooms=items.filter(x=>x.t==='t'&&x.w);
+    if(rooms.length>=2){ const tot=rooms.reduce((a,x)=>a+x.w*x.h,0), t=L2('مجموع ','Total ')+rooms.length+L2(' غرف: ',' rooms: ')+fmt(tot)+' '+L2('م\u00b2','m\u00b2');
+      ctx.font='bold 40px -apple-system,Helvetica,Arial,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; const w=ctx.measureText(t).width+30; ctx.fillStyle='#ecfdf5'; ctx.fillRect(VW/2-w/2,VH-78,w,56); ctx.strokeStyle='#0f766e'; ctx.lineWidth=2; ctx.strokeRect(VW/2-w/2,VH-78,w,56); ctx.fillStyle='#0f766e'; ctx.fillText(t,VW/2,VH-50); }
+    if(cur&&cur.t==='l') drawLine(cur.a,cur.b,cur.c,cur.w,true);
+  }
+  function pos(e){ const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*VW,(e.clientY-r.top)/r.height*VH]; }
+  function snap(a,b){ const dx=b[0]-a[0], dy=b[1]-a[1], d=Math.hypot(dx,dy); if(d<1) return b; const ang=Math.abs(Math.atan2(dy,dx))*180/Math.PI; if(ang<5||ang>175) return [b[0],a[1]]; if(Math.abs(ang-90)<5) return [a[0],b[1]]; return b; }
+  function cap(){ g('sk-cap').textContent = mode==='pen'?L2('ارسم بإصبعك أو بالقلم.','Draw with your finger or pencil.'):mode==='line'?L2('اسحب من نقطة لنقطة، وبعدين اكتب الطول بالمتر.','Drag from point to point, then type the length in metres.'):L2('اضغط مكان الاسم على الرسم.','Tap where the name goes.'); }
+  function bar(kind,p){ pend={kind,p}; g('sk-bar').hidden=false; g('sk-bar-l').textContent=kind==='len'?L2('الطول (م)','Length (m)'):L2('الاسم','Name'); const i=g('sk-bar-i'); i.value=''; i.setAttribute('inputmode',kind==='len'?'decimal':'text'); g('sk-bar-dim').style.display=kind==='len'?'none':'flex'; g('sk-bar-a').value=''; g('sk-bar-b').value=''; try{ i.focus(); }catch(e){} }
+  function closeBar(){ pend=null; g('sk-bar').hidden=true; }
+  function okBar(){
+    if(!pend) return; const v=g('sk-bar-i').value.trim();
+    if(pend.kind==='len'){ const n=parseFloat(normD(v)); if(isFinite(n)&&n>0){ const it=items[items.length-1]; if(it&&it.t==='l') it.len=n; } }
+    else {
+      const A=g('sk-bar-a').value.trim(), B=g('sk-bar-b').value.trim(); let w=null,h=null;
+      if(A||B){ w=parseFloat(normD(A)); h=parseFloat(normD(B)); if(!(w>0)||!(h>0)){ g('sk-bar-l').textContent=L2('اكتب الطول والعرض معًا بأرقام أكبر من صفر','Enter both length and width above zero'); return; } }
+      if(v||w){ const it={t:'t',p:pend.p,s:v,c:color}; if(w){ it.w=w; it.h=h; } items.push(it); }
+    }
+    closeBar(); redraw(); save();
+  }
+  cv.addEventListener('pointerdown',e=>{
+    e.preventDefault(); if(pend) okBar(); const p=pos(e);
+    try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+    if(mode==='pen') cur={t:'p',c:color,w:width,pts:[p]};
+    else if(mode==='line') cur={t:'l',c:color,w:width,a:p,b:p,len:null};
+    else { bar('txt',p); cur=null; }
+    redraw();
+  });
+  cv.addEventListener('pointermove',e=>{
+    if(!cur) return; e.preventDefault(); const p=pos(e);
+    if(cur.t==='p') cur.pts.push(p); else cur.b=snap(cur.a,p);
+    redraw();
+  });
+  function up(e){
+    if(!cur) return; const it=cur; cur=null;
+    if(it.t==='p') items.push(it);
+    else if(Math.hypot(it.b[0]-it.a[0],it.b[1]-it.a[1])>=25){ items.push(it); bar('len'); }
+    redraw(); save();
+  }
+  cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+  g('sk-bar-ok').addEventListener('click',okBar);
+  g('sk-bar-no').addEventListener('click',()=>{ closeBar(); redraw(); });
+  ['sk-bar-a','sk-bar-b'].forEach(i=>g(i).addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); okBar(); } }));
+  g('sk-bar-i').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); okBar(); } });
+  g('sk-modes').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; mode=b.dataset.m; [...g('sk-modes').children].forEach(x=>x.classList.toggle('on',x===b)); closeBar(); cap(); });
+  g('sk-colors').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; color=b.dataset.c; [...g('sk-colors').children].forEach(x=>x.classList.toggle('on',x===b)); });
+  g('sk-widths').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; width=+b.dataset.w; [...g('sk-widths').children].forEach(x=>x.classList.toggle('on',x===b)); });
+  g('sk-undo').addEventListener('click',()=>{ closeBar(); items.pop(); redraw(); save(); });
+  function clearLbl(){ g('sk-clear').title=''; }
+  g('sk-clear').addEventListener('click',()=>{
+    if(!items.length) return;
+    if(!clearArm){ clearArm=1; g('sk-clear').style.borderColor='#dc2626'; g('sk-cap').textContent=L2('اضغط على سلة المسح مرة تانية للتأكيد.','Tap the bin again to confirm.'); setTimeout(()=>{ clearArm=0; g('sk-clear').style.borderColor=''; cap(); },3000); return; }
+    clearArm=0; g('sk-clear').style.borderColor=''; items=[]; closeBar(); redraw(); cap(); save();
+  });
+  function prep(){
+    closeBar(); redraw(); g('sk-img').src=cv.toDataURL('image/png');
+    const t=g('sk-title').value.trim(), d=new Date(); const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const h=g('print-head'); h.innerHTML='<div style="border-bottom:2px solid #0F766E;padding:6px 0;margin-bottom:8px;font-size:18px"><b>'+esc(t||L2('رسم بالقلم','Pen sketch'))+'</b> · <span dir="ltr">'+ds+'</span></div>'; return h;
+  }
+  g('sk-pdf').addEventListener('click',()=>{ const h=prep(); h.style.display='block'; window.print(); setTimeout(()=>{ h.style.display='none'; },500); });
+  document.addEventListener('click',()=>setTimeout(()=>{ cap(); redraw(); status(); renderList(); },0));
+  window.SKX={ prep, items:()=>items, setMode(m){ const b=g('sk-modes').querySelector('[data-m='+m+']'); b.click(); }, ok:okBar };
+
+  const K='masah.sk.';
+  const jget=(k,d)=>{ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } };
+  let delArm=0, okAt=null, bad=false, note='';
+  function setNote(t){ note=t; status(); setTimeout(()=>{ note=''; status(); },7000); }
+  const newId=()=>'s'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36);
+  const hhmm=t=>{ const d=new Date(t); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
+  function status(){
+    const el=g('sk-saved'); el.classList.toggle('bad',bad||!!note);
+    el.textContent = note ? note : bad ? L2('تعذر الحفظ على الجهاز. صدّر PDF الآن.','Could not save on this device. Export a PDF now.') : (okAt? L2('✓ تم الحفظ تلقائيًا ','✓ Saved automatically ')+hhmm(okAt):'');
+  }
+  function renderList(){
+    let idx=jget(K+'index',[]); if(!Array.isArray(idx)) idx=[]; const sel=g('sk-list'); sel.innerHTML='';
+    const ids=idx.map(x=>x.id); if(curId&&ids.indexOf(curId)<0) idx.unshift({id:curId,title:g('sk-title').value.trim(),ts:Date.now()});
+    idx.forEach(x=>{ const o=document.createElement('option'); o.value=x.id; o.textContent=(x.id===curId?g('sk-title').value.trim():x.title)||L2('رسم بدون اسم','Untitled sketch'); sel.appendChild(o); });
+    sel.value=curId;
+  }
+  function save(){
+    if(!curId) return;
+    try{
+      const t=g('sk-title').value.trim(), now=Date.now();
+      let idx=jget(K+'index',[]).filter(x=>x.id!==curId);
+      if(items.length||t){
+        localStorage.setItem(K+curId,JSON.stringify({title:t,items:items,ts:now}));
+        idx.unshift({id:curId,title:t,ts:now});
+      } else { localStorage.removeItem(K+curId); }
+      localStorage.setItem(K+'index',JSON.stringify(idx)); localStorage.setItem(K+'cur',curId);
+      okAt=now; bad=false;
+    }catch(e){ bad=true; }
+    status(); renderList();
+  }
+  function cleanItems(a){
+    if(!Array.isArray(a)) return []; const ok=n=>typeof n==='number'&&isFinite(n), pt=p=>Array.isArray(p)&&p.length>=2&&ok(p[0])&&ok(p[1]);
+    return a.filter(it=>it&&typeof it==='object'&&((it.t==='p'&&Array.isArray(it.pts)&&it.pts.length>0&&it.pts.length<20000&&it.pts.every(pt))||(it.t==='l'&&pt(it.a)&&pt(it.b))||(it.t==='t'&&pt(it.p)))).map(it=>{
+      it.c=(typeof it.c==='string'&&/^#[0-9a-f]{6}$/i.test(it.c))?it.c:'#0f172a';
+      if(it.t==='t'){ it.s=String(it.s==null?'':it.s).slice(0,80); if(!(ok(it.w)&&ok(it.h)&&it.w>0&&it.h>0)){ delete it.w; delete it.h; } }
+      else { it.w=ok(it.w)&&it.w>0&&it.w<100?it.w:5; if(it.t==='l') it.len=(ok(it.len)&&it.len>0)?it.len:null; }
+      return it; });
+  }
+  function loadId(id){
+    const d=jget(K+id,null); curId=id; items=cleanItems(d&&d.items); g('sk-title').value=String((d&&d.title)||'').slice(0,60); closeBar(); redraw();
+    try{ localStorage.setItem(K+'cur',id); }catch(e){}
+    okAt=d&&d.ts?d.ts:null; bad=false; status(); renderList();
+  }
+  function newSketch(){ save(); loadId(newId()); okAt=null; status(); }
+  g('sk-new').addEventListener('click',newSketch);
+  g('sk-list').addEventListener('change',e=>{ const id=e.target.value; save(); loadId(id); });
+  g('sk-del').addEventListener('click',()=>{
+    if(!delArm){ delArm=1; g('sk-del').style.color='#b91c1c'; g('sk-del').textContent=L2('اضغط تاني للتأكيد','Tap again'); setTimeout(()=>{ delArm=0; g('sk-del').style.color=''; g('sk-del').textContent=L2('حذف','Delete'); },3000); return; }
+    delArm=0; g('sk-del').style.color=''; g('sk-del').textContent=L2('حذف','Delete');
+    try{ localStorage.removeItem(K+curId); const idx=jget(K+'index',[]).filter(x=>x.id!==curId); localStorage.setItem(K+'index',JSON.stringify(idx)); curId=null; if(idx.length) loadId(idx[0].id); else loadId(newId()); }catch(e){ bad=true; status(); }
+  });
+  let tt=null; g('sk-title').addEventListener('input',()=>{ clearTimeout(tt); tt=setTimeout(save,400); });
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') save(); });
+  window.addEventListener('pagehide',save);
+
+  function pageCanvas(){
+    const W=1240,H=1754,pc=document.createElement('canvas'); pc.width=W; pc.height=H; const c=pc.getContext('2d');
+    c.fillStyle='#fff'; c.fillRect(0,0,W,H);
+    const t=g('sk-title').value.trim()||L2('رسم بالقلم','Pen sketch'), d=new Date(), ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    c.textAlign='center'; c.textBaseline='middle'; c.fillStyle='#0f172a'; c.font='bold 54px -apple-system,Helvetica,Arial,sans-serif'; c.fillText(t,W/2,80);
+    c.fillStyle='#475569'; c.font='34px -apple-system,Helvetica,Arial,sans-serif'; c.fillText(ds,W/2,138);
+    c.strokeStyle='#0F766E'; c.lineWidth=3; c.beginPath(); c.moveTo(60,172); c.lineTo(W-60,172); c.stroke();
+    const ah=H-172-60, aw=ah*0.8, x=(W-aw)/2; c.drawImage(cv,x,190,aw,ah-20); c.strokeStyle='#CBD5E1'; c.lineWidth=2; c.strokeRect(x,190,aw,ah-20);
+    return pc;
+  }
+  function buildPdf(){
+    closeBar(); redraw(); const pc=pageCanvas(); const b64=pc.toDataURL('image/jpeg',0.92).split(',')[1], bin=atob(b64);
+    const jpg=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) jpg[i]=bin.charCodeAt(i);
+    const enc=new TextEncoder(), parts=[], offs=[]; let len=0;
+    const add=u=>{ parts.push(u); len+=u.length; }, addS=t=>add(enc.encode(t));
+    addS('%PDF-1.4\n');
+    const obj=(n,body)=>{ offs[n]=len; addS(n+' 0 obj\n'+body+'\nendobj\n'); };
+    obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+    obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+    offs[4]=len; addS('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+pc.width+' /Height '+pc.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n'); add(jpg); addS('\nendstream\nendobj\n');
+    const cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q'; obj(5,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+    const xr=len; let x='xref\n0 6\n0000000000 65535 f \n'; for(let i=1;i<=5;i++) x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+    addS(x+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+    const out=new Uint8Array(len); let p=0; parts.forEach(u=>{ out.set(u,p); p+=u.length; }); return out;
+  }
+  function fname(){ const t=g('sk-title').value.trim().replace(/[\\/:*?"<>|]+/g,' ').trim(), d=new Date(); return (t||'sketch')+' '+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.pdf'; }
+  function sharePdf(){
+    let file=null;
+    try{ file=new File([buildPdf()],fname(),{type:'application/pdf'}); }catch(e){ file=null; }
+    const ok=file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]});
+    if(!ok){ setNote(L2('المشاركة المباشرة مش متاحة هنا. استخدمنا الطباعة بدل كده: اختار حفظ PDF.','Direct sharing is not available here. Using print instead: choose Save as PDF.')); g('sk-pdf').click(); return; }
+    navigator.share({files:[file],title:file.name.replace(/\.pdf$/,'')}).catch(e=>{ if(e&&e.name!=='AbortError')setNote(L2('تعذرت المشاركة. جرّب «احفظ PDF».','Sharing failed. Try Save PDF.')); });
+  }
+  g('sk-share').addEventListener('click',sharePdf);
+
+  let dxfArm=0;
+  function saveDxf(){
+    const r=SKDXF(items,{});
+    if(r.error){ setNote(L2('اكتب طول خط واحد على الأقل علشان الرسم يتحول لمتر.','Type the length of at least one line so the drawing can be converted to metres.')); return; }
+    if(!r.consistent && !dxfArm){ dxfArm=1; setTimeout(()=>{ dxfArm=0; },9000);
+      setNote(L2('الرسم مش بمقياس ثابت (فرق '+Math.round(r.spread*100)+'%). الأطوال المكتوبة صحيحة، لكن شكل الرسم تقريبي. اضغط حفظ DXF تاني لو موافق.','The sketch is not to one scale (difference '+Math.round(r.spread*100)+'%). The typed lengths are right, but the drawn shape is approximate. Tap Save DXF again to accept.')); return; }
+    dxfArm=0;
+    const name=fname().replace(/\.pdf$/,'.dxf');
+    let file=null; try{ file=new File([r.text],name,{type:'application/dxf'}); }catch(e){}
+    const dl=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([r.text],{type:'application/dxf'})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000); };
+    if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})) navigator.share({files:[file],title:name.replace(/\.dxf$/,'')}).catch(e=>{ if(e&&e.name!=='AbortError') dl(); });
+    else dl();
+    setNote(L2('تم تجهيز ملف DXF بالمتر.','DXF file ready, in metres.'));
+  }
+  g('sk-dxf').addEventListener('click',saveDxf);
+  window.SKX.saveDxf=saveDxf; window.SKX.buildPdf=buildPdf; window.SKX.sharePdf=sharePdf; window.SKX.save=save; window.SKX.cur=()=>curId; window.SKX.newSketch=newSketch;
+  try{ const c=jget(K+'cur',null); let idx=jget(K+'index',[]); if(!Array.isArray(idx)) idx=[]; idx=idx.filter(x=>x&&typeof x.id==='string'); loadId(c&&(idx.some(x=>x.id===c)||localStorage.getItem(K+c))?c:(idx[0]?idx[0].id:newId())); }catch(e){ items=[]; curId=newId(); }
+  cap(); redraw();
+})();
 // ----- Home screen -----
 const HOME_TILES = [
   ['tool-area','المساحة','مساحة ومحيط وأقطار قطعة الأرض من الإحداثيات','<path d="M3 17 L17 3 L21 7 L7 21 Z"/>'],
+  ['tool-sides','المساحة من الأضلاع','مساحة قطعة من أطوال الأضلاع والوتر (هيرون)','<path d="M4 18 L8 5 L20 8 L17 19 Z"/><path d="M8 5 L17 19" stroke-dasharray="2 2"/>'],
   ['tool-forward','اتجاه ومسافة','حساب إحداثيات من اتجاه ومسافة','<circle cx="12" cy="12" r="9"/><path d="M12 3 L15 12 L12 21 L9 12 Z" fill="currentColor" stroke="none"/>'],
   ['tool-inverse','بين نقطتين','المسافة والسمت بين نقطتين','<circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12 L17 12"/>'],
   ['tool-leveling','الميزان','دفتر الميزان مع فحص القفل','<path d="M3 12 L21 12"/><circle cx="12" cy="12" r="3"/><path d="M3 8 L3 16 M21 8 L21 16"/>'],
   ['tool-traverse','مضلع','تقفيل مضلع مغلق أو مفتوح','<path d="M12 3 L21 9 L17 21 L7 21 L3 9 Z"/>'],
   ['tool-earth','كميات','حفر وردم بالمثلثات TIN','<path d="M3 18 L9 8 L14 14 L17 10 L21 18 Z"/>'],
+  ['tool-compass','البوصلة','اتجاه الشمال والجنوب والشرق والغرب','<circle cx="12" cy="12" r="9"/><path d="M12 4 L15 12 L12 20 L9 12 Z" fill="currentColor" stroke="none"/>'],
+  ['tool-sketch','رسم بالقلم','ارسم بإصبعك أو القلم، واكتب الأطوال بالمتر، واحفظ PDF','<path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z"/>'],
   ['tool-target','استهداف','الوصول لنقطة بالـ GPS','<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1 L12 5 M12 19 L12 23 M1 12 L5 12 M19 12 L23 12"/>'],
   ['tool-target#dms-card','محول الحزام / DMS','الحزام الأحمر وWGS84 ودرجات/دقائق/ثواني','<path d="M4 8 L16 8 M16 8 L13 5 M16 8 L13 11"/><path d="M20 16 L8 16 M8 16 L11 13 M8 16 L11 19"/>'],
   ['tool-learn-level','تعلّم الميزان','كل صيغ الميزانية بأمثلة محلولة وحاسبات','<path d="M4 5 L12 3 L20 5 L20 19 L12 21 L4 19 Z"/><path d="M12 3 L12 21"/>'],
@@ -2902,8 +3730,8 @@ const HOME_TILES = [
 ];
 const HOME_GROUPS = [
   ['المناسيب', ['tool-stake','tool-leveling','tool-learn-beg','tool-learn-level']],
-  ['الإحداثيات', ['tool-area','tool-inverse','tool-forward','tool-traverse','tool-learn-ts']],
-  ['GPS وملفات SDR', ['tool-target','tool-target#dms-card','tool-record']],
+  ['الإحداثيات', ['tool-sketch','tool-area','tool-sides','tool-inverse','tool-forward','tool-traverse','tool-learn-ts']],
+  ['GPS وملفات SDR', ['tool-compass','tool-target','tool-target#dms-card','tool-record']],
   ['الكميات والوحدات', ['tool-earth','tool-road','tool-units']],
   ['المشاريع والإعدادات', ['tool-projects','tool-settings']]
 ];
@@ -2983,9 +3811,12 @@ function showHome(){ activateTool('tool-home'); }
     $('st-cp-fs').value = 1.230; $('st-cp-bs').value = 1.830;
     $('tr-e1').value=1000; $('tr-n1').value=1000; $('tr-az1').value=30; $('tr-z1').value=10.000; $('tr-zret').value=10.012;
     addTrRow('P1',90.004,100.02,10.000); addTrRow('P2',89.995,99.98,10.050); addTrRow('P3',90.006,100.01,10.100); addTrRow('P4',89.997,100.00,10.080);
+    (function(){ const sh=q.get('sdshape')||'quad'; const D={tri:{'sd-s0':13,'sd-s1':14,'sd-s2':15},quad:{'sd-s0':60,'sd-s1':80,'sd-s2':96,'sd-s3':28,'sd-d0':100,'sd-bd':80},bend:{'sd-s0':42.4264,'sd-s1':60,'sd-s2':67.0820,'sd-s3':30,'sd-d0':42.4264},pent:{'sd-s0':40,'sd-s1':40,'sd-s2':40,'sd-s3':40,'sd-s4':40,'sd-d0':64.7214,'sd-d1':64.7214},hex:{'sd-s0':30,'sd-s1':30,'sd-s2':30,'sd-s3':30,'sd-s4':30,'sd-s5':30,'sd-d0':51.9615,'sd-d1':60,'sd-d2':51.9615}}; SDX.demo(sh,D[sh]);
+      if(q.get('sdparts')==='1'){ ['quad','tri','hex'].forEach(k=>{ SDX.demo(k,D[k]); $('sd-calc').click(); SDX.addNow(); }); SDX.demo('quad',D.quad); }
+      if(q.get('sdwarn')==='1'){ SDX.demo('quad',Object.assign({},D.quad,{'sd-bd':87})); } })();
     if(q.get('run')==='1'){
       setTimeout(()=>{
-        $('calc-area').click(); $('calc-forward').click(); $('calc-inverse').click(); $('calc-leveling').click();
+        $('calc-area').click(); $('sd-calc').click(); $('calc-forward').click(); $('calc-inverse').click(); $('calc-leveling').click();
         $('tg-convert').click(); $('dm-go1').click(); $('ew-go').click();
         $('dm-lat').value='30°02′39.84″N'; $('dm-lon').value='31°14′08.52″E'; $('dm-go2').click();
         if(TARGET) simulateFix(TARGET.lat-0.00028, TARGET.lon-0.00033, 4.2, 65);

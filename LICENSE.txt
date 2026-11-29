@@ -1,0 +1,8 @@
+Masah (مساح) - Copyright (c) 2026 Ali. All rights reserved.
+
+Anyone may use this app free of charge.
+Copying the source, changing it, selling it or republishing it as your own requires the owner's written permission.
+The app is provided as is, without warranty. Results depend on the measurements the user types in and must be checked before any legal or construction use.
+
+Third-party code: none. No libraries, fonts or CDNs are used.
+Sokkia is a trademark of its owner. This app has no affiliation with Sokkia.
