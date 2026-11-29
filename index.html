@@ -48,7 +48,7 @@
   td input, td select{padding:6px 3px; font-size:14px; min-width:0; width:100%; text-align:center; direction:ltr;}
   input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
   input[type=number]{-moz-appearance:textfield; appearance:textfield;}
-  #lv-table th:last-child, #st-table th:last-child, #area-table th:last-child{width:30px;}
+  #st-table th:last-child, #area-table th:last-child{width:30px;}
   th{background:var(--bg); color:var(--muted); font-weight:600;}
   td input{padding:6px; font-size:14px; border:1px solid transparent; background:transparent; text-align:center;}
   td input:focus{outline:none; border-color:var(--primary); background:#fff;}
@@ -239,7 +239,7 @@
   <!-- ============ AREA TOOL ============ -->
   <section class="tool" id="tool-area">
     <div class="card">
-      <h2>المساحة من الإحداثيات <span class="badge">شمال / شرق</span></h2>
+      <h2>حساب مساحة بالإحداثيات <span class="badge">شمال / شرق</span></h2>
       <p class="hint">أدخل النقاط بالترتيب حول محيط القطعة (شمال N وشرق E بالمتر). يمكن إضافة نقطة من GPS الهاتف (تقريبية).</p>
       <table id="area-table">
         <thead><tr><th>النقطة</th><th>شمال N</th><th>شرق E</th><th></th></tr></thead>
@@ -278,7 +278,7 @@
   <!-- ============ SIDES + DIAGONAL AREA ============ -->
   <section class="tool" id="tool-sides">
     <div class="card">
-      <h2>المساحة من الأضلاع والوتر</h2>
+      <h2>حساب مساحة بالمقاسات</h2>
       <div class="sd-pick" id="sd-pick" role="group"></div>
       <div class="sd-cap" id="sd-cap"></div>
       <svg id="sd-svg" viewBox="0 0 400 310" preserveAspectRatio="xMidYMid meet" style="width:100%;margin:6px 0"></svg>
@@ -316,26 +316,6 @@
   </section>
 
   <!-- ============ FORWARD (COGO) ============ -->
-  <section class="tool" id="tool-forward">
-    <div class="card">
-      <h2>حساب إحداثيات من اتجاه ومسافة</h2>
-      <p class="hint">السمت (الازيموث) بالدرجات من الشمال مع عقارب الساعة.</p>
-      <div class="row">
-        <div><label>شمال النقطة المعلومة N</label><input type="number" step="any" id="fw-n" inputmode="decimal"></div>
-        <div><label>شرقها E</label><input type="number" step="any" id="fw-e" inputmode="decimal"></div>
-      </div>
-      <div class="row">
-        <div><label>السمت (°)</label><input type="number" step="any" id="fw-az" inputmode="decimal" placeholder="0 – 360"></div>
-        <div><label>المسافة (م)</label><input type="number" step="any" id="fw-d" inputmode="decimal"></div>
-      </div>
-      <button class="btn" id="calc-forward">احسب النقطة الجديدة</button>
-      <div class="err" id="fw-err"></div>
-      <div class="result" id="fw-result">
-        <div class="line">شمال N: <b id="fw-rn"></b></div>
-        <div class="line">شرق E: <b id="fw-re"></b></div>
-      </div>
-    </div>
-  </section>
 
   <!-- ============ INVERSE ============ -->
   <section class="tool" id="tool-inverse">
@@ -359,33 +339,37 @@
   </section>
 
   <!-- ============ LEVELING ============ -->
-  <section class="tool" id="tool-leveling">
-    <div class="card">
-      <h2>الميزان — طريقة منسوب الأداة (HI)</h2>
-      <p class="hint">BS قراءة خلفية، IS وسيطة، FS أمامية. صف نقطة التغيير يحمل FS وBS معًا.</p>
-      <label>منسوب نقطة البداية (م)</label>
-      <input type="number" step="any" id="lv-start" inputmode="decimal" placeholder="مثال: 10.000">
-      <div class="keybox"><label>منسوب الروبير الأخير المعلوم (لحساب خطأ القفل)</label>
-      <input type="number" step="any" id="lv-end-known" inputmode="decimal" placeholder="أدخله لفحص القفل">
-      <p class="hint">بدونه لا يمكن فحص القفل. الفحص الحسابي وحده لا يكشف أخطاء القراءة.</p></div>
-      <table id="lv-table">
-        <thead><tr><th>النقطة</th><th>BS</th><th>IS</th><th>FS</th><th></th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <button class="addrow" id="add-lv-row">+ إضافة صف</button>
-      <button class="btn" id="calc-leveling">احسب المناسيب</button>
-      <div class="err" id="lv-err"></div>
-      <div id="lv-output"></div>
-    </div>
-  </section>
 
   <!-- ============ TRAVERSE CLOSURE ============ -->
   <section class="tool" id="tool-traverse">
+    <div class="card" id="tr-modes-card">
+      <h2><span class="lng-ar" data-keep>ترافيرس</span><span class="lng-en" data-keep>Traverse</span></h2>
+      <div class="row" id="tr-modes" role="group">
+        <button type="button" class="btn" data-m="xyz"><span class="lng-ar" data-keep>إحداثيات E, N, Z</span><span class="lng-en" data-keep>Coordinates E, N, Z</span></button>
+        <button type="button" class="btn ghost" data-m="ang"><span class="lng-ar" data-keep>زوايا + مسافات</span><span class="lng-en" data-keep>Angles + distances</span></button>
+      </div>
+    </div>
+    <div class="card" id="tr-xyz">
+      <h2><span class="lng-ar" data-keep>نقاط بالإحداثيات</span><span class="lng-en" data-keep>Points by coordinates</span></h2>
+      <p class="hint"><span class="lng-ar" data-keep>اكتب النقاط واحدة تحت الأخرى بالترتيب حوالين القطعة. E = شرق، N = شمال، Z = المنسوب (اختياري). البرنامج بيقفل آخر نقطة على الأولى لوحده، فمتكررش النقطة الأولى في الآخر.</span><span class="lng-en" data-keep>Enter the points one under the other, in order around the plot. E = easting, N = northing, Z = level (optional). The last point is joined to the first automatically, so do not repeat the first point at the end.</span></p>
+      <label><span class="lng-ar" data-keep>آخر صف في الجدول</span><span class="lng-en" data-keep>Last row in the table</span></label>
+      <select id="xy-last"><option value="ret">آخر نقطة = عودة للأولى (توزيع الخطأ)</option><option value="plain">آخر نقطة عادية (بدون توزيع)</option></select>
+      <table id="xy-table" style="table-layout:fixed;width:100%"><colgroup><col style="width:26px"><col><col><col style="width:22%"><col style="width:34px"></colgroup>
+        <thead><tr><th>#</th><th>E</th><th>N</th><th>Z</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <button class="addrow" id="xy-add" type="button"><span class="lng-ar" data-keep>+ إضافة نقطة</span><span class="lng-en" data-keep>+ Add point</span></button>
+      <button class="btn" id="xy-calc" type="button"><span class="lng-ar" data-keep>تقفيل</span><span class="lng-en" data-keep>Close traverse</span></button>
+      <button class="btn ghost" id="xy-clear" type="button"><span class="lng-ar" data-keep>مسح الكل</span><span class="lng-en" data-keep>Clear all</span></button>
+      <div class="err" id="xy-err"></div>
+      <div id="xy-out"></div>
+    </div>
+    <div id="tr-ang-wrap" style="display:none">
     <div class="card">
-      <h2>تقفيل مضلع <span class="badge">زوايا + مسافات</span></h2>
+      <h2>تقفيل ترافيرس <span class="badge">زوايا + مسافات</span></h2>
       <p class="hint">أدخل المحطات بالترتيب: الزاوية المقاسة عند كل محطة (بالدرجات العشرية) والمسافة منها للمحطة التالية. توزيع الخطأ بطريقة بوديتش (توزيع تقريبي شائع، وليس مربعات صغرى). في المضلع المفتوح اترك مسافة المحطة الأخيرة فارغة.</p>
       <div class="row">
-        <div><label>نوع المضلع</label><select id="tr-type"><option value="closed">مغلق (يعود للبداية)</option><option value="link">مفتوح بين نقطتين معلومتين</option></select></div>
+        <div><label>نوع الترافيرس</label><select id="tr-type"><option value="closed">مغلق (يعود للبداية)</option><option value="link">مفتوح بين نقطتين معلومتين</option></select></div>
         <div><label>اتجاه الزوايا</label><select id="tr-dir"><option value="left">يسار (عكس عقارب الساعة)</option><option value="right">يمين (مع عقارب الساعة)</option></select></div>
       </div>
       <div class="row">
@@ -415,6 +399,7 @@
       <button class="btn" id="tr-calc">احسب التقفيل</button>
       <div class="err" id="tr-err"></div>
       <div id="tr-out"></div>
+    </div>
     </div>
   </section>
 
@@ -448,7 +433,7 @@
         <button type="button" id="sk-clear" class="sk-ic" aria-label="مسح الكل"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7 L19 7 M9 7 L9 4 L15 4 L15 7 M7 7 L8 20 L16 20 L17 7"/></svg></button>
       </div>
       <div class="sk-cap sk-ui" id="sk-cap"></div>
-      <div class="sk-bar sk-ui" id="sk-bar" hidden><span id="sk-bar-l"></span><input id="sk-bar-i" type="text" inputmode="decimal"><button type="button" class="btn" id="sk-bar-ok">✓</button><button type="button" class="btn ghost" id="sk-bar-no">✕</button><div class="sk-dim" id="sk-bar-dim"><span>مساحة الغرفة (اختياري)</span><input id="sk-bar-a" type="text" inputmode="decimal" placeholder="الطول (م)"><b>×</b><input id="sk-bar-b" type="text" inputmode="decimal" placeholder="العرض (م)"><small>للغرفة المستطيلة فقط. غير مستطيلة؟ استخدم شاشة «المساحة من الأضلاع».</small></div></div>
+      <div class="sk-bar sk-ui" id="sk-bar" hidden><span id="sk-bar-l"></span><input id="sk-bar-i" type="text" inputmode="decimal"><button type="button" class="btn" id="sk-bar-ok">✓</button><button type="button" class="btn ghost" id="sk-bar-no">✕</button><div class="sk-dim" id="sk-bar-dim"><span>مساحة الغرفة (اختياري)</span><input id="sk-bar-a" type="text" inputmode="decimal" placeholder="الطول (م)"><b>×</b><input id="sk-bar-b" type="text" inputmode="decimal" placeholder="العرض (م)"><small>للغرفة المستطيلة فقط. غير مستطيلة؟ استخدم شاشة «حساب مساحة بالمقاسات».</small></div></div>
       <canvas id="sk-canvas" width="2000" height="2500"></canvas>
       <img id="sk-img" alt="">
       <div class="sk-ui sk-share"><button class="btn" id="sk-share" type="button">شارك PDF</button><button class="btn ghost" id="sk-pdf" type="button">احفظ PDF</button><button class="btn ghost" id="sk-dxf" type="button">حفظ DXF</button></div>
@@ -625,13 +610,13 @@
   <!-- ============ STAKEOUT BY LEVEL ============ -->
   <section class="tool" id="tool-stake">
     <div class="card">
-      <h2>توقيع منسوب بالقامة <span class="badge">HI</span></h2>
-      <p class="hint">منسوب سطح الميزان (HI) = منسوب الروبير + القراءة الخلفية (زائد). أدخل منسوب الروبير وقراءتك على القامة فوقه.</p>
+      <h2>توقيع بالميزان <span class="badge"><span class="lng-ar" data-keep>منسوب الأداة</span><span class="lng-en" data-keep>HI</span></span></h2>
+      <p class="hint"><span class="lng-ar" data-keep>منسوب الأداة = منسوب الروبير + القراءة الخلفية (زائد). أدخل منسوب الروبير وقراءتك على القامة فوقه.</span><span class="lng-en" data-keep>Level height (HI) = benchmark level + backsight reading (BS). Enter the benchmark level and your staff reading on it.</span></p>
       <div class="row">
-        <div><label>منسوب الروبير BM (م)</label><input type="number" step="any" id="st-bm" inputmode="decimal" placeholder="10.000"></div>
-        <div><label>القراءة الخلفية BS (م)</label><input type="number" step="any" id="st-bs" inputmode="decimal" placeholder="1.520"></div>
+        <div><label><span class="lng-ar" data-keep>منسوب الروبير (م)</span><span class="lng-en" data-keep>Benchmark BM level (m)</span></label><input type="number" step="any" id="st-bm" inputmode="decimal" placeholder="10.000"></div>
+        <div><label><span class="lng-ar" data-keep>القراءة الخلفية (م)</span><span class="lng-en" data-keep>Backsight reading BS (m)</span></label><input type="number" step="any" id="st-bs" inputmode="decimal" placeholder="1.520"></div>
       </div>
-      <button class="btn" id="st-set-hi">احسب منسوب سطح الميزان HI</button>
+      <button class="btn" id="st-set-hi"><span class="lng-ar" data-keep>احسب منسوب الأداة</span><span class="lng-en" data-keep>Calculate HI</span></button>
       <div class="err" id="st-err"></div>
       <div class="result" id="st-hi-box">
         <div class="big" id="st-hi-val"></div>
@@ -640,7 +625,7 @@
     </div>
     <div class="card">
       <h2>أهداف التوقيع</h2>
-      <p class="hint">لكل هدف: القراءة المطلوبة = منسوب سطح الميزان (HI) − المنسوب المطلوب. أدخل المنسوب التصميمي لتحصل على القراءة المطلوبة، ثم أدخل قراءتك الفعلية لتحصل على الحفر/الردم.</p>
+      <p class="hint"><span class="lng-ar" data-keep>لكل هدف: القراءة المطلوبة = منسوب الأداة − المنسوب المطلوب. أدخل المنسوب التصميمي لتحصل على القراءة المطلوبة، ثم أدخل قراءتك الفعلية لتحصل على الحفر/الردم.</span><span class="lng-en" data-keep>For each target: Required reading = HI − required level. Enter the design level to get the required reading, then enter your actual reading to get cut/fill.</span></p>
       <table id="st-table">
         <thead><tr><th>الهدف</th><th>منسوب تصميمي</th><th>قراءة مطلوبة</th><th>قراءة فعلية</th><th>النتيجة</th><th></th></tr></thead>
         <tbody></tbody>
@@ -648,13 +633,13 @@
       <button class="addrow" id="st-add">+ إضافة هدف</button>
     </div>
     <div class="card">
-      <h2>نقطة تغيير (HI جديد)</h2>
+      <h2><span class="lng-ar" data-keep>نقطة تغيير (منسوب أداة جديد)</span><span class="lng-en" data-keep>Change point (new HI)</span></h2>
       <p class="hint">عند نقل الجهاز: أدخل القراءة الأمامية على نقطة التغيير ثم الخلفية الجديدة.</p>
       <div class="row">
-        <div><label>قراءة أمامية FS على نقطة التغيير</label><input type="number" step="any" id="st-cp-fs" inputmode="decimal"></div>
-        <div><label>قراءة خلفية BS جديدة</label><input type="number" step="any" id="st-cp-bs" inputmode="decimal"></div>
+        <div><label><span class="lng-ar" data-keep>قراءة أمامية على نقطة التغيير</span><span class="lng-en" data-keep>Foresight reading FS on the change point</span></label><input type="number" step="any" id="st-cp-fs" inputmode="decimal"></div>
+        <div><label><span class="lng-ar" data-keep>قراءة خلفية جديدة</span><span class="lng-en" data-keep>New backsight reading BS</span></label><input type="number" step="any" id="st-cp-bs" inputmode="decimal"></div>
       </div>
-      <button class="btn" id="st-cp">احسب HI الجديد</button>
+      <button class="btn" id="st-cp"><span class="lng-ar" data-keep>احسب منسوب الأداة الجديد</span><span class="lng-en" data-keep>Calculate new HI</span></button>
       <div id="st-cp-out"></div>
     </div>
   </section>
@@ -663,27 +648,30 @@
   <section class="tool" id="tool-earth">
     <div class="card">
       <h2>حساب الكميات (حفر/ردم) <span class="badge">TIN</span></h2>
-      <p class="hint">يحسب بالمثلثات (TIN) من نقاط الطبيعة: إما مقابل <b>منسوب مخطط</b> (مستوى أفقي أو مائل)، أو بين <b>سطحين</b> (طبيعة قبل وبعد). كل سطر نقطة: <b>اسم(اختياري) E N Z</b>، أو ارفع ملف SDR.</p>
+      <p class="hint">يحسب الحفر والردم بالمثلثات (TIN) بين سطح الطبيعة والسطح بعد الحفر. اختار ملف SDR لكل سطح، أو الصق النقاط (سطر لكل نقطة: اسم E N Z). الوضع الثاني: الطبيعة مقابل منسوب مخطط واحد.</p>
       <label>الوضع</label>
-      <select id="ew-mode"><option value="level">طبيعة مقابل منسوب مخطط</option><option value="surfaces">سطحان: قبل وبعد الحفر</option></select>
-      <label id="ew-l1">نقاط الطبيعة (E N Z)</label>
-      <textarea id="ew-a" rows="6" dir="ltr" placeholder="1 1000 2000 100.25"></textarea>
-      <input type="file" id="ew-fa" accept=".sdr,.txt,.csv" style="margin-top:6px">
-      <div id="ew-b-box" style="display:none">
-        <label>السطح بعد الحفر / التصميمي (E N Z)</label>
-        <textarea id="ew-b" rows="6" dir="ltr"></textarea>
-        <input type="file" id="ew-fb" accept=".sdr,.txt,.csv" style="margin-top:6px">
+      <select id="ew-mode"><option value="surfaces">سطحان: الطبيعة وبعد الحفر (الأساسي)</option><option value="level">طبيعة مقابل منسوب مخطط (ثانوي)</option></select>
+      <div class="ew-slot" style="border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px">
+        <label id="ew-l1" style="margin-top:0"><b>1) سطح الطبيعة (قبل الحفر)</b></label>
+        <input type="file" id="ew-fa" style="margin-top:4px">
+        <div class="hint" id="ew-sa" style="margin:4px 0">لم يُختر ملف بعد.</div>
+        <label>أو الصق النقاط (E N Z)</label>
+        <textarea id="ew-a" rows="4" dir="ltr" placeholder="1 1000 2000 100.25"></textarea>
       </div>
+      <div id="ew-b-box" class="ew-slot" style="border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px">
+        <label style="margin-top:0"><b>2) السطح بعد الحفر</b></label>
+        <input type="file" id="ew-fb" style="margin-top:4px">
+        <div class="hint" id="ew-sb" style="margin:4px 0">لم يُختر ملف بعد.</div>
+        <label>أو الصق النقاط (E N Z)</label>
+        <textarea id="ew-b" rows="4" dir="ltr"></textarea>
+      </div>
+      <p class="hint">الملف يُختار من ذاكرة الهاتف أو من تطبيق «الملفات». لو الملف وصلك على واتساب، احفظه أولاً في «الملفات» ثم اختره هنا. الملفات المقبولة: SDR فقط (تُقرأ النقاط اللي لها منسوب). للصق: سطر لكل نقطة اسم E N Z.</p>
       <div id="ew-level-box">
         <div class="row">
           <div><label>المنسوب المخطط (م)</label><input type="number" step="any" id="ew-level" inputmode="decimal"></div>
           <div></div>
         </div>
-        <div class="row">
-          <div><label>ميل شرقي % (اختياري)</label><input type="number" step="any" id="ew-sx" inputmode="decimal" value="0"></div>
-          <div><label>ميل شمالي % (اختياري)</label><input type="number" step="any" id="ew-sy" inputmode="decimal" value="0"></div>
-        </div>
-        <p class="hint">المنسوب المخطط يُقاس عند أول نقطة في القائمة؛ والميل يتغير منه بمعدل % لكل متر.</p>
+        <p class="hint">منسوب أفقي واحد لكل الموقع. الحفر = الأرض أعلى منه، والردم = الأرض أقل منه.</p>
       </div>
       <div id="ew-warn"></div>
       <button class="btn" id="ew-go">احسب الكميات</button>
@@ -695,6 +683,8 @@
         <div class="line" id="ew-area"></div>
         <div class="sub" id="ew-note"></div>
       </div>
+      <div class="sk-share" id="ew-exp" style="display:none;margin-top:10px"><button class="btn" id="ew-pdf" type="button">شارك PDF</button><button class="btn ghost" id="ew-dxf" type="button">حفظ DXF</button></div>
+      <div class="hint" id="ew-expn"></div>
       <canvas id="ew-map" width="700" height="520" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:10px;display:none"></canvas>
       <p class="hint">الخريطة: <b style="color:#dc2626">أحمر = حفر</b> · <b style="color:#2563eb">أزرق = ردم</b></p>
       <p class="hint"><b>حدود:</b> الحساب على مثلثات تصل نقاطك مباشرة، فيعتمد على كفاية النقاط وتوزيعها (لا يرى ما بين النقاط ولا الأسطح الرأسية). حدود المنطقة = الغلاف المحدب للنقاط. الحفر = (الطبيعة − المخطط) الموجب. <b>نموذج أولي لم يُجرَّب ميدانيًا</b>، قارنه بحساب يدوي قبل الاعتماد.</p>
@@ -709,9 +699,9 @@
       <select id="st-fed-preset"><option value="4200.833">الفدان القياسي: 4200.833 م²</option><option value="4200">4200 م² (تقريبي مستخدم أحيانًا)</option><option value="custom">قيمة الشركة (أدخلها)</option></select>
       <input type="number" step="any" id="st-fed" inputmode="decimal" dir="ltr">
       <p class="hint">تغيّر هذه القيمة كل تحويلات الفدان والقيراط والسهم في التطبيق. اطلب قيمة الشركة الرسمية من إدارتك قبل الاعتماد.</p>
-      <label>حد الخطأ الزاوي في المضلع (ثانية × √n)</label>
+      <label>حد الخطأ الزاوي في الترافيرس (ثانية × √n)</label>
       <input type="number" step="any" id="st-ang" inputmode="decimal" dir="ltr">
-      <label>أسوأ دقة خطية مقبولة في المضلع (1 : ؟)</label>
+      <label>أسوأ دقة خطية مقبولة في الترافيرس (1 : ؟)</label>
       <input type="number" step="1" id="st-prec" inputmode="numeric" dir="ltr">
       <label>حد خطأ قفل الميزانية (مم)</label>
       <input type="number" step="any" id="st-lvtol" inputmode="decimal" dir="ltr">
@@ -758,7 +748,7 @@
   <section class="tool" id="tool-projects">
     <div class="card">
       <h2>مشاريعي المحفوظة</h2>
-      <p class="hint">يحفظ المشروع بالاسم والتاريخ: نقاط الجوب وكل مدخلات الأدوات (المساحة والميزانية والمضلع والتوقيع والكميات...). التخزين على هذا الجهاز فقط. خذ نسخة احتياطية بانتظام.</p>
+      <p class="hint">يحفظ المشروع بالاسم والتاريخ: نقاط الجوب وكل مدخلات الأدوات (المساحة والميزانية والترافيرس والتوقيع والكميات...). التخزين على هذا الجهاز فقط. خذ نسخة احتياطية بانتظام.</p>
       <label>اسم المشروع</label>
       <input id="pj-name" placeholder="مثال: موقع 12 - ميزانية">
       <button class="btn" id="pj-save" type="button" style="margin-top:10px">حفظ المشروع الحالي</button>
@@ -777,14 +767,12 @@
 
 <nav class="tabs">
   <button data-tool="tool-home" class="active"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 L12 3 L21 11"/><path d="M5 10 L5 21 L19 21 L19 10"/></svg></span>الرئيسية</button>
-  <button data-tool="tool-area"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 L17 3 L21 7 L7 21 Z"/><path d="M8 12 L10 14 M12 8 L14 10"/></svg></span>المساحة</button>
-  <button data-tool="tool-forward"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3 L15 12 L12 21 L9 12 Z" fill="currentColor" stroke="none"/></svg></span>اتجاه ومسافة</button>
+  <button data-tool="tool-area"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 L17 3 L21 7 L7 21 Z"/><path d="M8 12 L10 14 M12 8 L14 10"/></svg></span>حساب مساحة بالإحداثيات</button>
   <button data-tool="tool-inverse"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12 L17 12"/></svg></span>بين نقطتين</button>
-  <button data-tool="tool-leveling"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12 L21 12"/><circle cx="12" cy="12" r="3"/><path d="M3 8 L3 16 M21 8 L21 16"/></svg></span>الميزان</button>
-  <button data-tool="tool-traverse"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 L21 9 L17 21 L7 21 L3 9 Z"/></svg></span>مضلع</button>
+  <button data-tool="tool-traverse"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 L21 9 L17 21 L7 21 L3 9 Z"/></svg></span>ترافيرس</button>
   <button data-tool="tool-target"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1 L12 5 M12 19 L12 23 M1 12 L5 12 M19 12 L23 12"/></svg></span>استهداف</button>
   <button data-tool="tool-record"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2 C7 2 4 6 4 10 c0 6 8 12 8 12 s8-6 8-12 c0-4-3-8-8-8 Z"/></svg></span>تسجيل</button>
-  <button data-tool="tool-stake"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 L12 21 M8 7 L16 7 M9 12 L15 12 M10 17 L14 17"/></svg></span>توقيع</button>
+  <button data-tool="tool-stake"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 L12 21 M8 7 L16 7 M9 12 L15 12 M10 17 L14 17"/></svg></span>توقيعبالميزان</button>
   <button data-tool="tool-earth"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18 L9 8 L14 14 L17 10 L21 18 Z"/></svg></span>كميات</button>
   <button data-tool="tool-learn-beg"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5 L12 3 L20 5 L20 19 L12 21 L4 19 Z"/></svg></span>للمبتدئين</button>
   <button data-tool="tool-learn-level"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5 L12 3 L20 5 L20 19 L12 21 L4 19 Z"/></svg></span>تعلّم الميزان</button>
@@ -794,28 +782,32 @@
 
 <script>
 /* ---------- الواجهة ثنائية اللغة: العربية/English (ترجمة العرض فقط، لا تمس الحسابات) ---------- */
-const I18N_EN = {"،":",","، أو ارفع ملف":", or upload a file","، أو بين":", or between","، اختياري للقفل الزاوي":", optional for angular closure","، دقة الهاتف عادة":", phone accuracy is usually","، قارنه بحساب يدوي قبل الاعتماد":", compare it with a hand calculation before relying on it","، والعكس":", and vice versa","، وتم اختبار مطابقته لصيغة ملفك نفسه":", and its match to your file's own format was tested","، وسيحوّلها التطبيق إلى إحداثيات جغرافية ويرشدك إليها من موقعك الحالي":", and the app converts them to geographic coordinates and guides you to it from your current location","، وليس بديلًا عن جهاز التوتال ستيشن":", and it is not a substitute for the total station","آيفون":"iPhone","أحمر":"Red","أدخل":"Enter","أدخل إحداثيات البداية وسمت أول ضلع":"Enter the start coordinates and the azimuth of the first side","أدخل إحداثيات النقطة كما في ملف الجهاز":"Enter the point coordinates as they appear in the instrument file","أدخل إحداثيات نقطة النهاية المعلومة":"Enter the coordinates of the known end point","أدخل القراءة الأمامية على نقطة التغيير ثم الخلفية الجديدة":"Enter the foresight reading on the change point, then the new backsight","أدخل المحطات بالترتيب":"Enter the stations in order","القراءة المطلوبة = منسوب سطح الميزان (HI) − المنسوب المطلوب. أدخل المنسوب التصميمي لتحصل على القراءة المطلوبة، ثم أدخل قراءتك الفعلية لتحصل على الحفر":"Enter the design level to get the required reading, then your actual reading to get the cut","أدخل المنسوب المخطط":"Enter the planned level","أدخل النقاط بالترتيب حول محيط القطعة":"Enter the points in order around the plot boundary","أدخل شرق":"Enter easting","أدخل قراءة واحدة على الأقل":"Enter at least one reading","أدخل منسوب المكتب المعلوم وقراءتك الخلفية عليه لحساب منسوب الأداة":"Enter the known benchmark level and your backsight on it to compute the instrument height","أدخل منسوب المكتب والقراءة الخلفية":"Enter the benchmark level and the backsight","أدخل منسوب نقطة البداية":"Enter the start point level","أزرق":"Blue","أسطر غير مفهومة في السطح الأول":"Unreadable lines in the first surface","أسطر غير مفهومة في السطح الثاني":"Unreadable lines in the second surface","أضف النقاط المعدلة إلى الجوب":"Add the adjusted points to the job","أضيفت":"Added","أعلى":"High","أفضل دقة":"Best accuracy","أقطار مختارة":"Selected diagonals","أقل من":"Less than","أكر":"Acre","أكمل إحداثيات كل النقاط أولاً":"Complete the coordinates of all points first","أكمل الزاوية عند المحطة":"Complete the angle at the station","أكمل المسافة من المحطة":"Complete the distance from the station","أكمل كل الحقول":"Fill in all fields","أكمل معاملات الشبكة المخصصة":"Complete the custom grid parameters","أمامية":"Forward","أمثلة":"Examples","أهداف التوقيع":"Setting-out targets","أو":"or","أو امشِ بضع خطوات":"or walk a few steps","أو شمال":"or north","أولاً":"first","إحداثيات الشبكة":"Grid coordinates","إزاحة شرق":"False easting","إزاحة شمال":"False northing","إسقاط محلي":"Local projection","إضافة صف":"Add row","إضافة محطة":"Add station","إضافة نقطة":"Add point","إضافة نقطة من":"Add a point from","إضافة هدف":"Add target","إلى":"to","إلى خط العرض والطول بالدرجات العشرية و":"to latitude and longitude in decimal degrees and ","إما مقابل":"either against","إن لم يظهر اتجاه البوصلة":"If the compass direction does not show","إيقاف":"Stop","ابدأ الإرشاد":"Start guidance","اتجاه الزوايا":"Angle direction","اتجاه هاتفك":"Your phone heading","اتجاه ومسافة":"Direction & distance","احسب":"Calculate","احسب التقفيل":"Compute closure","احسب الكميات":"Calculate quantities","احسب المساحة":"Calculate area","احسب المناسيب":"Calculate levels","احسب النقطة الجديدة":"Calculate the new point","احسب منسوب الأداة":"Calculate instrument height","اختار نقطتين غير متجاورتين واضغط":"Pick two non-adjacent points and tap","اختياري":"optional","اختياري لقفل المنسوب":"optional, for level closure","اختياري، لحساب خطأ القفل":"optional, to compute the closure error","استهداف":"Navigate","استهداف نقطة من ملف":"Target a point from an SDR file","استيراد ملف":"Import file","اسم":"Name","اسم الجوب":"Job name","اضغط":"Tap","اكتمل المتوسط":"Averaging complete","الأداة مناسبة":"The tool is suitable","الأرض":"Ground","الأضلاع":"Sides","الأقطار":"Diagonals","الإجمالي":"Total","الإحداثيات المعدلة":"Adjusted coordinates","الإدخال يقبل عشري مثل":"Input accepts decimal like","الإرشاد الحي في الموقع":"Live guidance on site","الإهليج":"Ellipsoid","الاتجاه":"Direction","الازيموث":"Azimuth","البداية":"Start","البنفسجي الممتد":"Extended Purple","التحويل من":"The conversion from","التصميمي":"Design","التوزيع بوديتش التقريبي وليس مربعات صغرى":"Bowditch distribution is approximate, not least squares","الجديد":"New","الحجوم بدون معامل انتفاش":"Volumes exclude a swell factor","الحزام الأحمر":"Red Belt","الحزام الأزرق":"Blue Belt","الحزام البنفسجي":"Purple Belt","الحساب على مثلثات تصل نقاطك مباشرة، فيعتمد على كفاية النقاط وتوزيعها":"The calculation is on triangles that connect your points directly, so it depends on how many points you have and how they are spread","الحسابات تتم على جهازك، وفتح الصفحة يحتاج إنترنت":"Calculations run on your device, opening the page needs internet","الحفر":"Cut","الخريطة":"Map","الخطأ الخطي":"Linear error","الدقة":"Precision","الدقة الآن":"Precision now","الذهاب والعودة داخل الأداة متسق على مستوى المليمتر، لكن هذا لا يعني دقة":"The round trip inside the tool is consistent at millimetre level, but that does not mean an accuracy of","الردم":"Fill","الزاوية":"Angle","الزاوية المقاسة عند كل محطة":"The angle measured at each station","الزوايا استُخدمت كما رُصدت":"Angles were used as observed","السطح الثاني يحتاج":"The second surface needs","السطح بعد الحفر":"Surface after excavation","السطح قبل الحفر":"Surface before excavation","السطح يحتاج":"The surface needs","السمت":"Azimuth","السمت يجب أن يكون بين":"The azimuth must be between","الشبكة":"Grid","الشبكة المخصصة لا تطبّق تحويل مرجع":"A custom grid does not apply a datum shift","الشمال":"North","الصافي":"Net","الضلع":"Side","الطبيعة":"Ground","الطول":"Length","العرض شمال":"Latitude is north","الغلاف المحدب للنقاط":"The convex hull of the points","القراءة الخلفية":"Backsight reading","القطر":"Diagonal","القيمة":"Value","المتصفح لا يدعم":"The browser does not support","المحطة":"Station","المحيط":"Perimeter","المخطط":"Planned","المرصود عند العودة للبداية":"Observed on returning to the start","المساحة":"Area","المساحة من الإحداثيات":"Area from coordinates","المسافة":"Distance","المسافة للهدف":"Distance to target","المسافة م":"Distance m","المسافة والسمت بين نقطتين":"Distance and azimuth between two points","المضلع يتقاطع ذاتيًا بين الضلع":"The polygon self-intersects between side","المعدل":"Adjusted","المغلق يحتاج":"A closed traverse needs","المقدار":"Magnitude","المنسوب":"Level","المنسوب المخطط":"Planned level","المنسوب المخطط يُقاس عند أول نقطة في القائمة؛ والميل يتغير منه بمعدل":"The planned level is measured at the first point in the list; the slope changes from it at a rate of","المنسوب المعلوم لنقطة النهاية":"Known level of the end point","الموجب":"positive","الميزان":"Leveling","المُصدَّر بنفس تخطيط ملف جهازك":"Exported in the same layout as your instrument file","النتيجة":"Result","النتيجة خارج النطاق":"Result out of range","النتيجة خارج نطاق مصر التقريبي، تأكد من اختيار الحزام الصحيح وترتيب":"The result is outside the approximate Egypt range, check the selected belt and the E/N order","النقاط تُضاف بإحداثيات المضلع كما أدخلتها":"Points are added with the traverse coordinates as you entered them","النقاط محفوظة على جهازك فقط":"Points are saved on your device only","النقطة":"Point","النقطة خارج نطاق مصر التقريبي":"The point is outside the approximate Egypt range","النهاية المعلومة":"Known end","الهاتف":"Phone","الهاتف عادة":"Phone is usually","الهدف":"Target","الوتر بين نقطتين غير متجاورتين":"The chord between two non-adjacent points","الوحدات":"Units","الوضع":"Mode","انتشار القراءات حتى":"Reading spread up to","انضغاط":"compaction","بالدرجات العشرية":"in decimal degrees","بالدرجات من الشمال مع عقارب الساعة":"in degrees from north, clockwise","بالمتر":"in metres","بدء التسجيل":"Start recording","بدون خطأ خطي":"No linear error","بدون قفل زاوي":"No angular closure","بصراحة":"honestly","بعد نقطة تغيير عند منسوب":"After a change point at level","بناء جوب نقاط":"Build a point job","بوديتش":"Bowditch","بين نقطتين":"Between two points","توقيع":"Set out","توقيع منسوب بالقامة":"Set out a level with a staff","تحويل وإرشاد":"Convert and guide","تحويل وتوقيع الهدف":"Convert and set target","تحويل وحدات المساحة":"Area unit converter","تسجيل":"Record","تسجيل نقطة من":"Record a point from","تصدير":"Export","تعذر التحويل لهذه القيم":"Could not convert these values","تعذر تحديد الموقع":"Could not get location","تعذر تفعيل البوصلة":"Could not enable the compass","تفعيل البوصلة":"Enable compass","تقريبية":"approximate","تقفيل تام":"Perfect closure","تقفيل مضلع":"Traverse closure","تم تجاهل":"ignored","تنبيه":"Note","توزيع الخطأ بطريقة بوديتش":"Error distribution by the Bowditch method","توزيع تقريبي شائع، وليس مربعات صغرى":"Common approximate distribution, not least squares","ثانية":"seconds","ثبّت الهدف أولاً بزر التحويل بالأعلى":"Set the target first with the convert button above","ثبّت الهدف بزر التحويل أولاً":"Set the target first with the convert button","ثواني":"seconds","ثوانٍ":"seconds","جديد":"new","جديدة":"new","جمع القراءات":"Collect readings","جنوب":"South","جنوب والطول شرق":"south and longitude is east","حاسبة المساحة الهندسية":"Engineering survey calculator","حدود":"Limits","حدود التحويل الرسمي نفسه":"the limits of the official transformation itself","حدود الدقة":"Accuracy limits","حدود الدقة بصدق":"Accuracy limits, honestly","حدود المنطقة":"Boundary of the area","حذف":"Delete","حرف الاتجاه":"Direction letter","حرّك الهاتف على شكل":"Move the phone in a figure of","حساب إحداثيات من اتجاه ومسافة":"Compute coordinates from direction and distance","حساب الكميات":"Quantities calculation","حفر":"Cut","حفظ النقطة في الجوب":"Save the point to the job","حوالي":"about","حوّل إلى":"Convert to","حوّل إلى درجات":"Convert to degrees","خط الطول":"Longitude","خط العرض":"Latitude","خط العرض يجب":"Latitude must be","خط طول الأصل":"Origin longitude","خط عرض الأصل":"Origin latitude","خطأ القفل":"Closure error","خطأ القفل الزاوي":"Angular closure error","خطأ قفل المنسوب":"Level closure error","درجات":"degrees","دقائق":"minutes","دقة":"accuracy","دقة التحويل من مرجع":"The conversion accuracy from the datum","دقتها أقل من الأحزمة المعروفة":"its accuracy is lower than the known belts","راجع القراءات أو وزّع الخطأ":"Check the readings or distribute the error","راجع المدخلات":"Check the inputs","راجع النظام المختار والإحداثيات":"Check the selected system and the coordinates","راجع ترتيب النقاط؛ المساحة والأطوال قد لا تكون صحيحة":"Check the point order; the area and lengths may be wrong","ردم":"Fill","رقم النقطة":"Point number","زوايا":"angles","زيادة حفر يُرحَّل":"surplus cut to haul away","سجلات":"records","سجّل أول نقطة أو استورد ملف":"Record the first point or import a file","سطحان":"Two surfaces","سطحين":"two surfaces","سلسلة":"chain","سم":"cm","سمت أول ضلع":"Azimuth of first side","سمت الختام عند النهاية":"Closing azimuth at the end","سمت الختام يتطلب زاوية مقاسة عند محطة النهاية":"The closing azimuth needs a measured angle at the end station","سهم":"sahm","شبكة الإحداثيات للحفظ":"Grid for saving","شبكة مخصصة":"Custom grid","شرق":"East","شرق الأولى":"East of the first","شرق الثانية":"East of the second","شرقها":"easting","شمال":"North","شمال الأولى":"North of the first","شمال الثانية":"North of the second","شمال النقطة المعلومة":"North of the known point","صف نقطة التغيير يحمل":"The change point row holds","صيغة الزاوية غير مفهومة":"Angle format not understood","طبيعة قبل وبعد":"Ground before and after","طبيعة مقابل منسوب مخطط":"Ground against planned level","طريقة منسوب الأداة":"Instrument height method","عجز يحتاج توريد ردم":"shortfall, fill must be imported","عشري أو":"decimal or","عكس عقارب الساعة":"counterclockwise","على مكتب أو نقطة مفقودة ثم التحقق بالجهاز، وليست للتوقيع الدقيق":"on an office or lost point, then verify with the instrument, and it is not for precise setting out","على نقطة التغيير":"on the change point","عند":"at","عند نقل الجهاز":"When moving the instrument","غرب":"West","غير متطابق":"Mismatch","فتح في خرائط":"Open in maps","فحص حسابي":"Arithmetic check","فدان":"Feddan","فدان إنجليزي":"English acre","فرق المناسيب":"Level difference","فقط مسافة آخر محطة تُترك فارغة":"only the last station distance is left empty","في الاتجاهين":"in both directions","في المضلع المفتوح اترك مسافة المحطة الأخيرة فارغة":"In an open traverse leave the last station distance empty","في المفتوح":"In an open traverse","في الملف":"In the file","قبل وبعد الحفر":"Before and after excavation","قد لا تكون على شبكة الجوب المختارة":"may not be on the selected job grid","قراءة":"Reading","قراءة أمامية":"Foresight reading","قراءة خلفية":"Backsight reading","قراءة خلفية،":"Backsight reading,","قراءة فعلية":"Actual reading","قراءة مطلوبة":"Required reading","قطر":"Diagonal","قيراط":"Qirat","كأرقام":"as numbers","كل الأقطار":"All diagonals","كل سطر نقطة":"Each line is a point","كميات":"Quantities","كود":"Code","لا أقطار":"No diagonals","لا توجد منطقة مشتركة بين السطحين":"There is no common area between the two surfaces","لا نقاط بعد":"No points after","لا يرى ما بين النقاط ولا الأسطح الرأسية":"it does not see between points or vertical surfaces","لكل متر":"per metre","لكل هدف":"For each target","لكنه لم يُختبَر بعد بالاستيراد الفعلي في الجهاز أو برامجه":"but it has not yet been tested by actually importing into the instrument or its software","للعثور":"to find","لم تصل أي قراءة":"No reading arrived","لم يُدخل سمت ختام":"No closing azimuth entered","لم يُسمح بالوصول للبوصلة":"Compass access was not allowed","لم يُعثر على سجلات":"No records found","لنقطة التغيير":"for the change point","م":"m","م على محيط":"m on a perimeter of","متر":"metre","متر مربع":"Square metre","متر وليست مساحية":"metre and not a survey area","متر، وتحويل مرجع":"metres, and the datum transformation","متطابق":"Match","متوسط قراءات":"Average of readings","مثال":"Example","مثل":"like","مثل مكتب أو نقطة كنترول ضاعت في الموقع":"like a benchmark or control point lost on site","مثلث خارج المنطقة المشتركة":"triangles outside the common area","مجموع":"Sum","محطات على الأقل والمفتوح محطتين":"stations at least, and an open traverse two stations","محول الحزام":"Belt converter","مخصصة":"custom","مدة المتوسط":"Averaging time","مرصود":"observed","مساح":"Masah","مساحة الحفر":"Cut area","مساحة الردم":"Fill area","مساحة تقريبية":"approximate area","مسافات":"distances","مستوى أفقي أو مائل":"horizontal or sloped plane","مسح الجوب":"Clear job","مسح كل نقاط الجوب؟":"Clear all job points?","مصر":"Egypt","مضلع":"Traverse","مظبوط":"correct","مع عقارب الساعة":"clockwise","معالم، صور، ملاحظات موقع":"features, photos, site notes","معامل المقياس":"Scale factor","معًا":"together","مغلق":"Closed","مفتوح بين نقطتين معلومتين":"Open between two known points","مقبول عادة لأعمال المواقع العامة":"usually acceptable for general site work","ملاحظة":"Note","ملف":"File","مم":"mm","مم مقابل نقطة حقيقية":"mm against a real point","مم، شمال":"mm, north","من الشبكة إلى درجات":"From grid to degrees","من المكتب":"from the benchmark","من درجات إلى الشبكة":"From degrees to grid","من نقاط الطبيعة":"from ground points","من وحدة":"From unit","مناسب لتوثيق مواقع تقريبية":"suitable for documenting approximate locations","منسوب":"Level","منسوب البداية":"Start level","منسوب المكتب":"Benchmark level","منسوب النهاية":"End level","منسوب تصميمي":"Design level","منسوب مخطط":"Planned level","منسوب نقطة البداية":"Start point level","ميل شرقي":"East slope","ميل شمالي":"North slope","نظام الإحداثيات":"Coordinate system","نقاط":"Points","نقاط الجوب الحالي":"Current job points","نقاط الطبيعة":"Ground points","نقاط على الأقل":"points at least","نقاط غير على استقامة واحدة على الأقل":"points not on a single line at least","نقطة":"point","نقطة إلى الجوب":"point to the job","نقطة تغيير":"Change point","نموذج أولي لم يُجرَّب ميدانيًا":"Prototype, not tested in the field","نوع المضلع":"Traverse type","هدف":"target","هكتار":"Hectare","و":"and","والضلع":"and side","والمسافة منها للمحطة التالية":"and the distance from it to the next station","وامنح إذن الموقع":"and grant location permission","وخط الطول":"and longitude","وسيطة،":"and easting","وشرق":"and northing","وشمال":"intermediate,","وصلت":"arrived","وُزع بالتساوي على الزوايا":"distributed equally over the angles","وُزع بالتناسب مع المسافة المتراكمة":"distributed in proportion to the cumulative distance","يبدو أن العرض والطول مقلوبان":"Latitude and longitude look swapped","يحسب بالمثلثات":"Computes by triangles","يسار":"Left","يضيف":"adds","يعود للبداية":"closes back to the start","يلزم":"needs","يمر على تحويل مرجع":"passes through the datum transformation","يمكن إضافة نقطة من":"You can add a point from","يمين":"Right","أو شمال/جنوب/شرق/غرب":"or north/south/east/west","العرض شمال/جنوب والطول شرق/غرب":"latitude is north/south and longitude is east/west","شمال/جنوب/شرق/غرب":"north/south/east/west","الرئيسية":"Home","أدوات المساحة الهندسية في جيبك":"Engineering survey tools in your pocket","مساحة ومحيط وأقطار قطعة الأرض من الإحداثيات":"Area, perimeter and diagonals of a plot from coordinates","دفتر الميزان مع فحص القفل":"Level book with closure check","تقفيل مضلع مغلق أو مفتوح":"Closed or open traverse closure","حفر وردم بالمثلثات":"Cut and fill by triangles","الوصول لنقطة بالـ":"Reach a point by","محول الحزام / DMS":"Belt / DMS converter","الحزام الأحمر و":"Red Belt and ","ودرجات/دقائق/ثواني":"and degrees/minutes/seconds","تسجيل نقاط":"Record","وملفات":"and","فدان وقيراط وسهم وهكتار":"Feddan, qirat, sahm and hectare","نموذج أولي لم يُجرَّب ميدانيًا، قارن النتائج بحساب يدوي قبل الاعتماد":"Prototype, not field-tested. Compare results with a hand calculation before relying on them"};
+const I18N_EN = {"،":",","، أو ارفع ملف":", or upload a file","، أو بين":", or between","، اختياري للقفل الزاوي":", optional for angular closure","، دقة الهاتف عادة":", phone accuracy is usually","، قارنه بحساب يدوي قبل الاعتماد":", compare it with a hand calculation before relying on it","، والعكس":", and vice versa","، وتم اختبار مطابقته لصيغة ملفك نفسه":", and its match to your file's own format was tested","، وسيحوّلها التطبيق إلى إحداثيات جغرافية ويرشدك إليها من موقعك الحالي":", and the app converts them to geographic coordinates and guides you to it from your current location","، وليس بديلًا عن جهاز التوتال ستيشن":", and it is not a substitute for the total station","آيفون":"iPhone","أحمر":"Red","أدخل":"Enter","أدخل إحداثيات البداية وسمت أول ضلع":"Enter the start coordinates and the azimuth of the first side","أدخل إحداثيات النقطة كما في ملف الجهاز":"Enter the point coordinates as they appear in the instrument file","أدخل إحداثيات نقطة النهاية المعلومة":"Enter the coordinates of the known end point","أدخل القراءة الأمامية على نقطة التغيير ثم الخلفية الجديدة":"Enter the foresight reading on the change point, then the new backsight","أدخل المحطات بالترتيب":"Enter the stations in order","القراءة المطلوبة = منسوب سطح الميزان (HI) − المنسوب المطلوب. أدخل المنسوب التصميمي لتحصل على القراءة المطلوبة، ثم أدخل قراءتك الفعلية لتحصل على الحفر":"Enter the design level to get the required reading, then your actual reading to get the cut","أدخل المنسوب المخطط":"Enter the planned level","أدخل النقاط بالترتيب حول محيط القطعة":"Enter the points in order around the plot boundary","أدخل شرق":"Enter easting","أدخل قراءة واحدة على الأقل":"Enter at least one reading","أدخل منسوب المكتب المعلوم وقراءتك الخلفية عليه لحساب منسوب الأداة":"Enter the known benchmark level and your backsight on it to compute the instrument height","أدخل منسوب المكتب والقراءة الخلفية":"Enter the benchmark level and the backsight","أدخل منسوب نقطة البداية":"Enter the start point level","أزرق":"Blue","أسطر غير مفهومة في السطح الأول":"Unreadable lines in the first surface","أسطر غير مفهومة في السطح الثاني":"Unreadable lines in the second surface","أضف النقاط المعدلة إلى الجوب":"Add the adjusted points to the job","أضيفت":"Added","أعلى":"High","أفضل دقة":"Best accuracy","أقطار مختارة":"Selected diagonals","أقل من":"Less than","أكر":"Acre","أكمل إحداثيات كل النقاط أولاً":"Complete the coordinates of all points first","أكمل الزاوية عند المحطة":"Complete the angle at the station","أكمل المسافة من المحطة":"Complete the distance from the station","أكمل كل الحقول":"Fill in all fields","أكمل معاملات الشبكة المخصصة":"Complete the custom grid parameters","أمامية":"Forward","أمثلة":"Examples","أهداف التوقيع":"Setting-out targets","أو":"or","أو امشِ بضع خطوات":"or walk a few steps","أو شمال":"or north","أولاً":"first","إحداثيات الشبكة":"Grid coordinates","إزاحة شرق":"False easting","إزاحة شمال":"False northing","إسقاط محلي":"Local projection","إضافة صف":"Add row","إضافة محطة":"Add station","إضافة نقطة":"Add point","إضافة نقطة من":"Add a point from","إضافة هدف":"Add target","إلى":"to","إلى خط العرض والطول بالدرجات العشرية و":"to latitude and longitude in decimal degrees and ","إما مقابل":"either against","إن لم يظهر اتجاه البوصلة":"If the compass direction does not show","إيقاف":"Stop","ابدأ الإرشاد":"Start guidance","اتجاه الزوايا":"Angle direction","اتجاه هاتفك":"Your phone heading","اتجاه ومسافة":"Direction & distance","احسب":"Calculate","احسب التقفيل":"Compute closure","احسب الكميات":"Calculate quantities","احسب المساحة":"Calculate area","احسب المناسيب":"Calculate levels","احسب النقطة الجديدة":"Calculate the new point","احسب منسوب الأداة":"Calculate instrument height","اختار نقطتين غير متجاورتين واضغط":"Pick two non-adjacent points and tap","اختياري":"optional","اختياري لقفل المنسوب":"optional, for level closure","اختياري، لحساب خطأ القفل":"optional, to compute the closure error","استهداف":"Navigate","استهداف نقطة من ملف":"Target a point from an SDR file","استيراد ملف":"Import file","اسم":"Name","اسم الجوب":"Job name","اضغط":"Tap","اكتمل المتوسط":"Averaging complete","الأداة مناسبة":"The tool is suitable","الأرض":"Ground","الأضلاع":"Sides","الأقطار":"Diagonals","الإجمالي":"Total","الإحداثيات المعدلة":"Adjusted coordinates","الإدخال يقبل عشري مثل":"Input accepts decimal like","الإرشاد الحي في الموقع":"Live guidance on site","الإهليج":"Ellipsoid","الاتجاه":"Direction","الازيموث":"Azimuth","البداية":"Start","البنفسجي الممتد":"Extended Purple","التحويل من":"The conversion from","التصميمي":"Design","التوزيع بوديتش التقريبي وليس مربعات صغرى":"Bowditch distribution is approximate, not least squares","الجديد":"New","الحجوم بدون معامل انتفاش":"Volumes exclude a swell factor","الحزام الأحمر":"Red Belt","الحزام الأزرق":"Blue Belt","الحزام البنفسجي":"Purple Belt","الحساب على مثلثات تصل نقاطك مباشرة، فيعتمد على كفاية النقاط وتوزيعها":"The calculation is on triangles that connect your points directly, so it depends on how many points you have and how they are spread","الحسابات تتم على جهازك، وفتح الصفحة يحتاج إنترنت":"Calculations run on your device, opening the page needs internet","الحفر":"Cut","الخريطة":"Map","الخطأ الخطي":"Linear error","الدقة":"Precision","الدقة الآن":"Precision now","الذهاب والعودة داخل الأداة متسق على مستوى المليمتر، لكن هذا لا يعني دقة":"The round trip inside the tool is consistent at millimetre level, but that does not mean an accuracy of","الردم":"Fill","الزاوية":"Angle","الزاوية المقاسة عند كل محطة":"The angle measured at each station","الزوايا استُخدمت كما رُصدت":"Angles were used as observed","السطح الثاني يحتاج":"The second surface needs","السطح بعد الحفر":"Surface after excavation","السطح قبل الحفر":"Surface before excavation","السطح يحتاج":"The surface needs","السمت":"Azimuth","السمت يجب أن يكون بين":"The azimuth must be between","الشبكة":"Grid","الشبكة المخصصة لا تطبّق تحويل مرجع":"A custom grid does not apply a datum shift","الشمال":"North","الصافي":"Net","الضلع":"Side","الطبيعة":"Ground","الطول":"Length","العرض شمال":"Latitude is north","الغلاف المحدب للنقاط":"The convex hull of the points","القراءة الخلفية":"Backsight reading","القطر":"Diagonal","القيمة":"Value","المتصفح لا يدعم":"The browser does not support","المحطة":"Station","المحيط":"Perimeter","المخطط":"Planned","المرصود عند العودة للبداية":"Observed on returning to the start","المساحة":"Area","حساب مساحة بالإحداثيات":"Area by coordinates","المسافة":"Distance","المسافة للهدف":"Distance to target","المسافة م":"Distance m","المسافة والسمت بين نقطتين":"Distance and azimuth between two points","المضلع يتقاطع ذاتيًا بين الضلع":"The polygon self-intersects between side","المعدل":"Adjusted","المغلق يحتاج":"A closed traverse needs","المقدار":"Magnitude","المنسوب":"Level","المنسوب المخطط":"Planned level","المنسوب المخطط يُقاس عند أول نقطة في القائمة؛ والميل يتغير منه بمعدل":"The planned level is measured at the first point in the list; the slope changes from it at a rate of","المنسوب المعلوم لنقطة النهاية":"Known level of the end point","الموجب":"positive","الميزان":"Leveling","المُصدَّر بنفس تخطيط ملف جهازك":"Exported in the same layout as your instrument file","النتيجة":"Result","النتيجة خارج النطاق":"Result out of range","النتيجة خارج نطاق مصر التقريبي، تأكد من اختيار الحزام الصحيح وترتيب":"The result is outside the approximate Egypt range, check the selected belt and the E/N order","النقاط تُضاف بإحداثيات الترافيرس كما أدخلتها":"Points are added with the traverse coordinates as you entered them","النقاط محفوظة على جهازك فقط":"Points are saved on your device only","النقطة":"Point","النقطة خارج نطاق مصر التقريبي":"The point is outside the approximate Egypt range","النهاية المعلومة":"Known end","الهاتف":"Phone","الهاتف عادة":"Phone is usually","الهدف":"Target","الوتر بين نقطتين غير متجاورتين":"The chord between two non-adjacent points","الوحدات":"Units","الوضع":"Mode","انتشار القراءات حتى":"Reading spread up to","انضغاط":"compaction","بالدرجات العشرية":"in decimal degrees","بالدرجات من الشمال مع عقارب الساعة":"in degrees from north, clockwise","بالمتر":"in metres","بدء التسجيل":"Start recording","بدون خطأ خطي":"No linear error","بدون قفل زاوي":"No angular closure","بصراحة":"honestly","بعد نقطة تغيير عند منسوب":"After a change point at level","بناء جوب نقاط":"Build a point job","بوديتش":"Bowditch","بين نقطتين":"Between two points","توقيع":"Set out","توقيع منسوب بالقامة":"Set out a level with a staff","تحويل وإرشاد":"Convert and guide","تحويل وتوقيع الهدف":"Convert and set target","تحويل وحدات المساحة":"Area unit converter","تسجيل":"Record","تسجيل نقطة من":"Record a point from","تصدير":"Export","تعذر التحويل لهذه القيم":"Could not convert these values","تعذر تحديد الموقع":"Could not get location","تعذر تفعيل البوصلة":"Could not enable the compass","تفعيل البوصلة":"Enable compass","تقريبية":"approximate","تقفيل تام":"Perfect closure","تقفيل ترافيرس":"Traverse closure","تم تجاهل":"ignored","تنبيه":"Note","توزيع الخطأ بطريقة بوديتش":"Error distribution by the Bowditch method","توزيع تقريبي شائع، وليس مربعات صغرى":"Common approximate distribution, not least squares","ثانية":"seconds","ثبّت الهدف أولاً بزر التحويل بالأعلى":"Set the target first with the convert button above","ثبّت الهدف بزر التحويل أولاً":"Set the target first with the convert button","ثواني":"seconds","ثوانٍ":"seconds","جديد":"new","جديدة":"new","جمع القراءات":"Collect readings","جنوب":"South","جنوب والطول شرق":"south and longitude is east","حاسبة المساحة الهندسية":"Engineering survey calculator","حدود":"Limits","حدود التحويل الرسمي نفسه":"the limits of the official transformation itself","حدود الدقة":"Accuracy limits","حدود الدقة بصدق":"Accuracy limits, honestly","حدود المنطقة":"Boundary of the area","حذف":"Delete","حرف الاتجاه":"Direction letter","حرّك الهاتف على شكل":"Move the phone in a figure of","حساب إحداثيات من اتجاه ومسافة":"Compute coordinates from direction and distance","حساب الكميات":"Quantities calculation","حفر":"Cut","حفظ النقطة في الجوب":"Save the point to the job","حوالي":"about","حوّل إلى":"Convert to","حوّل إلى درجات":"Convert to degrees","خط الطول":"Longitude","خط العرض":"Latitude","خط العرض يجب":"Latitude must be","خط طول الأصل":"Origin longitude","خط عرض الأصل":"Origin latitude","خطأ القفل":"Closure error","خطأ القفل الزاوي":"Angular closure error","خطأ قفل المنسوب":"Level closure error","درجات":"degrees","دقائق":"minutes","دقة":"accuracy","دقة التحويل من مرجع":"The conversion accuracy from the datum","دقتها أقل من الأحزمة المعروفة":"its accuracy is lower than the known belts","راجع القراءات أو وزّع الخطأ":"Check the readings or distribute the error","راجع المدخلات":"Check the inputs","راجع النظام المختار والإحداثيات":"Check the selected system and the coordinates","راجع ترتيب النقاط؛ المساحة والأطوال قد لا تكون صحيحة":"Check the point order; the area and lengths may be wrong","ردم":"Fill","رقم النقطة":"Point number","زوايا":"angles","زيادة حفر يُرحَّل":"surplus cut to haul away","سجلات":"records","سجّل أول نقطة أو استورد ملف":"Record the first point or import a file","سطحان":"Two surfaces","سطحين":"two surfaces","سلسلة":"chain","سم":"cm","سمت أول ضلع":"Azimuth of first side","سمت الختام عند النهاية":"Closing azimuth at the end","سمت الختام يتطلب زاوية مقاسة عند محطة النهاية":"The closing azimuth needs a measured angle at the end station","سهم":"sahm","شبكة الإحداثيات للحفظ":"Grid for saving","شبكة مخصصة":"Custom grid","شرق":"East","شرق الأولى":"East of the first","شرق الثانية":"East of the second","شرقها":"easting","شمال":"North","شمال الأولى":"North of the first","شمال الثانية":"North of the second","شمال النقطة المعلومة":"North of the known point","صف نقطة التغيير يحمل":"The change point row holds","صيغة الزاوية غير مفهومة":"Angle format not understood","طبيعة قبل وبعد":"Ground before and after","طبيعة مقابل منسوب مخطط":"Ground against planned level","طريقة منسوب الأداة":"Instrument height method","عجز يحتاج توريد ردم":"shortfall, fill must be imported","عشري أو":"decimal or","عكس عقارب الساعة":"counterclockwise","على مكتب أو نقطة مفقودة ثم التحقق بالجهاز، وليست للتوقيع الدقيق":"on an office or lost point, then verify with the instrument, and it is not for precise setting out","على نقطة التغيير":"on the change point","عند":"at","عند نقل الجهاز":"When moving the instrument","غرب":"West","غير متطابق":"Mismatch","فتح في خرائط":"Open in maps","فحص حسابي":"Arithmetic check","فدان":"Feddan","فدان إنجليزي":"English acre","فرق المناسيب":"Level difference","فقط مسافة آخر محطة تُترك فارغة":"only the last station distance is left empty","في الاتجاهين":"in both directions","في المضلع المفتوح اترك مسافة المحطة الأخيرة فارغة":"In an open traverse leave the last station distance empty","في المفتوح":"In an open traverse","في الملف":"In the file","قبل وبعد الحفر":"Before and after excavation","قد لا تكون على شبكة الجوب المختارة":"may not be on the selected job grid","قراءة":"Reading","قراءة أمامية":"Foresight reading","قراءة خلفية":"Backsight reading","قراءة خلفية،":"Backsight reading,","قراءة فعلية":"Actual reading","قراءة مطلوبة":"Required reading","قطر":"Diagonal","قيراط":"Qirat","كأرقام":"as numbers","كل الأقطار":"All diagonals","كل سطر نقطة":"Each line is a point","كميات":"Quantities","كود":"Code","لا أقطار":"No diagonals","لا توجد منطقة مشتركة بين السطحين":"There is no common area between the two surfaces","لا نقاط بعد":"No points after","لا يرى ما بين النقاط ولا الأسطح الرأسية":"it does not see between points or vertical surfaces","لكل متر":"per metre","لكل هدف":"For each target","لكنه لم يُختبَر بعد بالاستيراد الفعلي في الجهاز أو برامجه":"but it has not yet been tested by actually importing into the instrument or its software","للعثور":"to find","لم تصل أي قراءة":"No reading arrived","لم يُدخل سمت ختام":"No closing azimuth entered","لم يُسمح بالوصول للبوصلة":"Compass access was not allowed","لم يُعثر على سجلات":"No records found","لنقطة التغيير":"for the change point","م":"m","م على محيط":"m on a perimeter of","متر":"metre","متر مربع":"Square metre","متر وليست مساحية":"metre and not a survey area","متر، وتحويل مرجع":"metres, and the datum transformation","متطابق":"Match","متوسط قراءات":"Average of readings","مثال":"Example","مثل":"like","مثل مكتب أو نقطة كنترول ضاعت في الموقع":"like a benchmark or control point lost on site","مثلث خارج المنطقة المشتركة":"triangles outside the common area","مجموع":"Sum","محطات على الأقل والمفتوح محطتين":"stations at least, and an open traverse two stations","محول الحزام":"Belt converter","مخصصة":"custom","مدة المتوسط":"Averaging time","مرصود":"observed","مساح":"Masah","مساحة الحفر":"Cut area","مساحة الردم":"Fill area","مساحة تقريبية":"approximate area","مسافات":"distances","مستوى أفقي أو مائل":"horizontal or sloped plane","مسح الجوب":"Clear job","مسح كل نقاط الجوب؟":"Clear all job points?","مصر":"Egypt","ترافيرس":"Traverse","مظبوط":"correct","مع عقارب الساعة":"clockwise","معالم، صور، ملاحظات موقع":"features, photos, site notes","معامل المقياس":"Scale factor","معًا":"together","مغلق":"Closed","مفتوح بين نقطتين معلومتين":"Open between two known points","مقبول عادة لأعمال المواقع العامة":"usually acceptable for general site work","ملاحظة":"Note","ملف":"File","مم":"mm","مم مقابل نقطة حقيقية":"mm against a real point","مم، شمال":"mm, north","من الشبكة إلى درجات":"From grid to degrees","من المكتب":"from the benchmark","من درجات إلى الشبكة":"From degrees to grid","من نقاط الطبيعة":"from ground points","من وحدة":"From unit","مناسب لتوثيق مواقع تقريبية":"suitable for documenting approximate locations","منسوب":"Level","منسوب البداية":"Start level","منسوب المكتب":"Benchmark level","منسوب النهاية":"End level","منسوب تصميمي":"Design level","منسوب مخطط":"Planned level","منسوب نقطة البداية":"Start point level","ميل شرقي":"East slope","ميل شمالي":"North slope","نظام الإحداثيات":"Coordinate system","نقاط":"Points","نقاط الجوب الحالي":"Current job points","نقاط الطبيعة":"Ground points","نقاط على الأقل":"points at least","نقاط غير على استقامة واحدة على الأقل":"points not on a single line at least","نقطة":"point","نقطة إلى الجوب":"point to the job","نقطة تغيير":"Change point","نموذج أولي لم يُجرَّب ميدانيًا":"Prototype, not tested in the field","نوع الترافيرس":"Traverse type","هدف":"target","هكتار":"Hectare","و":"and","والضلع":"and side","والمسافة منها للمحطة التالية":"and the distance from it to the next station","وامنح إذن الموقع":"and grant location permission","وخط الطول":"and longitude","وسيطة،":"and easting","وشرق":"and northing","وشمال":"intermediate,","وصلت":"arrived","وُزع بالتساوي على الزوايا":"distributed equally over the angles","وُزع بالتناسب مع المسافة المتراكمة":"distributed in proportion to the cumulative distance","يبدو أن العرض والطول مقلوبان":"Latitude and longitude look swapped","يحسب بالمثلثات":"Computes by triangles","يسار":"Left","يضيف":"adds","يعود للبداية":"closes back to the start","يلزم":"needs","يمر على تحويل مرجع":"passes through the datum transformation","يمكن إضافة نقطة من":"You can add a point from","يمين":"Right","أو شمال/جنوب/شرق/غرب":"or north/south/east/west","العرض شمال/جنوب والطول شرق/غرب":"latitude is north/south and longitude is east/west","شمال/جنوب/شرق/غرب":"north/south/east/west","الرئيسية":"Home","أدوات المساحة الهندسية في جيبك":"Engineering survey tools in your pocket","مساحة ومحيط وأقطار قطعة الأرض من الإحداثيات":"Area, perimeter and diagonals of a plot from coordinates","دفتر الميزان مع فحص القفل":"Level book with closure check","تقفيل ترافيرس مغلق أو مفتوح":"Closed or open traverse closure","حفر وردم بالمثلثات":"Cut and fill by triangles","الوصول لنقطة بالـ":"Reach a point by","محول الحزام / DMS":"Belt / DMS converter","الحزام الأحمر و":"Red Belt and ","ودرجات/دقائق/ثواني":"and degrees/minutes/seconds","تسجيل نقاط":"Record","وملفات":"and","فدان وقيراط وسهم وهكتار":"Feddan, qirat, sahm and hectare","نموذج أولي لم يُجرَّب ميدانيًا، قارن النتائج بحساب يدوي قبل الاعتماد":"Prototype, not field-tested. Compare results with a hand calculation before relying on them"};
 let LANG = 'ar';
 try{ const sv = localStorage.getItem('masah.lang'); if(sv==='en' || sv==='ar') LANG = sv; }catch(e){}
 const AR_RE = /[\u0600-\u06FF]/;
+Object.assign(I18N_EN,{"توقيع بالميزان":"Level set-out","يحسب الحفر والردم بالمثلثات (TIN) بين سطح الطبيعة والسطح بعد الحفر. اختار ملف SDR لكل سطح، أو الصق النقاط (سطر لكل نقطة: اسم E N Z). الوضع الثاني: الطبيعة مقابل منسوب مخطط واحد.":"Computes cut and fill on triangles (TIN) between the natural ground surface and the surface after excavation. Choose an SDR file for each surface, or paste the points (one line per point: name E N Z). The second mode: natural ground against one design level.","سطحان: الطبيعة وبعد الحفر (الأساسي)":"Two surfaces: natural and after excavation (main)","طبيعة مقابل منسوب مخطط (ثانوي)":"Natural vs design level (secondary)","1) سطح الطبيعة (قبل الحفر)":"1) Natural ground surface (before excavation)","سطح الطبيعة":"Natural ground surface","2) السطح بعد الحفر":"2) Surface after excavation","لم يُختر ملف بعد.":"No file chosen yet.","أو الصق النقاط (E N Z)":"Or paste the points (E N Z)","الملف يُختار من ذاكرة الهاتف أو من تطبيق «الملفات». لو الملف وصلك على واتساب، احفظه أولاً في «الملفات» ثم اختره هنا. الملفات المقبولة: SDR فقط (تُقرأ النقاط اللي لها منسوب). للصق: سطر لكل نقطة اسم E N Z.":"Pick the file from the phone storage or the Files app. If the file reached you on WhatsApp, save it to Files first, then pick it here. Accepted files: SDR only (points with an elevation are read). For pasting: one line per point, name E N Z.","منسوب أفقي واحد لكل الموقع. الحفر = الأرض أعلى منه، والردم = الأرض أقل منه.":"One flat level for the whole site. Cut = ground above it, fill = ground below it."});
 Object.assign(I18N_EN,{'تعلّم الميزان':'Leveling lessons','كل صيغ الميزانية بأمثلة محلولة وحاسبات':'All leveling formulas with worked examples and calculators','تدريب التوتال ستيشن':'Total station training','Sokkia iM-52 وTopcon ES: خطوات ومحاكي رياضي':'Sokkia iM-52 and Topcon ES: steps and a math simulator','محاكي التوتال':'Total station','تعلّم الميزان ':'Leveling lessons'});
-Object.assign(I18N_EN,{"المناسيب": "Levels", "الإحداثيات": "Coordinates", "GPS وملفات SDR": "GPS and SDR files", "الكميات والوحدات": "Quantities and units", "الإعدادات": "Settings", "الفدان وحدود التحذير": "Feddan and warning limits", "قيمة الفدان (م²)": "Feddan value (m²)", "الفدان القياسي: 4200.833 م²": "Standard feddan: 4200.833 m²", "4200 م² (تقريبي مستخدم أحيانًا)": "4200 m² (rounded value sometimes used)", "قيمة الشركة (أدخلها)": "Company value (enter it)", "تغيّر هذه القيمة كل تحويلات الفدان والقيراط والسهم في التطبيق. اطلب قيمة الشركة الرسمية من إدارتك قبل الاعتماد.": "This value changes every feddan, qirat and sahm conversion in the app. Get the official company value from your management before relying on it.", "حد الخطأ الزاوي في المضلع (ثانية × √n)": "Traverse angular error limit (seconds × √n)", "أسوأ دقة خطية مقبولة في المضلع (1 : ؟)": "Worst acceptable traverse precision (1 : ?)", "حد خطأ قفل الميزانية (مم)": "Leveling closure error limit (mm)", "هذه الحدود قيم نموذجية، ليست حدودًا رسمية. ضع حدود مشروعك أو مواصفة شركتك.": "These limits are typical values, not official limits. Use your project or company specification.", "حفظ الإعدادات": "Save settings", "قيمة الفدان غير معقولة (بين 1000 و10000).": "Feddan value is not reasonable (between 1000 and 10000).", "أدخل حدودًا موجبة.": "Enter positive limits.", "تم الحفظ. قيمة الفدان الحالية: ": "Saved. Current feddan value: ", "منسوب الروبير الأخير المعلوم (لحساب خطأ القفل)": "Known RL of the last benchmark (to compute closure error)", "أدخله لفحص القفل": "Enter it to check closure", "بدونه لا يمكن فحص القفل. الفحص الحسابي وحده لا يكشف أخطاء القراءة.": "Without it closure cannot be checked. The arithmetic check alone does not catch reading errors.", "⚠ لم تُدخل منسوب الروبير الأخير المعلوم، فلم يُفحص القفل. هذه النتيجة غير مقفلة.": "⚠ The known RL of the last benchmark was not entered, so closure was not checked. This result is not closed.", "سمت أول ضلع غير مفهوم. اكتب 30.5 أو 30 30 00 (درجات دقائق ثواني)": "First-leg azimuth not understood. Write 30.5 or 30 30 00 (degrees minutes seconds)", "سمت الختام غير مفهوم. اكتب 30.5 أو 30 30 00": "Closing azimuth not understood. Write 30.5 or 30 30 00", "30.5 أو 30 30 00": "30.5 or 30 30 00", "0 – 360  (30.5 أو 30 30 00)": "0 – 360  (30.5 or 30 30 00)", "مجموع الزوايا يطابق الزوايا الخارجية ((n+2)×180°). على الأرجح أدخلت زوايا خارجية. المضلع المغلق هنا يحتاج الزوايا الداخلية ((n−2)×180°).": "The angle sum matches exterior angles ((n+2)×180°). You most likely entered exterior angles. A closed traverse here needs interior angles ((n−2)×180°).", "مجموع الزوايا بعيد أكثر من 1° عن المجموع الداخلي ((n−2)×180°) وعن الخارجي. راجع الزوايا المدخلة.": "The angle sum is more than 1° away from both the interior ((n−2)×180°) and exterior sums. Check the angles entered.", "خطأ القفل الزاوي أكبر من درجة كاملة. هذا خطأ إدخال غالبًا، لا تعتمد النتيجة.": "The angular misclosure is more than a full degree. This is probably an entry error, do not rely on the result.", "حدود التحذير (قيم نموذجية تُعدَّل من الإعدادات): الزاوي ": "Warning limits (typical values, editable in Settings): angular ", "راجع مواصفة مشروعك.": "Check your project specification.", "القيم خارج نطاق مصر لهذا الحزام، لكن إذا بدّلت E وN تقع داخل مصر. هل E وN مقلوبان؟ (E أولًا ثم N)": "The values are outside Egypt for this belt, but with E and N swapped they fall inside Egypt. Are E and N swapped? (E first, then N)", "الإحداثيات خارج نطاق مصر لهذا الحزام. راجع الحزام المختار وترتيب E وN.": "The coordinates are outside Egypt for this belt. Check the chosen belt and the E/N order.", "الزاوية عند المحطة ": "The angle at station ", " غير مفهومة. اكتب 90.075 أو 90 04 30 (الدقائق والثواني أقل من 60)": " is not understood. Write 90.075 or 90 04 30 (minutes and seconds below 60)", "السطح الأول": "First surface", "السطح الثاني": "Second surface"});
-Object.assign(I18N_EN,{"المشاريع والإعدادات": "Projects and settings", "مشاريعي": "My projects", "احفظ المشروع بالاسم والتاريخ وافتحه لاحقًا": "Save a project by name and date and reopen it later", "طباعة / PDF": "Print / PDF", "استيراد CSV أو DXF": "Import CSV or DXF", "تصدير DXF": "Export DXF", "تصدير Excel": "Export Excel", "مشاريعي المحفوظة": "My saved projects", "يحفظ المشروع بالاسم والتاريخ: نقاط الجوب وكل مدخلات الأدوات (المساحة والميزانية والمضلع والتوقيع والكميات...). التخزين على هذا الجهاز فقط. خذ نسخة احتياطية بانتظام.": "A project is saved by name and date: the job points and all tool inputs (area, leveling, traverse, stakeout, quantities...). Storage is on this device only. Take a backup regularly.", "اسم المشروع": "Project name", "مثال: موقع 12 - ميزانية": "Example: Site 12 - leveling", "حفظ المشروع الحالي": "Save current project", "لا مشاريع محفوظة بعد.": "No saved projects yet.", "نسخة احتياطية (ملف)": "Backup (file)", "استرجاع نسخة": "Restore a backup", "المشروع": "Project", "التاريخ": "Date", "نقاط": "Points", "فتح": "Open", "فتح المشروع يستبدل المدخلات الحالية. متابعة؟": "Opening a project replaces the current inputs. Continue?", "حذف هذا المشروع نهائيًا من الجهاز؟": "Delete this project from the device permanently?", "فُتح المشروع: ": "Project opened: ", "حُفظ المشروع: ": "Project saved: ", "تعذر الحفظ (مساحة التخزين ممتلئة أو التخزين ممنوع). صدّر نسخة احتياطية.": "Could not save (storage full or blocked). Export a backup.", "استُرجع ": "Restored ", " مشروع.": " projects.", "الملف ليس نسخة احتياطية صالحة من مساح.": "This file is not a valid Masah backup.", "لا نقاط للتصدير.": "No points to export.", "صُدّر DXF بإحداثيات الجوب كما هي (E وN وZ) بدون تحويل. لم يُفتح في AutoCAD بعد، جرّبه على جهازك.": "DXF exported with the job coordinates as they are (E, N, Z), no conversion. It has not been opened in AutoCAD yet, test it on your device.", "صُدّر Excel (.xlsx) بورقتين: النقاط والمعلومات.": "Excel (.xlsx) exported with two sheets: Points and Info.", "لم يُعثر على نقاط صالحة في الملف.": "No valid points found in the file.", "أُضيفت ": "Added ", " نقطة. تأكد أن الإحداثيات على نفس الشبكة المختارة للجوب.": " points. Make sure the coordinates are on the same grid chosen for the job.", "نموذج أولي لم يُجرَّب ميدانيًا. قارن النتائج بحساب يدوي قبل الاعتماد.": "Prototype not field-tested. Compare results with a manual calculation before relying on them.", "مسح كل نقاط الجوب؟": "Clear all job points?"});
+Object.assign(I18N_EN,{"المناسيب": "Levels", "الإحداثيات": "Coordinates", "GPS وملفات SDR": "GPS and SDR files", "الكميات والوحدات": "Quantities and units", "الإعدادات": "Settings", "الفدان وحدود التحذير": "Feddan and warning limits", "قيمة الفدان (م²)": "Feddan value (m²)", "الفدان القياسي: 4200.833 م²": "Standard feddan: 4200.833 m²", "4200 م² (تقريبي مستخدم أحيانًا)": "4200 m² (rounded value sometimes used)", "قيمة الشركة (أدخلها)": "Company value (enter it)", "تغيّر هذه القيمة كل تحويلات الفدان والقيراط والسهم في التطبيق. اطلب قيمة الشركة الرسمية من إدارتك قبل الاعتماد.": "This value changes every feddan, qirat and sahm conversion in the app. Get the official company value from your management before relying on it.", "حد الخطأ الزاوي في الترافيرس (ثانية × √n)": "Traverse angular error limit (seconds × √n)", "أسوأ دقة خطية مقبولة في الترافيرس (1 : ؟)": "Worst acceptable traverse precision (1 : ?)", "حد خطأ قفل الميزانية (مم)": "Leveling closure error limit (mm)", "هذه الحدود قيم نموذجية، ليست حدودًا رسمية. ضع حدود مشروعك أو مواصفة شركتك.": "These limits are typical values, not official limits. Use your project or company specification.", "حفظ الإعدادات": "Save settings", "قيمة الفدان غير معقولة (بين 1000 و10000).": "Feddan value is not reasonable (between 1000 and 10000).", "أدخل حدودًا موجبة.": "Enter positive limits.", "تم الحفظ. قيمة الفدان الحالية: ": "Saved. Current feddan value: ", "منسوب الروبير الأخير المعلوم (لحساب خطأ القفل)": "Known RL of the last benchmark (to compute closure error)", "أدخله لفحص القفل": "Enter it to check closure", "بدونه لا يمكن فحص القفل. الفحص الحسابي وحده لا يكشف أخطاء القراءة.": "Without it closure cannot be checked. The arithmetic check alone does not catch reading errors.", "⚠ لم تُدخل منسوب الروبير الأخير المعلوم، فلم يُفحص القفل. هذه النتيجة غير مقفلة.": "⚠ The known RL of the last benchmark was not entered, so closure was not checked. This result is not closed.", "سمت أول ضلع غير مفهوم. اكتب 30.5 أو 30 30 00 (درجات دقائق ثواني)": "First-leg azimuth not understood. Write 30.5 or 30 30 00 (degrees minutes seconds)", "سمت الختام غير مفهوم. اكتب 30.5 أو 30 30 00": "Closing azimuth not understood. Write 30.5 or 30 30 00", "30.5 أو 30 30 00": "30.5 or 30 30 00", "0 – 360  (30.5 أو 30 30 00)": "0 – 360  (30.5 or 30 30 00)", "مجموع الزوايا يطابق الزوايا الخارجية ((n+2)×180°). على الأرجح أدخلت زوايا خارجية. الترافيرس المغلق هنا يحتاج الزوايا الداخلية ((n−2)×180°).": "The angle sum matches exterior angles ((n+2)×180°). You most likely entered exterior angles. A closed traverse here needs interior angles ((n−2)×180°).", "مجموع الزوايا بعيد أكثر من 1° عن المجموع الداخلي ((n−2)×180°) وعن الخارجي. راجع الزوايا المدخلة.": "The angle sum is more than 1° away from both the interior ((n−2)×180°) and exterior sums. Check the angles entered.", "خطأ القفل الزاوي أكبر من درجة كاملة. هذا خطأ إدخال غالبًا، لا تعتمد النتيجة.": "The angular misclosure is more than a full degree. This is probably an entry error, do not rely on the result.", "حدود التحذير (قيم نموذجية تُعدَّل من الإعدادات): الزاوي ": "Warning limits (typical values, editable in Settings): angular ", "راجع مواصفة مشروعك.": "Check your project specification.", "القيم خارج نطاق مصر لهذا الحزام، لكن إذا بدّلت E وN تقع داخل مصر. هل E وN مقلوبان؟ (E أولًا ثم N)": "The values are outside Egypt for this belt, but with E and N swapped they fall inside Egypt. Are E and N swapped? (E first, then N)", "الإحداثيات خارج نطاق مصر لهذا الحزام. راجع الحزام المختار وترتيب E وN.": "The coordinates are outside Egypt for this belt. Check the chosen belt and the E/N order.", "الزاوية عند المحطة ": "The angle at station ", " غير مفهومة. اكتب 90.075 أو 90 04 30 (الدقائق والثواني أقل من 60)": " is not understood. Write 90.075 or 90 04 30 (minutes and seconds below 60)", "السطح الأول": "First surface", "السطح الثاني": "Second surface"});
+Object.assign(I18N_EN,{"المشاريع والإعدادات": "Projects and settings", "مشاريعي": "My projects", "احفظ المشروع بالاسم والتاريخ وافتحه لاحقًا": "Save a project by name and date and reopen it later", "طباعة / PDF": "Print / PDF", "استيراد CSV أو DXF": "Import CSV or DXF", "تصدير DXF": "Export DXF", "تصدير Excel": "Export Excel", "مشاريعي المحفوظة": "My saved projects", "يحفظ المشروع بالاسم والتاريخ: نقاط الجوب وكل مدخلات الأدوات (المساحة والميزانية والترافيرس والتوقيع والكميات...). التخزين على هذا الجهاز فقط. خذ نسخة احتياطية بانتظام.": "A project is saved by name and date: the job points and all tool inputs (area, leveling, traverse, stakeout, quantities...). Storage is on this device only. Take a backup regularly.", "اسم المشروع": "Project name", "مثال: موقع 12 - ميزانية": "Example: Site 12 - leveling", "حفظ المشروع الحالي": "Save current project", "لا مشاريع محفوظة بعد.": "No saved projects yet.", "نسخة احتياطية (ملف)": "Backup (file)", "استرجاع نسخة": "Restore a backup", "المشروع": "Project", "التاريخ": "Date", "نقاط": "Points", "فتح": "Open", "فتح المشروع يستبدل المدخلات الحالية. متابعة؟": "Opening a project replaces the current inputs. Continue?", "حذف هذا المشروع نهائيًا من الجهاز؟": "Delete this project from the device permanently?", "فُتح المشروع: ": "Project opened: ", "حُفظ المشروع: ": "Project saved: ", "تعذر الحفظ (مساحة التخزين ممتلئة أو التخزين ممنوع). صدّر نسخة احتياطية.": "Could not save (storage full or blocked). Export a backup.", "استُرجع ": "Restored ", " مشروع.": " projects.", "الملف ليس نسخة احتياطية صالحة من مساح.": "This file is not a valid Masah backup.", "لا نقاط للتصدير.": "No points to export.", "صُدّر DXF بإحداثيات الجوب كما هي (E وN وZ) بدون تحويل. لم يُفتح في AutoCAD بعد، جرّبه على جهازك.": "DXF exported with the job coordinates as they are (E, N, Z), no conversion. It has not been opened in AutoCAD yet, test it on your device.", "صُدّر Excel (.xlsx) بورقتين: النقاط والمعلومات.": "Excel (.xlsx) exported with two sheets: Points and Info.", "لم يُعثر على نقاط صالحة في الملف.": "No valid points found in the file.", "أُضيفت ": "Added ", " نقطة. تأكد أن الإحداثيات على نفس الشبكة المختارة للجوب.": " points. Make sure the coordinates are on the same grid chosen for the job.", "نموذج أولي لم يُجرَّب ميدانيًا. قارن النتائج بحساب يدوي قبل الاعتماد.": "Prototype not field-tested. Compare results with a manual calculation before relying on them.", "مسح كل نقاط الجوب؟": "Clear all job points?"});
 Object.assign(I18N_EN,{"منسوب سطح الميزان (HI) = منسوب الروبير + القراءة الخلفية (زائد). أدخل منسوب الروبير وقراءتك على القامة فوقه.": "Level height (HI) = benchmark level + backsight reading (BS). Enter the benchmark level and your staff reading on it.", "منسوب الروبير BM (م)": "Benchmark BM level (m)", "احسب منسوب سطح الميزان HI": "Calculate HI", "القراءة المطلوبة = منسوب سطح الميزان (HI) − المنسوب المطلوب. أدخل المنسوب التصميمي لتحصل على القراءة المطلوبة، ثم أدخل قراءتك الفعلية لتحصل على الحفر/الردم.": "Required reading = HI − required level. Enter the design level to get the required reading, then enter your actual reading to get cut/fill."});
 Object.assign(I18N_EN,{"للمبتدئين": "For beginners", "تدريب مبسط: فكرة واحدة في كل شاشة": "Simple training: one idea per screen"});
 Object.assign(I18N_EN,{"نسخة للعمل بدون إنترنت": "Offline copy", "تنزّل التطبيق كله كملف واحد. لم يُتحقق بعد أن الآيفون يفتحه من تطبيق الملفات والحاسبات تعمل. جرّبه قبل الاعتماد عليه بدون إنترنت.": "Downloads the whole app as one file. It has not been verified yet that iPhone opens it from the Files app with the calculators working. Test it before relying on it offline.", "تنزيل نسخة من التطبيق": "Download a copy of the app", "نُزّلت النسخة: masah.html": "Copy downloaded: masah.html", "تعذر التنزيل من هذه الصفحة.": "Could not download from this page."});
 Object.assign(I18N_EN,{"منحنيات ومقاطع": "Curves and sections", "منحنى أفقي، مساحة المقطع العرضي وكميات الطريق": "Horizontal curve, cross-section area and road quantities", "منحنى أفقي بسيط": "Simple horizontal curve", "منحنى دائري بسيط. أدخل نصف القطر وزاوية الانحراف Δ ومرحلة نقطة التقاطع PI. تظهر عناصر المنحنى وجدول التوقيع بزوايا الانحراف والأوتار من بداية المنحنى PC. المراحل بالمتر.": "A simple circular curve. Enter the radius, the deflection angle Δ and the chainage of the intersection point PI. You get the curve elements and a set-out table with deflection angles and chords from the start of the curve PC. Chainages are in metres.", "نصف القطر R (م)": "Radius R (m)", "زاوية الانحراف Δ (درجة)": "Deflection angle Δ (deg)", "مرحلة PI (م)": "PI chainage (m)", "الفاصل بين النقاط (م)": "Point interval (m)", "احسب المنحنى": "Calculate curve", "مقطع عرضي: مساحة الحفر والردم": "Cross section: cut and fill area", "اكتب سطر لكل نقطة من الأرض الطبيعية: البعد عن المحور (م) ثم المنسوب (م)، والبعد سالب لليسار. المساحة بين الأرض ومنسوب التأسيس.": "One line per natural-ground point: offset from the centreline (m) then level (m); offset is negative to the left. The area is between the ground and the formation level.", "منسوب التأسيس (م)": "Formation level (m)", "احسب المساحة": "Calculate area", "كميات بين المقاطع (متوسط المساحتين)": "Quantities between sections (average end area)", "سطر لكل مقطع: المرحلة، مساحة الحفر، مساحة الردم (م²). الحجم = المسافة × متوسط المساحتين. تقريب جيد للمقاطع القريبة، ولا يغني عن حساب أدق عند تغيّر الأرض بشدة.": "One line per section: chainage, cut area, fill area (m²). Volume = distance × average of the two areas. A good approximation for close sections; use a finer method where the ground changes sharply.", "احسب الأحجام": "Calculate volumes", "أدخل نصف القطر والزاوية ومرحلة PI.": "Enter the radius, angle and PI chainage.", "الفاصل يجب أن يكون أكبر من صفر.": "The interval must be greater than zero.", "نصف القطر أكبر من صفر والزاوية بين 0 و180.": "Radius must be above zero and the angle between 0 and 180.", "المرحلة": "Chainage", "طول القوس": "Arc length", "زاوية الانحراف": "Deflection angle", "الوتر من PC": "Chord from PC", "T المماس، L طول المنحنى، LC الوتر الطويل، E المسافة الخارجية، M السهم الأوسط. الجدول بالانحراف من PC. تأكد من مرحلة PI من رسوماتك.": "T tangent, L curve length, LC long chord, E external distance, M middle ordinate. The table is by deflection from PC. Check the PI chainage against your drawings.", "أدخل نقطتين على الأقل (بعد، منسوب) ومنسوب التأسيس.": "Enter at least two points (offset, level) and the formation level.", "حفر": "Cut", "ردم": "Fill", "أدخل مقطعين على الأقل: مرحلة، حفر، ردم.": "Enter at least two sections: chainage, cut, fill.", "من": "From", "إلى": "To"});
 Object.assign(I18N_EN,{'تصدير':'Export','استيراد':'Import','ملف SDR':'SDR file','CSV أو DXF':'CSV or DXF'});
-Object.assign(I18N_EN,{"المساحة من الأضلاع والوتر": "Area from sides and diagonal", "لو معاك أطوال الأضلاع بالمتر من الشريط أو الليزر. القطعة الرباعية تتقسم بالوتر لمثلثين.": "Use this when you have the side lengths in metres from a tape or laser. A four-sided plot is split by the diagonal into two triangles.", "شكل القطعة": "Plot shape", "أربعة أضلاع ووتر": "Four sides and a diagonal", "مثلث (3 أضلاع)": "Triangle (3 sides)", "الضلع AB (م)": "Side AB (m)", "الضلع BC (م)": "Side BC (m)", "الضلع CD (م)": "Side CD (m)", "الضلع DA (م)": "Side DA (m)", "الضلع CA (م)": "Side CA (m)", "الوتر AC (م)": "Diagonal AC (m)", "الوتر BD (اختياري، للتأكد)": "Diagonal BD (optional, for checking)", "احسب المساحة": "Calculate area", "المحيط: ": "Perimeter: ", "المثلث الأول ABC: ": "First triangle ABC: ", "المثلث الثاني ACD: ": "Second triangle ACD: ", "الحساب بمعادلة هيرون على كل مثلث. القطعة مفترض أن الوتر AC داخلها. النتيجة مبنية على الأطوال فقط، ولا تعوّض عن الرفع بالإحداثيات للقطع الكبيرة.": "The calculation uses Heron's formula on each triangle. The diagonal AC is assumed to lie inside the plot. The result is based on lengths only and does not replace a coordinate survey for large plots.", "المساحة من الأضلاع": "Area from sides", "مساحة قطعة من أطوال الأضلاع والوتر (هيرون)": "Plot area from side lengths and a diagonal (Heron)", "أدخل كل الأطوال أرقامًا أكبر من صفر": "Enter every length as a number greater than zero", "الأطوال لا تكوّن مثلثًا: مجموع أي ضلعين لازم يكون أكبر من الثالث. راجع القياسات.": "These lengths cannot form a triangle: the sum of any two sides must be greater than the third. Check the measurements.", "المثلث الثاني (CD وDA والوتر) غير ممكن: مجموع أي ضلعين لازم يكون أكبر من الثالث. راجع القياسات.": "The second triangle (CD, DA and the diagonal) is not possible: the sum of any two sides must be greater than the third. Check the measurements.", "قطر BD مع AB وDA لا يكوّن مثلثًا. راجع القياسات.": "BD with AB and DA does not form a triangle. Check the measurements.", "قطر BD مع BC وCD لا يكوّن مثلثًا. راجع القياسات.": "BD with BC and CD does not form a triangle. Check the measurements.", "دقة النتيجة من دقة القياس: خطأ 1 سم في كل ضلع يغيّر المساحة بمقدار صغير. قارن بحساب يدوي قبل الاعتماد.": "The result is only as accurate as the measurements. Compare with a hand calculation before relying on it.", "القطعة مقعّرة عند أحد الأركان: القطر BD خارج القطعة. الحساب صحيح بشرط أن الوتر AC داخل القطعة.": "The plot has a concave corner: diagonal BD lies outside the plot. The result is valid only if diagonal AC is inside the plot.", "الفرق بين الحسابين أكبر من 0.5%. راجع قياس الأضلاع والأوتار.": "The two calculations differ by more than 0.5%. Check the side and diagonal measurements.", "مساحة بالقطر BD": "Area using diagonal BD", "الفرق": "Difference", "طول BD المتوقع من القياسات": "BD expected from the measurements"});
+Object.assign(I18N_EN,{"حساب مساحة بالمقاسات": "Area by measurements", "لو معاك أطوال الأضلاع بالمتر من الشريط أو الليزر. القطعة الرباعية تتقسم بالوتر لمثلثين.": "Use this when you have the side lengths in metres from a tape or laser. A four-sided plot is split by the diagonal into two triangles.", "شكل القطعة": "Plot shape", "أربعة أضلاع ووتر": "Four sides and a diagonal", "مثلث (3 أضلاع)": "Triangle (3 sides)", "الضلع AB (م)": "Side AB (m)", "الضلع BC (م)": "Side BC (m)", "الضلع CD (م)": "Side CD (m)", "الضلع DA (م)": "Side DA (m)", "الضلع CA (م)": "Side CA (m)", "الوتر AC (م)": "Diagonal AC (m)", "الوتر BD (اختياري، للتأكد)": "Diagonal BD (optional, for checking)", "احسب المساحة": "Calculate area", "المحيط: ": "Perimeter: ", "المثلث الأول ABC: ": "First triangle ABC: ", "المثلث الثاني ACD: ": "Second triangle ACD: ", "الحساب بمعادلة هيرون على كل مثلث. القطعة مفترض أن الوتر AC داخلها. النتيجة مبنية على الأطوال فقط، ولا تعوّض عن الرفع بالإحداثيات للقطع الكبيرة.": "The calculation uses Heron's formula on each triangle. The diagonal AC is assumed to lie inside the plot. The result is based on lengths only and does not replace a coordinate survey for large plots.", "حساب مساحة بالمقاسات": "Area by measurements", "مساحة قطعة من مقاسات الأضلاع والوتر (هيرون)": "Plot area from side lengths and a diagonal (Heron)", "أدخل كل الأطوال أرقامًا أكبر من صفر": "Enter every length as a number greater than zero", "الأطوال لا تكوّن مثلثًا: مجموع أي ضلعين لازم يكون أكبر من الثالث. راجع القياسات.": "These lengths cannot form a triangle: the sum of any two sides must be greater than the third. Check the measurements.", "المثلث الثاني (CD وDA والوتر) غير ممكن: مجموع أي ضلعين لازم يكون أكبر من الثالث. راجع القياسات.": "The second triangle (CD, DA and the diagonal) is not possible: the sum of any two sides must be greater than the third. Check the measurements.", "قطر BD مع AB وDA لا يكوّن مثلثًا. راجع القياسات.": "BD with AB and DA does not form a triangle. Check the measurements.", "قطر BD مع BC وCD لا يكوّن مثلثًا. راجع القياسات.": "BD with BC and CD does not form a triangle. Check the measurements.", "دقة النتيجة من دقة القياس: خطأ 1 سم في كل ضلع يغيّر المساحة بمقدار صغير. قارن بحساب يدوي قبل الاعتماد.": "The result is only as accurate as the measurements. Compare with a hand calculation before relying on it.", "القطعة مقعّرة عند أحد الأركان: القطر BD خارج القطعة. الحساب صحيح بشرط أن الوتر AC داخل القطعة.": "The plot has a concave corner: diagonal BD lies outside the plot. The result is valid only if diagonal AC is inside the plot.", "الفرق بين الحسابين أكبر من 0.5%. راجع قياس الأضلاع والأوتار.": "The two calculations differ by more than 0.5%. Check the side and diagonal measurements.", "مساحة بالقطر BD": "Area using diagonal BD", "الفرق": "Difference", "طول BD المتوقع من القياسات": "BD expected from the measurements"});
 Object.assign(I18N_EN,{"كل حرف يعني إيه؟": "What does each letter mean?", "A وB وC وD: أركان القطعة، بالترتيب وإنت ماشي حواليها.": "A, B, C and D are the corners of the plot, in order as you walk around it.", "AB وBC وCD وDA: أضلاع القطعة، كل ضلع من ركن للركن اللي بعده.": "AB, BC, CD and DA are the sides of the plot, each one from a corner to the next corner.", "AC وBD: الوتر، خط مستقيم بين ركنين مش جنب بعض. الوتر AC لازم يعدّي جوه القطعة.": "AC and BD are the diagonals: a straight line between two corners that are not next to each other. Diagonal AC must run inside the plot.", "اتجاه الضلع AB على الأرض": "Direction of side AB on the ground", "ناحية الشمال": "Towards north", "ناحية الشمال الشرقي": "Towards northeast", "ناحية الشرق": "Towards east", "ناحية الجنوب الشرقي": "Towards southeast", "ناحية الجنوب": "Towards south", "ناحية الجنوب الغربي": "Towards southwest", "ناحية الغرب": "Towards west", "ناحية الشمال الغربي": "Towards northwest", "ترتيب الأركان A ثم B ثم C ثم D": "Order of corners A, B, C, D", "يمين (مع عقارب الساعة)": "Right (clockwise)", "يسار (عكس عقارب الساعة)": "Left (anticlockwise)", "اتجاه AB هو الاتجاه من A إلى B. اختار أقرب اتجاه، والتطبيق يحسب أسماء باقي الأركان والأضلاع.": "The direction of AB is the direction from A to B. Pick the nearest one and the app works out the names of the other corners and sides.", "إزاي أقيس؟": "How do I measure?", "1. اختار ركن وسمّيه A. امشي حوالين القطعة وسمّي الأركان B وC وD بالترتيب، بنفس الدوران اللي اخترته فوق.": "1. Choose a corner and call it A. Walk around the plot and name the corners B, C and D in order, turning the same way you chose above.", "2. قيس كل ضلع بشريط مشدود: AB من A إلى B، وبعده BC وCD وDA. واحد ماسك أول الشريط عند الحرف الأول، والتاني ماسك الشريط عند الحرف التاني.": "2. Measure each side with a tight tape: AB from A to B, then BC, CD and DA. One person holds the start of the tape at the first letter, the other holds the tape at the second letter.", "3. قيس الوتر AC بين الركنين A وC، بشريط مشدود جوه القطعة. اكتب كل رقم في خانته.": "3. Measure diagonal AC between corners A and C with a tight tape across the plot. Write each number in its box.", "4. لو تقدر، قيس الوتر BD كمان. التطبيق يقارنه بالمتوقع ويكشف لو في قياس غلط.": "4. If you can, measure diagonal BD too. The app compares it with the expected length and shows if a measurement is wrong.", "الاتجاهات تقريبية على قد ما اخترت اتجاه AB.": "Directions are only as accurate as the direction you chose for AB.", "الحساب بمعادلة هيرون على كل مثلث. القطعة مفترض أن الوتر AC داخلها. النتيجة مبنية على الأطوال فقط، ولا تعوّض عن الرفع بالإحداثيات للقطع الكبيرة. الاتجاهات تقريبية على قد ما اخترت اتجاه AB.": "The calculation uses Heron's formula on each triangle. The diagonal AC is assumed to lie inside the plot. The result is based on lengths only and does not replace a coordinate survey for large plots. Directions are only as accurate as the direction you chose for AB."});
-Object.assign(I18N_EN,{"تقرير":"Report","حفظ DXF":"Save DXF","شارك PDF":"Share PDF","مساحة الغرفة (اختياري)":"Room area (optional)","الطول (م)":"Length (m)","العرض (م)":"Width (m)","للغرفة المستطيلة فقط. غير مستطيلة؟ استخدم شاشة «المساحة من الأضلاع».":"For rectangular rooms only. Not rectangular? Use the Area from sides screen.","+ رسم جديد":"+ New sketch","حذف":"Delete","رسوماتي":"My sketches","رسم بالقلم":"Pen sketch","ارسم بإصبعك أو القلم، واكتب الأطوال بالمتر، واحفظ PDF":"Draw with your finger or pencil, type lengths in metres, save a PDF","اسم الرسم، مثلًا: الشقة":"Name of the sketch, e.g. Apartment","قلم":"Pen","خط بطول":"Line with length","اسم":"Name","احفظ PDF":"Save PDF","في نافذة الطباعة اختار «حفظ في الملفات» أو شارك كـ PDF.":"In the print window choose Save to Files, or share as PDF.","أسود":"Black","أحمر":"Red","أزرق":"Blue","رفيع":"Thin","سميك":"Thick","تراجع":"Undo","مسح الكل":"Clear all"});
+Object.assign(I18N_EN,{"تقرير":"Report","حفظ DXF":"Save DXF","شارك PDF":"Share PDF","مساحة الغرفة (اختياري)":"Room area (optional)","الطول (م)":"Length (m)","العرض (م)":"Width (m)","للغرفة المستطيلة فقط. غير مستطيلة؟ استخدم شاشة «حساب مساحة بالمقاسات».":"For rectangular rooms only. Not rectangular? Use the Area by measurements screen.","+ رسم جديد":"+ New sketch","حذف":"Delete","رسوماتي":"My sketches","رسم بالقلم":"Pen sketch","ارسم بإصبعك أو القلم، واكتب الأطوال بالمتر، واحفظ PDF":"Draw with your finger or pencil, type lengths in metres, save a PDF","اسم الرسم، مثلًا: الشقة":"Name of the sketch, e.g. Apartment","قلم":"Pen","خط بطول":"Line with length","اسم":"Name","احفظ PDF":"Save PDF","في نافذة الطباعة اختار «حفظ في الملفات» أو شارك كـ PDF.":"In the print window choose Save to Files, or share as PDF.","أسود":"Black","أحمر":"Red","أزرق":"Blue","رفيع":"Thin","سميك":"Thick","تراجع":"Undo","مسح الكل":"Clear all"});
 Object.assign(I18N_EN,{"البوصلة":"Compass","شغّل البوصلة":"Start compass","اتجاه الشمال والجنوب والشرق والغرب":"North, south, east and west","تقريبية، وبتشاور على الشمال المغناطيسي. مش للشغل الدقيق. امسك الموبايل أفقي وبعيد عن الحديد.":"Approximate, and it points to magnetic north. Not for precise work. Hold the phone flat and away from iron."});
 Object.assign(I18N_EN,{"+ أضف للمجموع": "+ Add to total", "مجموع الأجزاء": "Total of parts", "امسح الكل": "Clear all"});
 Object.assign(I18N_EN,{"العمل بدون إنترنت": "Working offline", "افتح التطبيق مرة واحدة وأنت متصل بالإنترنت ليحفظ نفسه على الجهاز، وبعدها يعمل بدونه. على الآيفون: شارك ثم أضف إلى الشاشة الرئيسية. جرّب بوضع الطيران قبل الاعتماد عليه في الموقع.": "Open the app once while online so it saves itself on the device, then it works without internet. On iPhone: Share, then Add to Home Screen. Test it in airplane mode before relying on it on site.", "الوضع بدون إنترنت غير متاح في هذا الفتح.": "Offline mode is not available in this session.", "جاهز: التطبيق محفوظ على جهازك للعمل بدون إنترنت.": "Ready: the app is saved on your device and works offline.", "تعذر تفعيل الوضع بدون إنترنت.": "Could not turn on offline mode."});
+Object.assign(I18N_EN,{"آخر نقطة = عودة للأولى (توزيع الخطأ)":"Last point = return to the first (adjust error)","آخر نقطة عادية (بدون توزيع)":"Last point is ordinary (no adjustment)"});
 const I18N_KEYS = Object.keys(I18N_EN).sort((a,b)=> b.length-a.length);
 const I18N_BODY = '(?:' + I18N_KEYS.map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|') + ')(?![\\u0600-\\u06FF])';
 let I18N_LB = true, I18N_RE;
 try{ I18N_RE = new RegExp('(?<![\\u0600-\\u06FF])' + I18N_BODY, 'g'); }catch(e){ I18N_LB = false; I18N_RE = new RegExp(I18N_BODY, 'g'); }  /* old Safari (<16.4): no lookbehind, check previous char by hand */
+function BI(ar,en){ return '<span class="lng-ar" data-keep>'+ar+'</span><span class="lng-en" data-keep>'+en+'</span>'; }
+function AE(ar,en){ return (typeof LANG!=='undefined'&&LANG==='en')?en:ar; }
 function trText(s){
   if(typeof s!=='string' || !AR_RE.test(s) && !/[\u0660-\u0669]/.test(s)) return s;
   return s.replace(I18N_RE, I18N_LB ? (m=>I18N_EN[m]) : ((m,off,str)=> (off>0 && /[\u0600-\u06FF]/.test(str.charAt(off-1))) ? m : I18N_EN[m]))
@@ -1422,16 +1414,52 @@ const MasahEngine = (() => {
   }
   // الوضع 1: سطح مقابل منسوب مخطط (مستوى ثابت أو مائل: z = level + sx*(x-x0) + sy*(y-y0))
   // الوضع 2: سطحان (قبل/بعد) — يُحسب فقط داخل التقاء الغلافين المحدبين لنقاط السطحين
+  function planeOf(a,b,c){
+    const d = triArea2(a,b,c);
+    const gx = ((b.z-a.z)*(c.y-a.y)-(c.z-a.z)*(b.y-a.y))/d;
+    const gy = ((c.z-a.z)*(b.x-a.x)-(b.z-a.z)*(c.x-a.x))/d;
+    return (x,y)=> a.z + gx*(x-a.x) + gy*(y-a.y);
+  }
+  function clipPoly(poly, A, B){ // يُبقي النصف الأيسر من الخط A→B (مضلع محدب)
+    const out=[]; const side=p=>(B.x-A.x)*(p.y-A.y)-(B.y-A.y)*(p.x-A.x);
+    for(let i=0;i<poly.length;i++){
+      const P=poly[i], Q=poly[(i+1)%poly.length], sp=side(P), sq=side(Q);
+      if(sp>=0) out.push(P);
+      if((sp>0&&sq<0)||(sp<0&&sq>0)){ const t=sp/(sp-sq); out.push({x:P.x+t*(Q.x-P.x), y:P.y+t*(Q.y-P.y)}); }
+    }
+    return out;
+  }
+  function overlayPieces(S1, S2){
+    const bb=(S,t)=>{ const p=[S.pts[t[0]],S.pts[t[1]],S.pts[t[2]]]; return {p, x0:Math.min(p[0].x,p[1].x,p[2].x), x1:Math.max(p[0].x,p[1].x,p[2].x), y0:Math.min(p[0].y,p[1].y,p[2].y), y1:Math.max(p[0].y,p[1].y,p[2].y)}; };
+    const T1=S1.tris.map(t=>bb(S1,t)), T2=S2.tris.map(t=>{ const o=bb(S2,t); if(triArea2(o.p[0],o.p[1],o.p[2])<0) o.p=[o.p[0],o.p[2],o.p[1]]; return o; });
+    T1.forEach(o=>{ o.f=planeOf(o.p[0],o.p[1],o.p[2]); if(triArea2(o.p[0],o.p[1],o.p[2])<0) o.q=[o.p[0],o.p[2],o.p[1]]; else o.q=o.p; });
+    T2.forEach(o=>{ o.f=planeOf(o.p[0],o.p[1],o.p[2]); });
+    const pieces=[];
+    for(const a of T1){ for(const b of T2){
+      if(a.x1<b.x0||b.x1<a.x0||a.y1<b.y0||b.y1<a.y0) continue;
+      let poly=a.q.map(p=>({x:p.x,y:p.y}));
+      for(let k=0;k<3 && poly.length>=3;k++) poly=clipPoly(poly,b.p[k],b.p[(k+1)%3]);
+      if(poly.length<3) continue;
+      for(let i=1;i<poly.length-1;i++){
+        const tri=[poly[0],poly[i],poly[i+1]];
+        if(Math.abs(triArea2(tri[0],tri[1],tri[2]))<1e-9) continue;
+        tri.fa=a.f; tri.fb=b.f; pieces.push(tri);
+      }
+    } }
+    return pieces;
+  }
   function earthwork(cfg){
     const before = makeSurface(cfg.before);
     if(before.tris.length<1) throw new Error('السطح يحتاج 3 نقاط غير على استقامة واحدة على الأقل');
-    let tris, zA, zB, skipped = 0, planeFn = null;
+    let tris, zA, zB, skipped = 0, planeFn = null, hullA = null, hullB = null;
     if(cfg.mode==='surfaces'){
       const after = makeSurface(cfg.after);
       if(after.tris.length<1) throw new Error('السطح الثاني يحتاج 3 نقاط غير على استقامة واحدة على الأقل');
-      const all = makeSurface(before.pts.concat(after.pts).map(p=>({x:p.x,y:p.y,z:0})));
-      tris = all.tris.map(t=>t.map(i=>all.pts[i]));
+      // تراكب دقيق: كل مثلث من الطبيعة يُقص بكل مثلث من بعد الحفر، وداخل كل قطعة السطحان مستويان
+      tris = overlayPieces(before, after);
       zA = (x,y)=>surfaceZ(before,x,y); zB = (x,y)=>surfaceZ(after,x,y);
+      const sumA = S=>S.tris.reduce((a,t)=>a+Math.abs(triArea2(S.pts[t[0]],S.pts[t[1]],S.pts[t[2]]))/2,0);
+      hullA = sumA(before); hullB = sumA(after);
     } else {
       const L = cfg.level, sx = cfg.slopeX||0, sy = cfg.slopeY||0, x0 = cfg.x0||0, y0 = cfg.y0||0;
       if(typeof L!=='number' || !isFinite(L)) throw new Error('أدخل المنسوب المخطط');
@@ -1444,7 +1472,7 @@ const MasahEngine = (() => {
       const A = Math.abs(triArea2(t[0],t[1],t[2]))/2;
       const d = [];
       for(const p of t){
-        const a = zA(p.x,p.y), b = zB(p.x,p.y);
+        const a = (t.fa||zA)(p.x,p.y), b = (t.fb||zB)(p.x,p.y);
         if(a===null || b===null){ d.length=0; break; }
         d.push(a-b);
       }
@@ -1464,7 +1492,7 @@ const MasahEngine = (() => {
       out.push({ tri:t, d, cut:v.cut, fill:v.fill });
     });
     if(!out.length) throw new Error('لا توجد منطقة مشتركة بين السطحين');
-    return { cut, fill, net: cut-fill, areaCut, areaFill, areaTotal, skippedTriangles: skipped, triangles: out };
+    return { cut, fill, net: cut-fill, areaCut, areaFill, areaTotal, hullBefore: hullA, hullAfter: hullB, skippedTriangles: skipped, triangles: out };
   }
   // نقاط من نص: سطر لكل نقطة (اسم اختياري، ثم E N Z)
   function parsePointsText(text){
@@ -1689,11 +1717,12 @@ const MasahEngine = (() => {
     const seen=new Map();
     pts.forEach(p=>{ const k=p.x.toFixed(4)+'|'+p.y.toFixed(4); if(seen.has(k)){ const q=seen.get(k); out.dups.push([q.name,p.name]); if(Math.abs(q.z-p.z)>1e-6) out.conflicts.push([q.name,p.name,q.z,p.z]); } else seen.set(k,p); });
     if(pts.length>=4){
+      // نبقي النقاط على امتداد ضلع الغلاف (<0) كي لا تظهر الشبكات المنتظمة كفراغ
       // الغلاف المحدب مقابل متوسط أطوال الأضلاع: ضلع غلاف أطول بكثير من المتوسط يدل على فراغ داخل الحدود
       const P=pts.slice().sort((a,b)=>a.x-b.x||a.y-b.y);
       const cr=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x);
-      const lo=[]; for(const p of P){ while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0) lo.pop(); lo.push(p); }
-      const up=[]; for(const p of P.slice().reverse()){ while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0) up.pop(); up.push(p); }
+      const lo=[]; for(const p of P){ while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<0) lo.pop(); lo.push(p); }
+      const up=[]; for(const p of P.slice().reverse()){ while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<0) up.pop(); up.push(p); }
       const hull=lo.slice(0,-1).concat(up.slice(0,-1));
       // أقرب جار لكل نقطة: متوسطها مقياس للتباعد
       let sum=0; pts.forEach((p,i)=>{ let b=Infinity; pts.forEach((q,j)=>{ if(i!==j){ const d=Math.hypot(p.x-q.x,p.y-q.y); if(d>1e-9&&d<b) b=d; } }); if(isFinite(b)) sum+=b; });
@@ -1906,7 +1935,89 @@ const MasahEngine = (() => {
   }
   function triFlat(a,b,c){ const m=Math.max(a,b,c); return 2*heronArea(a,b,c)/(m*m) < 0.05; }
   function polyConvex(P,names){ let sg=0; const n=names.length; for(let i=0;i<n;i++){ const a=P[names[i]],b=P[names[(i+1)%n]],c=P[names[(i+2)%n]]; const cr=(b.e-a.e)*(c.n-b.n)-(b.n-a.n)*(c.e-b.e); if(Math.abs(cr)<1e-9) continue; const sn=cr>0?1:-1; if(sg===0) sg=sn; else if(sn!==sg) return false; } return true; }
-  return { curveElements, curveStations, sectionAreas, endAreaVolumes, prismoidal, get FEDDAN_M2(){return FEDDAN_M2;}, dxfExport, dxfParse, csvParse, csvSafeCell, xlsxBuild, zipStore, crc32, xmlEsc, get QIRAT_M2(){return QIRAT_M2;}, get SAHM_M2(){return SAHM_M2;}, UNITS, escHtml, setFeddan, parseDegrees, dmsRound, traverseChecks, gridInputCheck, pointsQuality, polygonArea, heronArea, triangleValid, sidesQuadArea, sidesTriangleArea, sidesFanArea, triFlat, polyConvex, orientPlot, azimuthOf, compassIdx, COMPASS8, perimeter, forward, inverse, toDMS, formatDMS, toEgyptian, convertArea, leveling, latLonToLocal, GRIDS, tmForward, tmInverse, gridToWgs84, wgs84ToGrid, distanceM, bearingDeg, meanFix, sdr33Record, sdr33Export, sdr33Parse, csvExport, hiFromBS, requiredReading, levelFromReading, cutFill, changePoint, normAz, traverse, polygonDetails, segmentsProperlyIntersect, parseAngle, dmsToDeg, formatDMSp, gridToDMS, delaunay, makeSurface, surfaceZ, prismVolumes, earthwork, parsePointsText, curvRefr, riseFall, levelMisclosure, allowableMisclosureMm, levelAdjust, reciprocalLeveling, backsightAzimuth, turnAngle, resection, heightResection, mlm, lineSetOut, pointToLine, arcFromChord, arcSetOut };
+
+  /* ---------- مضلع من إحداثيات X,Y,Z (X = شرق E ، Y = شمال N) ---------- */
+  function parseCoordRows(rows){
+    if(!Array.isArray(rows)) return { error:'few', count:0 };
+    const pts=[]; const isBlank=v=>v===''||v===null||v===undefined||(typeof v==='string'&&v.trim()==='');
+    const num=v=>{ if(typeof v==='number') return v; const t=String(v).trim().replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x660)).replace(/\u066B/g,'.').replace(/\u066C/g,'').replace(',', '.'); return /^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(t)?Number(t):NaN; };
+    for(let i=0;i<rows.length;i++){
+      const r=rows[i]||{};
+      if(isBlank(r.x)&&isBlank(r.y)&&isBlank(r.z)) continue;
+      if(isBlank(r.x)||isBlank(r.y)) return { error:'missing', row:i+1 };
+      const x=num(r.x), y=num(r.y);
+      if(!isFinite(x)||!isFinite(y)) return { error:'num', row:i+1 };
+      if(Math.abs(x)>1e9||Math.abs(y)>1e9) return { error:'huge', row:i+1 };
+      let z=null;
+      if(!isBlank(r.z)){ z=num(r.z); if(!isFinite(z)) return { error:'numz', row:i+1 }; if(Math.abs(z)>1e6) return { error:'huge', row:i+1 }; }
+      pts.push({ row:i+1, e:x, n:y, z });
+    }
+    return { pts };
+  }
+  function coordPolygon(rows){
+    const pr=parseCoordRows(rows); if(pr.error) return pr; const pts=pr.pts;
+    let droppedClosing=false;
+    if(pts.length>=2){ const a=pts[0], b=pts[pts.length-1]; if(a.e===b.e&&a.n===b.n){ pts.pop(); droppedClosing=true; } }
+    if(pts.length<3) return { error:'few', count:pts.length };
+    const k=pts.length;
+    pts.forEach((p,i)=>{ p.name=String(i+1); });
+    for(let i=0;i<k;i++){ const a=pts[i], b=pts[(i+1)%k]; if(a.e===b.e&&a.n===b.n) return { error:'dup', a:a.name, b:b.name }; }
+    const sd=polygonDetails(pts);
+    if(sd.selfIntersect) return { error:'self', sides:sd.selfIntersect };
+    // shoelace relative to first point
+    const o=pts[0]; let a2=0;
+    for(let i=0;i<k;i++){ const p=pts[i], q=pts[(i+1)%k]; a2 += (p.e-o.e)*(q.n-o.n)-(q.e-o.e)*(p.n-o.n); }
+    const area=Math.abs(a2)/2;
+    if(!(area>1e-9)) return { error:'flat' };
+    const ccw=a2>0;
+    const sides=[]; let perim=0;
+    for(let i=0;i<k;i++){ const a=pts[i], b=pts[(i+1)%k]; const len=Math.hypot(b.e-a.e,b.n-a.n); perim+=len; sides.push({ from:a.name, to:b.name, length:len, az:azimuthOf(a,b) }); }
+    const angles=[]; let sum=0;
+    for(let i=0;i<k;i++){
+      const p=pts[(i+k-1)%k], c=pts[i], q=pts[(i+1)%k];
+      const ux=p.e-c.e, uy=p.n-c.n, vx=q.e-c.e, vy=q.n-c.n;
+      let ang=Math.atan2(Math.abs(ux*vy-uy*vx), ux*vx+uy*vy)*180/Math.PI;
+      const turn=(c.e-p.e)*(q.n-c.n)-(c.n-p.n)*(q.e-c.e);
+      const convex = ccw ? turn>0 : turn<0;
+      if(!convex) ang=360-ang;
+      angles.push({ at:c.name, deg:ang, reflex:ang>180+1e-9 }); sum+=ang;
+    }
+    const expected=(k-2)*180;
+    const allZ=pts.every(p=>p.z!==null), someZ=pts.some(p=>p.z!==null);
+    let zs=null;
+    if(allZ){
+      zs=sides.map((s,i)=>{ const a=pts[i], b=pts[(i+1)%k]; const dz=b.z-a.z; return { from:s.from, to:s.to, dz, slopePct: s.length>0? dz/s.length*100 : null }; });
+    }
+    const zv=pts.filter(p=>p.z!==null).map(p=>p.z);
+    return { n:k, pts, sides, angles, angleSum:sum, angleExpected:expected, perimeter:perim, area, clockwise:!ccw, hasZ:allZ, someZ, zSides:zs,
+      zMin: zv.length?Math.min.apply(null,zv):null, zMax: zv.length?Math.max.apply(null,zv):null, droppedClosing };
+  }
+
+  /* ---------- تقفيل بإحداثيات X,Y,Z: آخر صف = عودة للنقطة الأولى، توزيع بوديتش (قاعدة البوصلة) ---------- */
+  function coordClose(rows){
+    const pr=parseCoordRows(rows); if(pr.error) return pr; const P=pr.pts;
+    if(P.length<4) return { error:'few4', count:P.length };
+    const m=P.length, k=m-1;
+    P.forEach((p,i)=>{ p.name = i<k ? String(i+1) : '1′'; });
+    const d=[]; let L=0;
+    for(let i=0;i<m-1;i++){ const a=P[i], b=P[i+1]; if(a.e===b.e&&a.n===b.n) return { error:'dup', a:a.name, b:b.name }; const len=Math.hypot(b.e-a.e,b.n-a.n); d.push(len); L+=len; }
+    const fx=P[m-1].e-P[0].e, fy=P[m-1].n-P[0].n, lin=Math.hypot(fx,fy);
+    const allZ=P.every(p=>p.z!==null), someZ=P.some(p=>p.z!==null);
+    const fz=allZ? P[m-1].z-P[0].z : null;
+    let cum=0; const out=[];
+    for(let i=0;i<m;i++){
+      if(i>0) cum+=d[i-1];
+      const t=L>0? cum/L : 0, p=P[i];
+      const ae = i===m-1 ? P[0].e : p.e - fx*t;
+      const an = i===m-1 ? P[0].n : p.n - fy*t;
+      const az = allZ ? (i===m-1 ? P[0].z : p.z - fz*t) : (p.z!==null ? p.z : null);
+      out.push({ name:p.name, e:p.e, n:p.n, z:p.z, ae, an, az, de:ae-p.e, dn:an-p.n, dz:(allZ? az-p.z : null), cum });
+    }
+    const adjPts=out.slice(0,k).map(o=>({ x:o.ae, y:o.an, z:o.az }));
+    const poly=coordPolygon(adjPts);
+    return { n:k, rows:out, length:L, fx, fy, fz, linear:lin, precision: lin>0? L/lin : Infinity, hasZ:allZ, someZ, poly };
+  }
+  return { coordClose, coordPolygon, curveElements, curveStations, sectionAreas, endAreaVolumes, prismoidal, get FEDDAN_M2(){return FEDDAN_M2;}, dxfExport, dxfParse, csvParse, csvSafeCell, xlsxBuild, zipStore, crc32, xmlEsc, get QIRAT_M2(){return QIRAT_M2;}, get SAHM_M2(){return SAHM_M2;}, UNITS, escHtml, setFeddan, parseDegrees, dmsRound, traverseChecks, gridInputCheck, pointsQuality, polygonArea, heronArea, triangleValid, sidesQuadArea, sidesTriangleArea, sidesFanArea, triFlat, polyConvex, orientPlot, azimuthOf, compassIdx, COMPASS8, perimeter, forward, inverse, toDMS, formatDMS, toEgyptian, convertArea, leveling, latLonToLocal, GRIDS, tmForward, tmInverse, gridToWgs84, wgs84ToGrid, distanceM, bearingDeg, meanFix, sdr33Record, sdr33Export, sdr33Parse, csvExport, hiFromBS, requiredReading, levelFromReading, cutFill, changePoint, normAz, traverse, polygonDetails, segmentsProperlyIntersect, parseAngle, dmsToDeg, formatDMSp, gridToDMS, delaunay, makeSurface, surfaceZ, prismVolumes, earthwork, parsePointsText, curvRefr, riseFall, levelMisclosure, allowableMisclosureMm, levelAdjust, reciprocalLeveling, backsightAzimuth, turnAngle, resection, heightResection, mlm, lineSetOut, pointToLine, arcFromChord, arcSetOut };
 })();
 /*ENGINE-END*/
 
@@ -2072,17 +2183,6 @@ $('diag-add').addEventListener('click', ()=>{
   AREA_CUSTOM_DIAGS.push([a,b]); renderDiags();
 });
 
-// ----- Forward -----
-$('calc-forward').addEventListener('click', ()=>{
-  clearErr('fw-err');
-  const n=parseFloat($('fw-n').value), e=parseFloat($('fw-e').value), az=parseFloat($('fw-az').value), d=parseFloat($('fw-d').value);
-  if([n,e,az,d].some(isNaN)){ showErr('fw-err','أكمل كل الحقول'); return; }
-  if(az<0 || az>=360){ showErr('fw-err','السمت يجب أن يكون بين 0 و 360'); return; }
-  const p = MasahEngine.forward(n,e,az,d);
-  $('fw-rn').textContent = fmt(p.n); $('fw-re').textContent = fmt(p.e);
-  $('fw-result').classList.add('show');
-});
-
 // ----- Inverse -----
 $('calc-inverse').addEventListener('click', ()=>{
   clearErr('iv-err');
@@ -2095,46 +2195,121 @@ $('calc-inverse').addEventListener('click', ()=>{
   $('iv-result').classList.add('show');
 });
 
-// ----- Leveling -----
-function addLvRow(st, bs, is, fs){
-  const tb = document.querySelector('#lv-table tbody');
-  const tr = document.createElement('tr');
-  tr.innerHTML = '<td><input class="l-st" value="'+esc(st||('S'+(tb.children.length+1)))+'"></td>' +
-    '<td><input class="l-bs" type="number" step="any" inputmode="decimal" value="'+esc(bs??'')+'"></td>' +
-    '<td><input class="l-is" type="number" step="any" inputmode="decimal" value="'+esc(is??'')+'"></td>' +
-    '<td><input class="l-fs" type="number" step="any" inputmode="decimal" value="'+esc(fs??'')+'"></td>' +
-    '<td><button class="del">✕</button></td>';
-  tr.querySelector('.del').addEventListener('click', ()=> tr.remove());
+// ----- Traverse: coordinates mode (X, Y, Z) -----
+function xyAddRow(x,y,z){
+  const tb=document.querySelector('#xy-table tbody'); const tr=document.createElement('tr');
+  tr.innerHTML='<td class="xy-n">'+(tb.children.length+1)+'</td>'
+    +'<td><input class="xy-x" style="padding:8px 3px;font-size:14px;min-width:0" type="text" inputmode="decimal" dir="ltr" value="'+esc(x??'')+'" aria-label="X"></td>'
+    +'<td><input class="xy-y" style="padding:8px 3px;font-size:14px;min-width:0" type="text" inputmode="decimal" dir="ltr" value="'+esc(y??'')+'" aria-label="Y"></td>'
+    +'<td><input class="xy-z" style="padding:8px 3px;font-size:14px;min-width:0" type="text" inputmode="decimal" dir="ltr" value="'+esc(z??'')+'" aria-label="Z"></td>'
+    +'<td><button class="del" type="button" aria-label="delete">✕</button></td>';
+  tr.querySelector('.del').addEventListener('click',()=>{ tr.remove(); xyRenumber(); });
   tb.appendChild(tr);
 }
-$('add-lv-row').addEventListener('click', ()=> addLvRow());
-$('calc-leveling').addEventListener('click', ()=>{
-  clearErr('lv-err');
-  const startRL = parseFloat($('lv-start').value);
-  if(isNaN(startRL)){ showErr('lv-err','أدخل منسوب نقطة البداية'); return; }
-  const rows = [...document.querySelectorAll('#lv-table tbody tr')].map(tr=>({
-    station: tr.querySelector('.l-st').value || '—',
-    bs: tr.querySelector('.l-bs').value, is: tr.querySelector('.l-is').value, fs: tr.querySelector('.l-fs').value
-  })).filter(r=> r.bs!=='' || r.is!=='' || r.fs!=='');
-  if(!rows.length){ showErr('lv-err','أدخل قراءة واحدة على الأقل'); return; }
-  const res = MasahEngine.leveling(startRL, rows);
-  let html = '<table><thead><tr><th>النقطة</th><th>BS</th><th>IS</th><th>FS</th><th>HI</th><th>المنسوب RL</th></tr></thead><tbody>';
-  res.rows.forEach(r=>{
-    html += '<tr><td>'+esc(r.station)+'</td><td>'+(r.bs??'')+'</td><td>'+(r.is??'')+'</td><td>'+(r.fs??'')+
-      '</td><td>'+(r.hi!=null? fmt(r.hi):'')+'</td><td><b>'+(r.rl!=null? fmt(r.rl):'')+'</b></td></tr>';
-  });
-  html += '</tbody></table>';
-  html += '<p class="hint">فحص حسابي: مجموع BS − مجموع FS = '+fmt(res.sumBS-res.sumFS)+' | فرق المناسيب = '+fmt(res.endRL-startRL)+' ⇒ '+(res.arithmeticOK?'✔ متطابق':'✖ غير متطابق')+'</p>';
-  const knownEnd = parseFloat($('lv-end-known').value);
-  if(isNaN(knownEnd)) html += '<div class="err show" style="display:block;margin-top:8px">⚠ لم تُدخل منسوب الروبير الأخير المعلوم، فلم يُفحص القفل. هذه النتيجة غير مقفلة.</div>';
-  if(!isNaN(knownEnd)){
-    const mis = res.endRL - knownEnd;
-    html += '<p class="'+(Math.abs(mis)<=SETTINGS.lvTolMm/1000?'ok-note':'err show')+'" style="display:block">خطأ القفل: '+fmt(mis)+' م '+(Math.abs(mis)<=SETTINGS.lvTolMm/1000?'(مقبول عادة لأعمال المواقع العامة)':'(راجع القراءات أو وزّع الخطأ)')+'</p>';
+function xyRenumber(){ document.querySelectorAll('#xy-table tbody tr').forEach((tr,i)=>{ tr.querySelector('.xy-n').textContent=i+1; }); }
+function xyRows(){ return [...document.querySelectorAll('#xy-table tbody tr')].map(tr=>({x:tr.querySelector('.xy-x').value,y:tr.querySelector('.xy-y').value,z:tr.querySelector('.xy-z').value})); }
+function xyErrText(r){
+  const row=r.row;
+  switch(r.error){
+    case 'few': return AE('محتاج 3 نقاط على الأقل (E وN لكل نقطة).','At least 3 points are needed (E and N for each point).');
+    case 'few4': return AE('محتاج 3 نقاط على الأقل ونقطة العودة للأولى (4 صفوف). لو مفيش نقطة عودة اختار «نقطة عادية».','At least 3 points plus the return to the first point are needed (4 rows). If there is no return point, choose "Ordinary point".');
+    case 'missing': return AE('النقطة '+row+': اكتب E وN معًا.','Point '+row+': enter both E and N.');
+    case 'num': return AE('النقطة '+row+': E أو N مش رقم صحيح.','Point '+row+': E or N is not a valid number.');
+    case 'numz': return AE('النقطة '+row+': Z مش رقم صحيح.','Point '+row+': Z is not a valid number.');
+    case 'huge': return AE('النقطة '+row+': الرقم كبير جدًا. راجع القيمة.','Point '+row+': the number is too large. Check the value.');
+    case 'dup': return AE('النقطتان '+r.a+' و'+r.b+' متتاليتان ومتطابقتان. امسح واحدة.','Points '+r.a+' and '+r.b+' are next to each other and identical. Delete one.');
+    case 'self': return AE('الأضلاع بتتقاطع (بين '+r.sides[0]+'–'+r.sides[1]+' و'+r.sides[2]+'–'+r.sides[3]+'). رتّب النقاط حوالين القطعة.','The sides cross each other (between '+r.sides[0]+'–'+r.sides[1]+' and '+r.sides[2]+'–'+r.sides[3]+'). Put the points in order around the plot.');
+    case 'flat': return AE('النقاط على خط واحد، المساحة صفر. راجع الأرقام.','The points are on one line, so the area is zero. Check the numbers.');
   }
-  $('lv-output').innerHTML = html;
-});
+  return AE('تعذر الحساب.','Cannot calculate.');
+}
+const xyN=(v,d)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false});
+function xyDraw(r){
+  const W=360,H=320,M=46,P=r.pts;
+  let a=1/0,b=-1/0,c=1/0,e=-1/0; P.forEach(p=>{ a=Math.min(a,p.e); b=Math.max(b,p.e); c=Math.min(c,p.n); e=Math.max(e,p.n); });
+  const dx=Math.max(b-a,1e-9), dy=Math.max(e-c,1e-9), sc=Math.min((W-2*M)/dx,(H-2*M)/dy);
+  const ox=(W-dx*sc)/2, oy=(H-dy*sc)/2;
+  const X=p=>ox+(p.e-a)*sc, Y=p=>H-(oy+(p.n-c)*sc);
+  let cx=0,cy=0; P.forEach(p=>{ cx+=X(p); cy+=Y(p); }); cx/=P.length; cy/=P.length;
+  let o='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:420px;display:block;margin:6px auto;background:#fff;border:1px solid #CBD5E1;border-radius:10px" font-family="sans-serif" role="img" aria-label="drawing">';
+  o+='<polygon points="'+P.map(p=>X(p).toFixed(1)+','+Y(p).toFixed(1)).join(' ')+'" fill="#0F766E22" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/>';
+  r.sides.forEach((sd,i)=>{
+    const p=P[i], q=P[(i+1)%P.length]; const mx=(X(p)+X(q))/2, my=(Y(p)+Y(q))/2;
+    let vx=mx-cx, vy=my-cy; const vl=Math.hypot(vx,vy)||1; vx/=vl; vy/=vl;
+    o+='<text x="'+(mx+vx*15).toFixed(1)+'" y="'+(my+vy*15+4).toFixed(1)+'" font-size="11" font-weight="700" text-anchor="middle" fill="#0F172A" stroke="#fff" stroke-width="3" paint-order="stroke" direction="ltr">'+xyN(sd.length,3)+'</text>';
+  });
+  P.forEach(p=>{ let vx=X(p)-cx, vy=Y(p)-cy; const vl=Math.hypot(vx,vy)||1; vx/=vl; vy/=vl;
+    o+='<circle cx="'+X(p).toFixed(1)+'" cy="'+Y(p).toFixed(1)+'" r="4" fill="#DC2626"/><text x="'+(X(p)-vx*13).toFixed(1)+'" y="'+(Y(p)-vy*13+4).toFixed(1)+'" font-size="12" font-weight="700" text-anchor="middle" fill="#DC2626" stroke="#fff" stroke-width="3" paint-order="stroke">'+esc(p.name)+'</text>'; });
+  o+='<path d="M335 40 L335 14 M335 14 L329 24 M335 14 L341 24" stroke="#334155" stroke-width="2" fill="none"/><text class="lng-ar" x="335" y="54" font-size="11" text-anchor="middle" fill="#334155">شمال</text><text class="lng-en" x="335" y="54" font-size="11" text-anchor="middle" fill="#334155">N</text>';
+  return o+'</svg>';
+}
+function xyPolyHtml(r){
+  const N=xyN, g=(v,d)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const eg=MasahEngine.toEgyptian(r.area);
+  let h='<div class="result show"><div class="big">'+g(r.area,2)+' '+BI('م²','m²')+'</div><div class="sub">'
+    +BI('≈ '+eg.feddan+' فدان + '+eg.qirat+' قيراط + '+eg.sahm+' سهم + '+eg.m2.toFixed(1)+' م²','≈ '+eg.feddan+' feddan + '+eg.qirat+' qirat + '+eg.sahm+' sahm + '+eg.m2.toFixed(1)+' m²')+'</div>'
+    +'<div class="sub">'+BI('المحيط: ','Perimeter: ')+N(r.perimeter,3)+' '+BI('م','m')+' | '+BI('عدد النقاط: ','Points: ')+r.n+' | '+BI(r.clockwise?'الترتيب مع عقارب الساعة':'الترتيب عكس عقارب الساعة',r.clockwise?'Order: clockwise':'Order: counter-clockwise')+'</div></div>';
+  if(r.droppedClosing) h+='<p class="hint">'+BI('النقطة الأخيرة كانت نفس الأولى، فتجاهلتها (البرنامج بيقفل لوحده).','The last point was the same as the first, so it was ignored (the polygon closes by itself).')+'</p>';
+  h+='<h3>'+BI('الرسم','Drawing')+'</h3>'+xyDraw(r)+'<p class="hint">'+BI('الأرقام على الأضلاع هي الأطوال بالمتر. الشمال لأعلى.','The numbers on the sides are the lengths in metres. North is up.')+'</p>';
+  h+='<h3>'+BI('قائمة الأطوال','Side lengths')+'</h3><table><thead><tr><th>'+BI('الضلع','Side')+'</th><th>'+BI('الطول (م)','Length (m)')+'</th></tr></thead><tbody>'
+    +r.sides.map(s=>'<tr><td dir="ltr">'+esc(s.from)+' – '+esc(s.to)+'</td><td dir="ltr"><b>'+N(s.length,3)+'</b></td></tr>').join('')
+    +'<tr><td>'+BI('المجموع (المحيط)','Total (perimeter)')+'</td><td dir="ltr"><b>'+N(r.perimeter,3)+'</b></td></tr></tbody></table>';
+  h+='<h3>'+BI('السمت','Azimuth')+'</h3><table><thead><tr><th>'+BI('من ← إلى','From → To')+'</th><th>'+BI('السمت','Azimuth')+'</th></tr></thead><tbody>'
+    +r.sides.map(s=>'<tr><td dir="ltr">'+esc(s.from)+' → '+esc(s.to)+'</td><td dir="ltr">'+N(s.az,4)+'° ('+MasahEngine.formatDMS(s.az)+')</td></tr>').join('')+'</tbody></table>';
+  h+='<h3>'+BI('الزوايا الداخلية','Interior angles')+'</h3><table><thead><tr><th>'+BI('عند النقطة','At point')+'</th><th>'+BI('الزاوية','Angle')+'</th></tr></thead><tbody>'
+    +r.angles.map(a=>'<tr><td dir="ltr">'+esc(a.at)+'</td><td dir="ltr">'+N(a.deg,4)+'° ('+MasahEngine.formatDMS(a.deg)+')'+(a.reflex?' '+BI('(زاوية منفرجة للداخل)','(reflex)'):'')+'</td></tr>').join('')+'</tbody></table>';
+  const dsum=Math.abs(r.angleSum-r.angleExpected);
+  h+='<p class="hint">'+BI('مجموع الزوايا = ','Sum of angles = ')+'<bdi dir="ltr">'+N(r.angleSum,4)+'°</bdi> | (n−2)×180° = <bdi dir="ltr">'+r.angleExpected+'°</bdi> '+(dsum<1e-6?'✔':'✖')+'</p>';
+  if(r.hasZ){
+    h+='<h3>Z</h3><table><thead><tr><th>'+BI('من ← إلى','From → To')+'</th><th>'+BI('فرق Z (م)','ΔZ (m)')+'</th><th>'+BI('الميل %','Slope %')+'</th></tr></thead><tbody>'
+      +r.zSides.map(z=>'<tr><td dir="ltr">'+esc(z.from)+' → '+esc(z.to)+'</td><td dir="ltr">'+N(z.dz,3)+'</td><td dir="ltr">'+(z.slopePct==null?'—':N(z.slopePct,2))+'</td></tr>').join('')+'</tbody></table>'
+      +'<p class="hint" dir="ltr">Z min = '+N(r.zMin,3)+' | Z max = '+N(r.zMax,3)+'</p>';
+  } else if(r.someZ) h+='<p class="hint">'+BI('Z مكتوب لبعض النقاط بس، فمحسبتش فروق Z. اكتب Z لكل النقاط أو امسحه من الكل.','Z is entered for some points only, so no ΔZ was calculated. Enter Z for every point or clear it from all.')+'</p>';
+  return h;
+}
+function xyCalc(){
+  clearErr('xy-err'); $('xy-out').innerHTML='';
+  const N=xyN, ret=$('xy-last').value!=='plain';
+  if(!ret){
+    const r=MasahEngine.coordPolygon(xyRows());
+    if(r.error){ showErr('xy-err',xyErrText(r)); return; }
+    $('xy-out').innerHTML=xyPolyHtml(r)+'<p class="hint">'+BI('الحساب بالإحداثيات اللي كتبتها بالظبط، من غير توزيع خطأ. الدقة بدقة القياس بتاعك.','Calculated from the coordinates exactly as typed, with no error adjustment. It is only as accurate as your measurements.')+'</p>';
+    return;
+  }
+  const c=MasahEngine.coordClose(xyRows());
+  if(c.error){ showErr('xy-err',xyErrText(c)); return; }
+  if(c.poly.error){ showErr('xy-err',xyErrText(c.poly)); return; }
+  const lim=SETTINGS.precLimit, ok=c.precision>=lim;
+  const row=(ar,en,v)=>'<div>'+BI(ar,en)+' <bdi dir="ltr">'+v+'</bdi></div>';
+  let h='<h3>'+BI('خطأ القفل','Misclosure')+'</h3><div class="result show"><div class="sub">'
+    +row('خطأ القفل في E:','Misclosure in E:',N(c.fx,4)+' m')+row('خطأ القفل في N:','Misclosure in N:',N(c.fy,4)+' m')
+    +(c.hasZ?row('خطأ القفل في Z:','Misclosure in Z:',N(c.fz,4)+' m'):'')
+    +row('خطأ القفل الخطي:','Linear misclosure:',N(c.linear,4)+' m')+row('طول الترافيرس:','Traverse length:',N(c.length,3)+' m')
+    +'<div><b>'+BI('الدقة النسبية:','Precision:')+' '+(isFinite(c.precision)?'<bdi dir="ltr">1 : '+Math.round(c.precision)+'</bdi>':BI('قفل تام','exact closure'))+'</b></div></div></div>';
+  h+= ok ? '<p class="ok-note" style="display:block">'+BI('الدقة أحسن من الحد في الإعدادات (1 : '+lim+').','Precision is better than the limit in Settings (1 : '+lim+').')+'</p>'
+         : '<div class="err show" style="display:block">'+BI('⚠ الدقة أقل من الحد في الإعدادات (1 : '+lim+'). راجع القياسات قبل ما تعتمد التوزيع.','⚠ Precision is below the limit in Settings (1 : '+lim+'). Check the measurements before you accept the adjustment.')+'</div>';
+  h+='<p class="hint">'+BI('الطريقة: توزيع بوديتش (قاعدة البوصلة). الصف الأخير اتعامل كعودة للنقطة الأولى 1′، وتصحيح كل نقطة = خطأ القفل × (الطول المتراكم ÷ طول الترافيرس) بعكس الإشارة.','Method: Bowditch (compass rule). The last row is treated as the return to the first point 1′. The correction of each point = misclosure × (cumulative length ÷ traverse length), opposite sign.')+'</p>';
+  const T=(ar,en,f)=>'<h3>'+BI(ar,en)+'</h3><table dir="ltr" style="table-layout:fixed;width:100%"><thead><tr><th style="width:28px">#</th><th>E</th><th>N</th>'+(c.hasZ?'<th>Z</th>':'')+'</tr></thead><tbody>'+c.rows.map(r=>f(r)).join('')+'</tbody></table>';
+  h+=T('الإحداثيات قبل التوزيع (زي ما كتبتها)','Coordinates before adjustment (as typed)',r=>'<tr><td>'+esc(r.name)+'</td><td>'+N(r.e,3)+'</td><td>'+N(r.n,3)+'</td>'+(c.hasZ?'<td>'+N(r.z,3)+'</td>':'')+'</tr>')
+    +T('الإحداثيات بعد التوزيع','Adjusted coordinates',r=>'<tr><td>'+esc(r.name)+'</td><td><b>'+N(r.ae,3)+'</b></td><td><b>'+N(r.an,3)+'</b></td>'+(c.hasZ?'<td><b>'+N(r.az,3)+'</b></td>':'')+'</tr>')
+    +'<h3>'+BI('التصحيحات (م)','Corrections (m)')+'</h3><div style="overflow-x:auto"><table dir="ltr"><thead><tr><th>#</th><th>dE</th><th>dN</th>'+(c.hasZ?'<th>dZ</th>':'')+'</tr></thead><tbody>'
+    +c.rows.map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+N(r.de,4)+'</td><td>'+N(r.dn,4)+'</td>'+(c.hasZ?'<td>'+N(r.dz,4)+'</td>':'')+'</tr>').join('')+'</tbody></table></div>';
+  if(c.someZ&&!c.hasZ) h+='<p class="hint">'+BI('Z مكتوب لبعض النقاط بس، فمحسبتش تصحيح Z. اكتب Z لكل النقاط أو امسحه من الكل.','Z is entered for some points only, so Z was not adjusted. Enter Z for every point or clear it from all.')+'</p>';
+  h+='<h2>'+BI('نتائج الشكل بعد التوزيع','Results of the adjusted shape')+'</h2>'+xyPolyHtml(c.poly);
+  $('xy-out').innerHTML=h;
+}
+function trMode(m){
+  const xyz=(m!=='ang'); $('tr-xyz').style.display=xyz?'':'none'; $('tr-ang-wrap').style.display=xyz?'none':'';
+  document.querySelectorAll('#tr-modes button').forEach(b=>b.classList.toggle('ghost',b.dataset.m!==(xyz?'xyz':'ang')));
+}
+$('tr-modes').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) trMode(b.dataset.m); });
+$('xy-add').addEventListener('click',()=>xyAddRow());
+$('xy-calc').addEventListener('click',xyCalc);
+$('xy-clear').addEventListener('click',()=>{ document.querySelector('#xy-table tbody').innerHTML=''; for(let i=0;i<4;i++) xyAddRow(); clearErr('xy-err'); $('xy-out').innerHTML=''; });
+for(let i=0;i<4;i++) xyAddRow();
+trMode('xyz');
 
-// ----- Traverse (تقفيل مضلع) -----
+// ----- Traverse (تقفيل ترافيرس) -----
 function addTrRow(name, angle, dist, z){
   const tb = document.querySelector('#tr-table tbody');
   const tr = document.createElement('tr');
@@ -2203,7 +2378,7 @@ $('tr-calc').addEventListener('click', ()=>{
   const angSum = (type==='closed' && legs.every(l=>typeof l.angle==='number')) ? legs.reduce((a,l)=>a+l.angle,0) : null;
   const wr = MasahEngine.traverseChecks({type, n:nLegs, angleSum:angSum, angMisSec:r.angMisclosureSec, precision:r.precision, angConst:SETTINGS.angConst, precLimit:SETTINGS.precLimit});
   const WTXT = {
-    exterior:'مجموع الزوايا يطابق الزوايا الخارجية ((n+2)×180°). على الأرجح أدخلت زوايا خارجية. المضلع المغلق هنا يحتاج الزوايا الداخلية ((n−2)×180°).',
+    exterior:'مجموع الزوايا يطابق الزوايا الخارجية ((n+2)×180°). على الأرجح أدخلت زوايا خارجية. الترافيرس المغلق هنا يحتاج الزوايا الداخلية ((n−2)×180°).',
     anglesum:'مجموع الزوايا بعيد أكثر من 1° عن المجموع الداخلي ((n−2)×180°) وعن الخارجي. راجع الزوايا المدخلة.',
     angbig:'خطأ القفل الزاوي أكبر من درجة كاملة. هذا خطأ إدخال غالبًا، لا تعتمد النتيجة.',
     angover:'خطأ القفل الزاوي أكبر من المسموح ('+(SETTINGS.angConst)+'″×√n). أعد رصد الزوايا قبل الاعتماد.',
@@ -2215,7 +2390,7 @@ $('tr-calc').addEventListener('click', ()=>{
     + r.adjusted.map(pt=>'<tr><td>'+esc(pt.name)+'</td><td>'+fmt(pt.E,3)+'</td><td>'+fmt(pt.N,3)+'</td><td>'+(pt.Z==null?'—':fmt(pt.Z,3))+'</td></tr>').join('')
     + '</tbody></table>'
     + '<button class="btn small" id="tr-tojob" style="margin-top:8px">أضف النقاط المعدلة إلى الجوب (تسجيل)</button>'
-    + '<p class="hint">النقاط تُضاف بإحداثيات المضلع كما أدخلتها — قد لا تكون على شبكة الجوب المختارة. التوزيع بوديتش التقريبي وليس مربعات صغرى.</p>';
+    + '<p class="hint">النقاط تُضاف بإحداثيات الترافيرس كما أدخلتها — قد لا تكون على شبكة الجوب المختارة. التوزيع بوديتش التقريبي وليس مربعات صغرى.</p>';
   $('tr-out').innerHTML=h;
   $('tr-tojob').addEventListener('click', ()=>{
     r.adjusted.forEach(pt=>{ JOB.points.push({ id:pt.name, code:'TRV', E:pt.E, N:pt.N, elev:pt.Z, lat:null, lon:null, accBest:null, spread:null, at:new Date().toISOString(), source:'traverse' }); });
@@ -2509,7 +2684,7 @@ renderJob();
 let ST_HI = null, ST_HISTORY = [];
 function setHI(hi, note){
   ST_HI = hi;
-  $('st-hi-val').textContent = 'HI = ' + hi.toFixed(3) + ' م';
+  $('st-hi-val').innerHTML = BI('منسوب الأداة = ','HI = ') + hi.toFixed(3) + ' ' + BI('م','m');
   $('st-hi-note').textContent = note;
   $('st-hi-box').classList.add('show');
   recalcStake();
@@ -2518,7 +2693,7 @@ $('st-set-hi').addEventListener('click', ()=>{
   clearErr('st-err');
   const bm = parseFloat($('st-bm').value), bs = parseFloat($('st-bs').value);
   if(isNaN(bm) || isNaN(bs)){ showErr('st-err','أدخل منسوب المكتب والقراءة الخلفية'); return; }
-  ST_HISTORY.push('BM ' + bm.toFixed(3) + ' + BS ' + bs.toFixed(3));
+  ST_HISTORY.push(BI('روبير ','BM ') + bm.toFixed(3) + ' + ' + BI('خلفية ','BS ') + bs.toFixed(3));
   setHI(MasahEngine.hiFromBS(bm, bs), 'من المكتب ' + bm.toFixed(3));
 });
 function addStakeRow(target, actual){
@@ -2557,13 +2732,13 @@ function recalcStake(){
 }
 $('st-cp').addEventListener('click', ()=>{
   clearErr('st-err');
-  if(ST_HI==null){ showErr('st-err','احسب HI أولاً'); return; }
+  if(ST_HI==null){ showErr('st-err',AE('احسب منسوب الأداة أولاً','Calculate HI first')); return; }
   const fs = parseFloat($('st-cp-fs').value), bs = parseFloat($('st-cp-bs').value);
-  if(isNaN(fs) || isNaN(bs)){ showErr('st-err','أدخل FS وBS لنقطة التغيير'); return; }
+  if(isNaN(fs) || isNaN(bs)){ showErr('st-err',AE('أدخل القراءة الأمامية والخلفية لنقطة التغيير','Enter the FS and BS readings for the change point')); return; }
   const r = MasahEngine.changePoint(ST_HI, fs, bs);
-  ST_HISTORY.push('CP عند ' + r.cpLevel.toFixed(3) + ' + BS ' + bs.toFixed(3));
+  ST_HISTORY.push(BI('نقطة تغيير عند ','CP at ') + r.cpLevel.toFixed(3) + ' + ' + BI('خلفية ','BS ') + bs.toFixed(3));
   setHI(r.newHI, 'بعد نقطة تغيير عند منسوب ' + r.cpLevel.toFixed(3));
-  $('st-cp-out').innerHTML = '<p class="hint" style="margin-top:8px">سلسلة HI: ' + ST_HISTORY.join(' ← ') + '</p>';
+  $('st-cp-out').innerHTML = '<p class="hint" style="margin-top:8px">' + BI('سلسلة منسوب الأداة: ','HI chain: ') + ST_HISTORY.join(' ← ') + '</p>';
 });
 
 
@@ -2604,29 +2779,37 @@ $('st-cp').addEventListener('click', ()=>{
 // ----- Earthwork -----
 (function(){
   const E = MasahEngine;
-  function readFile(inp, ta){
+  function readFile(inp, ta, st){
     inp.addEventListener('change', ()=>{
       const f = inp.files[0]; if(!f) return;
+      st.textContent = AE('جاري قراءة الملف…','Reading the file…');
       const rd = new FileReader();
+      rd.onerror = ()=>{ st.textContent = AE('⚠ تعذر قراءة الملف. جرّب ملفاً آخر أو الصق النقاط.','⚠ Could not read the file. Try another file or paste the points.'); };
       rd.onload = ()=>{
         const txt = String(rd.result);
-        const sd = E.sdr33Parse(txt).filter(p=>p.elev!==null);
-        if(sd.length) ta.value = sd.map(p=>[p.id,p.E,p.N,p.elev].join(' ')).join('\n');
-        else ta.value = txt;
+        const all = E.sdr33Parse(txt);
+        const sd = all.filter(p=>p.elev!==null);
+        let n = 0, msg = '';
+        if(!all.length){ st.textContent = '⚠ '+f.name+AE(': مش ملف SDR (لم أجد نقاطاً). اختار ملف SDR من الجهاز، أو الصق النقاط تحت.',': not an SDR file (no points found). Choose an SDR file from the instrument, or paste the points below.'); return; }
+        if(!sd.length){ st.textContent = '⚠ '+f.name+AE(': فيه '+all.length+' نقطة بدون منسوب. لا يصلح للكميات.',': has '+all.length+' points without elevation. Not usable for quantities.'); return; }
+        ta.value = sd.map(p=>[p.id,p.E,p.N,p.elev].join(' ')).join('\n'); n = sd.length;
+        msg = ' (SDR'+(all.length>sd.length?AE('، تم تجاهل '+(all.length-sd.length)+' نقطة بدون منسوب',', '+(all.length-sd.length)+' points without elevation ignored'):'')+')';
+        st.textContent = '✔ '+f.name+': '+n+AE(' نقطة',' points')+msg;
       };
       rd.readAsText(f);
     });
   }
-  readFile($('ew-fa'), $('ew-a')); readFile($('ew-fb'), $('ew-b'));
+  readFile($('ew-fa'), $('ew-a'), $('ew-sa')); readFile($('ew-fb'), $('ew-b'), $('ew-sb'));
   $('ew-mode').addEventListener('change', ()=>{
     const s = $('ew-mode').value==='surfaces';
     $('ew-b-box').style.display = s ? 'block' : 'none';
     $('ew-level-box').style.display = s ? 'none' : 'block';
-    $('ew-l1').textContent = s ? 'السطح قبل الحفر / الطبيعة (E N Z)' : 'نقاط الطبيعة (E N Z)';
+    $('ew-l1').innerHTML = s ? '<b>1) سطح الطبيعة (قبل الحفر)</b>' : '<b>سطح الطبيعة</b>';
   });
+  $('ew-mode').dispatchEvent(new Event('change'));
   const f2 = (x)=> Number(x).toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2});
-  function drawMap(res){
-    const cv = $('ew-map'); cv.style.display='block';
+  function drawMap(res, cvIn, off){
+    const cv = cvIn || $('ew-map'); if(!cvIn) cv.style.display='block';
     const ctx = cv.getContext('2d'); ctx.clearRect(0,0,cv.width,cv.height);
     let minX=1/0,maxX=-1/0,minY=1/0,maxY=-1/0, maxD=0;
     res.triangles.forEach(t=>{ t.tri.forEach(p=>{ minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y); }); t.d.forEach(v=>{ maxD=Math.max(maxD,Math.abs(v)); }); });
@@ -2652,15 +2835,19 @@ $('st-cp').addEventListener('click', ()=>{
     } else {
       const L = parseFloat($('ew-level').value);
       if(!isFinite(L)){ showErr('ew-err','أدخل المنسوب المخطط'); return; }
-      const sx = (parseFloat($('ew-sx').value)||0)/100, sy = (parseFloat($('ew-sy').value)||0)/100;
+      const sx = 0, sy = 0;
       cfg = { mode:'level', before:A.pts, level:L, slopeX:sx, slopeY:sy, x0:A.pts.length?A.pts[0].x:0, y0:A.pts.length?A.pts[0].y:0 };
     }
     let r;
     try{ r = E.earthwork(cfg); }catch(e){ showErr('ew-err', e.message); return; }
     const tw=[]; [['الأول',A.pts],['الثاني',cfg.mode==='surfaces'?cfg.after:[]]].forEach(([nm,pp])=>{ if(!pp.length) return; const q=E.pointsQuality(pp);
-      if(q.conflicts.length) tw.push('السطح '+nm+': نقاط بنفس الإحداثيات XY ومناسيب مختلفة ('+q.conflicts.slice(0,3).map(c=>esc(c[0])+'/'+esc(c[1])).join('، ')+'). احذف المكرر أو صحّحه.');
-      else if(q.dups.length) tw.push('السطح '+nm+': نقاط مكررة بنفس XY ('+q.dups.slice(0,3).map(c=>esc(c[0])+'/'+esc(c[1])).join('، ')+').');
+      if(q.conflicts.length) tw.push('السطح '+nm+': نقاط بنفس الإحداثيات E N ومناسيب مختلفة ('+q.conflicts.slice(0,3).map(c=>esc(c[0])+'/'+esc(c[1])).join('، ')+'). احذف المكرر أو صحّحه.');
+      else if(q.dups.length) tw.push('السطح '+nm+': نقاط مكررة بنفس E N ('+q.dups.slice(0,3).map(c=>esc(c[0])+'/'+esc(c[1])).join('، ')+').');
       if(q.concave) tw.push('السطح '+nm+': الحدود قد تكون مقعّرة. المثلثات تغطي الغلاف المحدب كله، فقد تُحسب حجوم في مناطق لا توجد فيها أرض. أضف نقاط الحدود أو قسّم المنطقة.'); });
+    if(cfg.mode==='surfaces' && r.hullBefore>0 && r.hullAfter>0){
+      const cb = r.areaTotal/r.hullBefore, ca = r.areaTotal/r.hullAfter;
+      if(Math.min(cb,ca) < 0.9) tw.push(AE('المنطقة المشتركة بين السطحين ('+f2(r.areaTotal)+' م²) أقل بكثير من سطح الطبيعة ('+f2(r.hullBefore)+' م²) أو سطح بعد الحفر ('+f2(r.hullAfter)+' م²). الكميات تُحسب في المنطقة المشتركة فقط. راجع أن الملفين لنفس الموقع ونفس نظام الإحداثيات.','The common area of the two surfaces ('+f2(r.areaTotal)+' m²) is much smaller than the natural surface ('+f2(r.hullBefore)+' m²) or the after-excavation surface ('+f2(r.hullAfter)+' m²). Quantities are computed only in the common area. Check that both files are for the same site and the same coordinate system.'));
+    }
     $('ew-warn').innerHTML = tw.map(t=>'<div class="err show" style="display:block;margin-top:8px">⚠ '+t+'</div>').join('');
     $('ew-cut').textContent = 'حفر: '+f2(r.cut)+' م³';
     $('ew-fill').textContent = 'ردم: '+f2(r.fill)+' م³';
@@ -2669,7 +2856,75 @@ $('st-cp').addEventListener('click', ()=>{
     $('ew-note').textContent = (r.skippedTriangles ? 'تنبيه: تم تجاهل '+r.skippedTriangles+' مثلث خارج المنطقة المشتركة. ' : '') + 'الحجوم بدون معامل انتفاش/انضغاط.';
     $('ew-res').classList.add('show');
     drawMap(r);
+    LAST = { r, cfg, nA:A.pts.length, nB:cfg.mode==='surfaces'?cfg.after.length:0, warns:tw.length };
+    $('ew-exp').style.display='flex'; $('ew-expn').textContent='';
   });
+  let LAST = null;
+  const stamp = ()=>{ const d=new Date(), p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); };
+  function summaryLines(L){
+    const r=L.r, surf=L.cfg.mode==='surfaces';
+    const a=[ (surf?AE('سطحان: الطبيعة ('+L.nA+' نقطة) وبعد الحفر ('+L.nB+' نقطة)','Two surfaces: natural ('+L.nA+' points) and after excavation ('+L.nB+' points)'):AE('الطبيعة ('+L.nA+' نقطة) مقابل منسوب مخطط '+f2(L.cfg.level)+' م','Natural ('+L.nA+' points) vs design level '+f2(L.cfg.level)+' m')),
+      AE('حفر: '+f2(r.cut)+' م³','Cut: '+f2(r.cut)+' m³'), AE('ردم: '+f2(r.fill)+' م³','Fill: '+f2(r.fill)+' m³'),
+      AE('الصافي: '+f2(Math.abs(r.net))+' م³ '+(r.net>=0?'(زيادة حفر)':'(عجز ردم)'),'Net: '+f2(Math.abs(r.net))+' m³ '+(r.net>=0?'(excess cut)':'(fill shortage)')),
+      AE('مساحة الحفر '+f2(r.areaCut)+' م² · الردم '+f2(r.areaFill)+' م² · الإجمالي '+f2(r.areaTotal)+' م²','Cut area '+f2(r.areaCut)+' m² · fill '+f2(r.areaFill)+' m² · total '+f2(r.areaTotal)+' m²')];
+    return a;
+  }
+  function pageCanvas(L){
+    const W=1240,H=1754, pc=document.createElement('canvas'); pc.width=W; pc.height=H; const c=pc.getContext('2d');
+    c.fillStyle='#fff'; c.fillRect(0,0,W,H); const rtl=AE(1,0)===1; c.direction=rtl?'rtl':'ltr'; c.textAlign=rtl?'right':'left'; const XR=rtl?W-70:70; c.textBaseline='alphabetic';
+    const F='-apple-system,Helvetica,Arial,sans-serif';
+    c.fillStyle='#0f172a'; c.font='bold 56px '+F; c.fillText(AE('تقرير الكميات (حفر / ردم)','Quantities report (cut / fill)'),XR,110);
+    c.fillStyle='#64748b'; c.font='30px '+F; c.fillText(stamp()+AE(' · مساح (نموذج أولي، راجع الأرقام قبل الاعتماد)',' · Masah (prototype, check the numbers before relying on them)'),XR,160);
+    c.strokeStyle='#0F766E'; c.lineWidth=3; c.beginPath(); c.moveTo(70,185); c.lineTo(W-70,185); c.stroke();
+    const ls=summaryLines(L); let y=260;
+    c.fillStyle='#dc2626'; c.font='bold 64px '+F; c.fillText(ls[1],XR,y); y+=84;
+    c.fillStyle='#2563eb'; c.fillText(ls[2],XR,y); y+=76;
+    c.fillStyle='#0f172a'; c.font='bold 38px '+F; c.fillText(ls[3],XR,y); y+=58;
+    c.font='30px '+F; c.fillStyle='#334155'; c.fillText(ls[4],XR,y); y+=50; c.fillText(ls[0],XR,y); y+=30;
+    const mc=document.createElement('canvas'); mc.width=1100; mc.height=980; const mx=mc.getContext('2d'); mx.fillStyle='#fff'; mx.fillRect(0,0,mc.width,mc.height);
+    drawMap(L.r, mc);
+    const top=y+30; c.drawImage(mc,70,top,W-140,(W-140)*980/1100); c.strokeStyle='#cbd5e1'; c.lineWidth=2; c.strokeRect(70,top,W-140,(W-140)*980/1100);
+    const by=top+(W-140)*980/1100+60;
+    c.font='bold 30px '+F; c.fillStyle='#dc2626'; c.fillText(AE('أحمر = حفر','Red = cut'),XR,by); c.fillStyle='#2563eb'; c.fillText(AE('أزرق = ردم','Blue = fill'),rtl?W-330:330,by);
+    c.fillStyle='#64748b'; c.font='26px '+F; c.fillText(AE('الحساب بالمثلثات بين النقاط، بدون معامل انتفاش أو انضغاط. الأحجام في المنطقة المشتركة فقط.','Computed on triangles between the points, no bulking or compaction factor. Volumes in the common area only.'),XR,by+50);
+    return pc;
+  }
+  function pdfBytes(L){
+    const pc=pageCanvas(L); const b64=pc.toDataURL('image/jpeg',0.92).split(',')[1], bin=atob(b64);
+    const jpg=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) jpg[i]=bin.charCodeAt(i);
+    const enc=new TextEncoder(), parts=[], offs=[]; let len=0;
+    const add=u=>{ parts.push(u); len+=u.length; }, addS=t=>add(enc.encode(t));
+    addS('%PDF-1.4\n');
+    const obj=(n,body)=>{ offs[n]=len; addS(n+' 0 obj\n'+body+'\nendobj\n'); };
+    obj(1,'<< /Type /Catalog /Pages 2 0 R >>'); obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+    obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+    offs[4]=len; addS('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+pc.width+' /Height '+pc.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n'); add(jpg); addS('\nendstream\nendobj\n');
+    const cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q'; obj(5,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+    const xr=len; let x='xref\n0 6\n0000000000 65535 f \n'; for(let i=1;i<=5;i++) x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+    addS(x+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+    const out=new Uint8Array(len); let p=0; parts.forEach(u=>{ out.set(u,p); p+=u.length; }); return out;
+  }
+  // DXF: إحداثيات مزاحة لأصل (E0,N0) كي تبقى الأرقام صغيرة؛ الأصل مكتوب في طبقة QTY_TEXT
+  function dxfText(L){
+    const r=L.r; let e0=1/0,n0=1/0,e1=-1/0,n1=-1/0;
+    r.triangles.forEach(t=>t.tri.forEach(p=>{ e0=Math.min(e0,p.x); e1=Math.max(e1,p.x); n0=Math.min(n0,p.y); n1=Math.max(n1,p.y); }));
+    const ext=Math.max(e1-e0,n1-n0,1), th=Math.max(0.1,Math.round(ext*0.02*100)/100), ents=[];
+    r.triangles.forEach(t=>{ const m=(t.d[0]+t.d[1]+t.d[2])/3; ents.push({k:'LWP',layer:m>=0?'QTY_CUT':'QTY_FILL',col:m>=0?1:5,pts:t.tri.map(p=>[p.x-e0,p.y-n0]),closed:true}); });
+    const lines=['CUT '+f2(r.cut)+' m3','FILL '+f2(r.fill)+' m3','NET '+f2(Math.abs(r.net))+' m3 '+(r.net>=0?'(excess cut)':'(fill shortage)'),'AREA cut '+f2(r.areaCut)+' fill '+f2(r.areaFill)+' total '+f2(r.areaTotal)+' m2','ORIGIN E0='+e0.toFixed(3)+' N0='+n0.toFixed(3)+' (add to drawing coordinates)'];
+    lines.forEach((s,i)=>ents.push({k:'TEXT',layer:'QTY_TEXT',col:7,x:0,y:-th*2.5*(i+1),h:th,s,rot:0}));
+    const LAYERS=[['QTY_CUT',1],['QTY_FILL',5],['QTY_TEXT',7]];
+    return DXFBUILD(ents,LAYERS,{w:e1-e0,h:n1-n0,ymin:0});
+  }
+  function shareFile(data,name,type,note){
+    let file=null; try{ file=new File([data],name,{type}); }catch(e){}
+    const dl=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([data],{type})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000); };
+    if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})) navigator.share({files:[file],title:name.replace(/\.[a-z]+$/,'')}).catch(e=>{ if(e&&e.name!=='AbortError') dl(); });
+    else dl();
+    $('ew-expn').textContent = note;
+  }
+  $('ew-pdf').addEventListener('click',()=>{ if(!LAST) return; shareFile(pdfBytes(LAST),'quantities '+stamp()+'.pdf','application/pdf',AE('تم تجهيز PDF بالرسم والأرقام.','PDF prepared with the drawing and the numbers.')); });
+  $('ew-dxf').addEventListener('click',()=>{ if(!LAST) return; shareFile(dxfText(LAST),'quantities '+stamp()+'.dxf','application/dxf',AE('تم تجهيز DXF: مثلثات الحفر (أحمر) والردم (أزرق) ونص الأرقام. الإحداثيات مزاحة لأصل مكتوب في الملف.','DXF prepared: cut triangles (red), fill triangles (blue) and the numbers as text. Coordinates are shifted to an origin written in the file.')); });
+  window.EWX = { pdfBytes:()=>LAST&&pdfBytes(LAST), dxf:()=>LAST&&dxfText(LAST), png:()=>LAST&&pageCanvas(LAST).toDataURL('image/png') };
 })();
 
 
@@ -2728,7 +2983,7 @@ $('imp-ex').addEventListener('change', ()=>{
 const PJ_KEY='masah.projects.v1';
 function pjLoad(){ try{ const a=JSON.parse(localStorage.getItem(PJ_KEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
 function pjStore(a){ try{ localStorage.setItem(PJ_KEY, JSON.stringify(a)); return true; }catch(e){ return false; } }
-const PJ_TABLES = { '#area-table':['.p-name','.p-n','.p-e'], '#lv-table':['.l-st','.l-bs','.l-is','.l-fs'], '#tr-table':['.t-nm','.t-an','.t-di','.t-z'], '#st-table':['.st-t','.st-a'] };
+const PJ_TABLES = { '#area-table':['.p-name','.p-n','.p-e'], '#tr-table':['.t-nm','.t-an','.t-di','.t-z'], '#st-table':['.st-t','.st-a'] };
 function pjSnapshot(){
   const fields={}; document.querySelectorAll('section.tool input[id], section.tool select[id], section.tool textarea[id]').forEach(el=>{
     if(el.type==='file'||el.type==='button'||el.id==='pj-name'||el.id.startsWith('st-fed')||el.id==='st-ang'||el.id==='st-prec'||el.id==='st-lvtol') return;
@@ -2740,7 +2995,7 @@ function pjRestore(snap){
   JOB = jobOk(snap.job) ? jobFix(snap.job) : JOB; persistJob(); $('job-name').value = JOB.name||'';
   Object.keys(snap.fields||{}).forEach(id=>{ const el=document.getElementById(id); if(!el) return; if(el.type==='checkbox') el.checked=!!snap.fields[id]; else el.value=snap.fields[id]; });
   for(const t in PJ_TABLES){ const tb=document.querySelector(t+' tbody'); if(!tb) continue; tb.innerHTML=''; (snap.tables&&snap.tables[t]||[]).forEach(r=>{
-    if(t==='#area-table') addPointRow(r[0],r[1],r[2]); else if(t==='#lv-table') addLvRow(r[0],r[1],r[2],r[3]); else if(t==='#tr-table') addTrRow(r[0],r[1],r[2],r[3]); else if(t==='#st-table') addStakeRow(r[0],r[1]); }); }
+    if(t==='#area-table') addPointRow(r[0],r[1],r[2]); else if(t==='#tr-table') addTrRow(r[0],r[1],r[2],r[3]); else if(t==='#st-table') addStakeRow(r[0],r[1]); }); }
   renderJob();
   ['tr-type','ew-mode'].forEach(id=>{ const e=document.getElementById(id); if(e) e.dispatchEvent(new Event('change')); });
 }
@@ -2765,6 +3020,7 @@ $('pj-restore').addEventListener('change',()=>{
   rd.onload=()=>{ try{ const o=JSON.parse(rd.result); if(!o||o.app!=='masah'||!Array.isArray(o.projects)) throw 0; const cur=pjLoad(); const ids=new Set(cur.map(x=>x.id)); const add=o.projects.filter(x=>x&&x.id&&x.snap&&typeof x.name==='string'&&!ids.has(x.id)); pjStore(cur.concat(add)); $('pj-msg').textContent='استُرجع '+add.length+' مشروع.'; pjRender(); }catch(e){ $('pj-msg').textContent='الملف ليس نسخة احتياطية صالحة من مساح.'; } };
   rd.readAsText(f); $('pj-restore').value='';
 });
+
 pjRender();
 // ---- print / PDF: يطبع الأداة الحالية برأس فيه اسم المشروع والتاريخ
 function printCurrent(){
@@ -2831,19 +3087,29 @@ const EDU = (function(){
   const sim = '<span class="lng-ar" data-keep>المحاكي يحسب الرياضيات فقط. لا يحاكي شاشة الجهاز ولا يتحقق من إعداداته.</span><span class="lng-en" data-keep>The simulator does the math only. It does not imitate the instrument screen or check its settings.</span>';
 
   // ================= Leveling education =================
+  const LVAF = [
+   ['منسوب الأداة = منسوب الروبير + خلفية   (خط النظر)','المنسوب = منسوب الأداة − أمامية   (أو المنسوب = منسوب الأداة − وسيطة)'],
+   ['صعود/هبوط = (القراءة السابقة) − (القراءة الحالية)','المنسوب = المنسوب السابق + الصعود − الهبوط'],
+   ['مجموع الخلفية − مجموع الأمامية = منسوب آخر نقطة − منسوب أول نقطة','مجموع الصعود − مجموع الهبوط = منسوب آخر نقطة − منسوب أول نقطة'],
+   ['خطأ القفل = المنسوب المحسوب في النهاية − المنسوب المعلوم في النهاية','المسموح = c · √K   (مم، K بالكيلومتر)'],
+   ['التصحيح(i) = − خطأ القفل · i / n','(أو بالتناسب مع المسافة التراكمية)'],
+   ['Δh(A→B) = (a₁ − b₁ + a₂ − b₂) / 2','الخطأ المنتظم = (a₁ − b₁ − a₂ + b₂) / 2'],
+   ['c = D² / 2R            (انحناء)','r = k · c                (انكسار)'],
+   ['b = منسوب الأداة − منسوب التصميم','قراءة القامة المطلوبة b = منسوب الأداة − منسوب التصميم']
+  ];
   const LV = [
-   ['HI = BM + BS   (line of sight)','RL = HI − FS   (or RL = HI − IS)','ركّب الميزان في مكان تشوف منه الروبير. اقرا القامة اللي على الروبير، والقراءة دي اسمها زائد (BS). منسوب سطح الميزان = منسوب الروبير + قراءة القامة (زائد). بعد كده أي قراءة قامة على نقطة تانية تطرحها من منسوب سطح الميزان، يطلع منسوب النقطة دي. القراءة على النقطة الجديدة اسمها القراءة الأمامية (FS)، وأي قراءة تانية من نفس الوقفة اسمها القراءة الوسطية (IS).','Height-of-instrument method: the line of sight = known RL + backsight reading. RL of any other point = line of sight − the reading on it. The reading on the new point is the foresight (FS); any other reading from the same set-up is an intermediate sight (IS).','منسوب الروبير 100.000. قراءة القامة على الروبير (زائد) 1.250. يبقى منسوب سطح الميزان = 100.000 + 1.250 = 101.250. قراءة القامة على نقطة تانية 0.750. منسوب النقطة = 101.250 − 0.750 = 100.500.','BM RL = 100.000 m, BS = 1.250 m ⇒ HI = 101.250 m. FS on a point = 0.750 m ⇒ RL = 100.500 m.','Height of instrument (HI) method','منسوب سطح الميزان (HI)'],
-   ['Rise/Fall = (previous reading) − (current reading)','RL = previous RL + Rise − Fall','بدل ما تحسب منسوب سطح الميزان، قارن كل قراءة قامة بالقراءة اللي قبلها. القراءة الأصغر معناها إن النقطة أعلى (صعود). القراءة الأكبر معناها إن النقطة أوطى (هبوط). منسوب النقطة = منسوب اللي قبلها + الصعود − الهبوط.','If the current reading is smaller than the previous one the point is higher (rise). If larger, it is lower (fall).','منسوب الروبير 10.000. قراءات القامة: 1.520 ثم 1.010 ثم 1.230. من 1.520 لـ 1.010 صعود 0.510، يبقى المنسوب 10.510. من 1.010 لـ 1.230 هبوط 0.220، يبقى المنسوب 10.290. نفس النتيجة بطريقة سطح الميزان.','Start 10.000 m. Readings 1.520, then 1.010, then 1.230. First is a rise of 0.510 ⇒ 10.510. Second is a fall of 0.220 ⇒ 10.290. (Same result as the HI method.)','Rise and fall method','طريقة الصعود والهبوط'],
-   ['ΣBS − ΣFS = RL(last) − RL(first)','ΣRise − ΣFall = RL(last) − RL(first)','بعد ما تخلص الجدول، اجمع كل قراءات الزائد (BS) واجمع كل قراءات النقط الأمامية (FS) واطرحهم. الناتج لازم يساوي فرق المنسوب بين آخر نقطة وأول نقطة. الفحص ده بيكشف غلطات الجمع والطرح بس، مش غلطات القراءة. اعمله قبل أي توزيع للخطأ.','An arithmetic check. It catches adding and subtracting mistakes only, not reading mistakes. Do it before any adjustment.','مجموع الزائد = 1.520 + 1.830 = 3.350. مجموع الأمامي (FS) = 1.230 + 0.910 = 2.140. الفرق 1.210. منسوب آخر نقطة 11.210 − منسوب أول نقطة 10.000 = 1.210. تمام ✓.','ΣBS = 1.520 + 1.830 = 3.350. ΣFS = 1.230 + 0.910 = 2.140. Difference 1.210 m = 11.210 − 10.000 ✓.','Arithmetic check','الفحص الحسابي'],
+   ['HI = BM + BS   (line of sight)','RL = HI − FS   (or RL = HI − IS)','ركّب الميزان في مكان تشوف منه الروبير. اقرا القامة اللي على الروبير، والقراءة دي اسمها القراءة الخلفية (زائد). منسوب الأداة = منسوب الروبير + القراءة الخلفية. بعد كده أي قراءة قامة على نقطة تانية تطرحها من منسوب الأداة، يطلع منسوب النقطة دي. القراءة على النقطة الجديدة اسمها القراءة الأمامية، وأي قراءة تانية من نفس الوقفة اسمها القراءة الوسيطة.','Height-of-instrument method: the line of sight = known RL + backsight reading. RL of any other point = line of sight − the reading on it. The reading on the new point is the foresight (FS); any other reading from the same set-up is an intermediate sight (IS).','منسوب الروبير 100.000. قراءة القامة على الروبير (زائد) 1.250. يبقى منسوب الأداة = 100.000 + 1.250 = 101.250. قراءة القامة على نقطة تانية 0.750. منسوب النقطة = 101.250 − 0.750 = 100.500.','BM RL = 100.000 m, BS = 1.250 m ⇒ HI = 101.250 m. FS on a point = 0.750 m ⇒ RL = 100.500 m.','Height of instrument (HI) method','طريقة منسوب الأداة'],
+   ['Rise/Fall = (previous reading) − (current reading)','RL = previous RL + Rise − Fall','بدل ما تحسب منسوب الأداة، قارن كل قراءة قامة بالقراءة اللي قبلها. القراءة الأصغر معناها إن النقطة أعلى (صعود). القراءة الأكبر معناها إن النقطة أوطى (هبوط). منسوب النقطة = منسوب اللي قبلها + الصعود − الهبوط.','If the current reading is smaller than the previous one the point is higher (rise). If larger, it is lower (fall).','منسوب الروبير 10.000. قراءات القامة: 1.520 ثم 1.010 ثم 1.230. من 1.520 لـ 1.010 صعود 0.510، يبقى المنسوب 10.510. من 1.010 لـ 1.230 هبوط 0.220، يبقى المنسوب 10.290. نفس النتيجة بطريقة سطح الميزان.','Start 10.000 m. Readings 1.520, then 1.010, then 1.230. First is a rise of 0.510 ⇒ 10.510. Second is a fall of 0.220 ⇒ 10.290. (Same result as the HI method.)','Rise and fall method','طريقة الصعود والهبوط'],
+   ['ΣBS − ΣFS = RL(last) − RL(first)','ΣRise − ΣFall = RL(last) − RL(first)','بعد ما تخلص الجدول، اجمع كل القراءات الخلفية (الزائد) واجمع كل القراءات الأمامية واطرحهم. الناتج لازم يساوي فرق المنسوب بين آخر نقطة وأول نقطة. الفحص ده بيكشف غلطات الجمع والطرح بس، مش غلطات القراءة. اعمله قبل أي توزيع للخطأ.','An arithmetic check. It catches adding and subtracting mistakes only, not reading mistakes. Do it before any adjustment.','مجموع الزائد = 1.520 + 1.830 = 3.350. مجموع الأمامي = 1.230 + 0.910 = 2.140. الفرق 1.210. منسوب آخر نقطة 11.210 − منسوب أول نقطة 10.000 = 1.210. تمام ✓.','ΣBS = 1.520 + 1.830 = 3.350. ΣFS = 1.230 + 0.910 = 2.140. Difference 1.210 m = 11.210 − 10.000 ✓.','Arithmetic check','الفحص الحسابي'],
    ['Misclosure = RL(computed, end) − RL(known, end)','Allowable = c · √K   (mm, K in km)','لما توصل لروبير تاني منسوبه معروف، قارن المنسوب اللي طلع معاك بالمنسوب المعروف. الفرق ده خطأ القفل. الخطأ المسموح بيعتمد على مواصفات المشروع أو الشركة، والمعتاد 12 مم × جذر المسافة بالكيلومتر، بس ده رقم شائع مش قاعدة ثابتة. شوف مواصفتك.','Misclosure is the computed end RL minus the known end RL. The allowable value depends on the constant c in your project or company specification. 12 mm is common for ordinary levelling but it is not a universal rule. Check your spec.','مسافة الميزانية 4 كم، والثابت 12. المسموح = 12 × √4 = 24 مم. خطأ القفل طلع +12 مم، يبقى مقبول.','4 km run, c = 12 ⇒ allowable 12·√4 = 24 mm. Misclosure +12 mm ⇒ acceptable.','Closure check and allowable misclosure','قفل الميزانية والخطأ المسموح'],
    ['Correction(i) = − Misclosure · i / n','(or proportional to cumulative distance)','لو خطأ القفل في المسموح، وزّعه على محطات الميزان. أول محطة تاخد جزء صغير، وآخر محطة تاخد الخطأ كله. التصحيح بعكس إشارة الخطأ. لو الخطأ أكبر من المسموح، أعد الميزانية ومتوزعش.','Spread the error over the set-ups: the correction grows from zero at the first point to the full misclosure at the last. Do not adjust unless the misclosure is within the allowable.','خطأ القفل +8 مم على 4 محطات. التصحيحات: −2 ثم −4 ثم −6 ثم −8 مم.','Misclosure +8 mm over 4 set-ups ⇒ corrections −2, −4, −6, −8 mm.','Adjustment','توزيع الخطأ'],
    ['Δh(A→B) = (a₁ − b₁ + a₂ − b₂) / 2','systematic error = (a₁ − b₁ − a₂ + b₂) / 2','لما بتعدّي نهر أو وادي: ركّب الميزان جنب النقطة A واقرا القامتين، وبعدين ركّبه جنب النقطة B واقرا القامتين تاني. خد متوسط فرقي المنسوب، فيتلغي معظم أثر انحناء الأرض والانكسار وخطأ الميزان.','Reciprocal levelling across a river or valley: observe from side A, then from side B, and average the two height differences. The mean removes most of the curvature, refraction and collimation error.','من جنب A: قراءة القامة على A = 1.500 وعلى B = 1.200، فالفرق 0.300. من جنب B: على A = 1.620 وعلى B = 1.330، فالفرق 0.290. المتوسط = 0.295 م.','From A: a₁=1.500 on A, b₁=1.200 on B ⇒ 0.300. From B: a₂=1.620, b₂=1.330 ⇒ 0.290. Mean 0.295 m.','Reciprocal levelling','الميزانية المتبادلة'],
-   ['c = D² / 2R            (curvature)','r = k · c                (refraction)','الأرض مش مسطحة، فكل ما تبعد القراءة بتزيد شوية، والانكسار بيقلل جزء منها. الأثر بيكبر بسرعة مع المسافة (بمربع المسافة). الحل العملي: خلّي مسافة القراءة الخلفية (زائد) تساوي مسافة القراءة الأمامية، فالأثر يتلغي. القيم دي تقريبية وبتتغير مع الجو.','انحناء الأرض يجعل القراءة أكبر من الحقيقية، والانكسار يخفض جزءًا منه. R = 6371 كم و k ≈ 0.13 قيمة تقريبية، فتتغير مع الجو. موازنة المسافة بين BS وFS تلغي الأثر.','على مسافة 1000 م: الانحناء 78.5 مم، والصافي بعد الانكسار (k=0.13) 68.3 مم. على مسافة 100 م: 0.785 مم بس.','D = 1000 م: انحناء 78.5 مم، والصافي (k=0.13) 68.3 مم. D = 100 م: 0.785 مم فقط.','D = 1000 m: curvature 78.5 mm, net (k=0.13) 68.3 mm. D = 100 m: only 0.785 mm.','انحناء الأرض والانكسار','الانحناء والانكسار'],
-   ['b = HI − RL(design)','Required staff reading b = HI − design RL','لما عايز توقّع منسوب التصميم: احسب قراءة القامة المطلوبة = منسوب سطح الميزان − منسوب التصميم. بعدين حرّك القامة لحد ما تقرا الرقم ده بالظبط.','To set out a design level: compute the staff reading that should be seen, then move the staff until you read that value.','منسوب سطح الميزان 101.250، ومنسوب التصميم 100.800. قراءة القامة المطلوبة = 101.250 − 100.800 = 0.450 م.','HI = 101.250, design RL 100.800 ⇒ required reading 0.450 m.','Setting out a level','توقيع منسوب مطلوب'],
+   ['c = D² / 2R            (curvature)','r = k · c                (refraction)','الأرض مش مسطحة، فكل ما تبعد القراءة بتزيد شوية، والانكسار بيقلل جزء منها. الأثر بيكبر بسرعة مع المسافة (بمربع المسافة). الحل العملي: خلّي مسافة القراءة الخلفية (زائد) تساوي مسافة القراءة الأمامية، فالأثر يتلغي. القيم دي تقريبية وبتتغير مع الجو.','Earth curvature makes the reading larger than the true value, and refraction reduces part of it. R = 6371 km and k ≈ 0.13 are approximate and change with the weather. Keeping the backsight and foresight distances equal cancels the effect.','على مسافة 1000 م: الانحناء 78.5 مم، والصافي بعد الانكسار (k=0.13) 68.3 مم. على مسافة 100 م: 0.785 مم بس.','D = 1000 م: انحناء 78.5 مم، والصافي (k=0.13) 68.3 مم. D = 100 م: 0.785 مم فقط.','D = 1000 m: curvature 78.5 mm, net (k=0.13) 68.3 mm. D = 100 m: only 0.785 mm.','انحناء الأرض والانكسار','الانحناء والانكسار'],
+   ['b = HI − RL(design)','Required staff reading b = HI − design RL','لما عايز توقّع منسوب التصميم: احسب قراءة القامة المطلوبة = منسوب الأداة − منسوب التصميم. بعدين حرّك القامة لحد ما تقرا الرقم ده بالظبط.','To set out a design level: compute the staff reading that should be seen, then move the staff until you read that value.','منسوب الأداة 101.250، ومنسوب التصميم 100.800. قراءة القامة المطلوبة = 101.250 − 100.800 = 0.450 م.','HI = 101.250, design RL 100.800 ⇒ required reading 0.450 m.','Setting out a level','توقيع منسوب مطلوب'],
   ];
   function lvHtml(){
-    let h = BD('nv','الشاشة دي للتعلّم والمراجعة. الصيغ قياسية في المساحة، والأرقام اللي زي c و k قيم شائعة بتختلف حسب المواصفة، فراجع مواصفة مشروعك. زائد = BS، والروبير = BM، والقامة هي اللي بتتقرا عليها القراءات.','This screen is for learning and review. The formulas are standard surveying; constants such as c and k are typical values that vary by specification, so check your project spec.');
-    LV.forEach((t,i)=>{ h += card('<h3>'+(i+1)+'. '+B(t[7],t[6])+'</h3>', fx(t[0]+'\n'+t[1]) + BP(t[2],t[3]) + ex(t[4],t[5])); });
+    let h = BD('nv','الشاشة دي للتعلّم والمراجعة. الصيغ قياسية في المساحة، والأرقام اللي زي c و k قيم شائعة بتختلف حسب المواصفة، فراجع مواصفة مشروعك. زائد = القراءة الخلفية، والروبير = نقطة منسوبها معلوم، والقامة هي اللي بتتقرا عليها القراءات.','This screen is for learning and review. The formulas are standard surveying; constants such as c and k are typical values that vary by specification, so check your project spec.');
+    LV.forEach((t,i)=>{ h += card('<h3>'+(i+1)+'. '+B(t[7],t[6])+'</h3>', BD('fx',(LVAF[i]||[t[0],t[1]]).join('\n'),t[0]+'\n'+t[1]) + BP(t[2],t[3]) + ex(t[4],t[5])); });
     h += card('<h3>'+B('حاسبة: الانحناء والانكسار','Calculator: curvature and refraction')+'</h3>'+field('cr-d','المسافة D (م)','Distance D (m)','1000')+field('cr-k','معامل الانكسار k','Refraction coefficient k','0.13')+'<button class="btn" id="cr-go" type="button">'+B('احسب','Calculate')+'</button><div id="cr-out" class="calcres" hidden></div>');
     h += card('<h3>'+B('حاسبة: القفل والتوزيع','Calculator: closure and adjustment')+'</h3>'+field('cl-c','الثابت c (مم لكل √كم)','Constant c (mm per √km)','12')+field('cl-k','طول المسار K (كم)','Run length K (km)','4')+field('cl-m','خطأ القفل (مم)','Misclosure (mm)','8')+field('cl-n','عدد المحطات n','Number of set-ups n','4')+'<button class="btn" id="cl-go" type="button">'+B('احسب','Calculate')+'</button><div id="cl-out" class="calcres" hidden></div>');
     h += card('<h3>'+B('حاسبة: ميزانية متبادلة','Calculator: reciprocal levelling')+'</h3><div class="row"><div>'+field('rc-a1','a₁ على A','a₁ on A','1.500')+'</div><div>'+field('rc-b1','b₁ على B','b₁ on B','1.200')+'</div></div><div class="row"><div>'+field('rc-a2','a₂ على A','a₂ on A','1.620')+'</div><div>'+field('rc-b2','b₂ على B','b₂ on B','1.330')+'</div></div><button class="btn" id="rc-go" type="button">'+B('احسب','Calculate')+'</button><div id="rc-out" class="calcres" hidden></div>');
@@ -3050,7 +3316,7 @@ const EDU = (function(){
     h += '<div class="card">'+topic('setup')+'</div>';
     h += '<div class="card">'+topic('bs')+'<div class="sim">'+B('<b>محاكي: سمت الخلفية وزاوية الدائرة الأفقية</b>','<b>Simulator: backsight azimuth and horizontal circle</b>')+'<div class="row"><div>'+field('bs-n0','N للمحطة','Station N','100')+'</div><div>'+field('bs-e0','E للمحطة','Station E','100')+'</div></div><div class="row"><div>'+field('bs-nb','N للخلفية','Backsight N','100')+'</div><div>'+field('bs-eb','E للخلفية','Backsight E','200')+'</div></div><div class="row"><div>'+field('bs-nt','N للهدف','Target N','200')+'</div><div>'+field('bs-et','E للهدف','Target E','100')+'</div></div><button class="btn" id="bs-go" type="button">'+B('احسب','Calculate')+'</button><div id="bs-out" class="calcres" hidden></div><div class="hint">'+sim+'</div></div></div>';
     h += '<div class="card">'+topic('resec')+'<div class="sim">'+B('<b>محاكي: التقاطع الخلفي (Resection) بالمربعات الصغرى</b>','<b>Simulator: least-squares resection</b>')+'<label>'+B('نقطة معلومة في كل سطر: N E قراءة الدائرة الأفقية (درجات عشرية) المسافة (اختياري). استخدم - لتخطي قيمة.','One known point per line: N E horizontal circle reading (decimal degrees) distance (optional). Use - to skip a value.')+'</label><textarea id="rs-in" dir="ltr" spellcheck="false">200 100 323.0 100.0\n80 260 60.125 161.245\n-40 120 134.8699 141.421\n120 -60 240.125 161.245</textarea>'+field('rs-gn','تقدير أولي N','Rough start N','90')+field('rs-ge','تقدير أولي E','Rough start E','110')+'<button class="btn" id="rs-go" type="button">'+B('احسب','Calculate')+'</button><div id="rs-out" class="calcres" hidden></div><div class="hint">'+B('البيانات الافتراضية مصنوعة من محطة معروفة (100، 100)، فيجب أن تعود النتيجة إليها. الحل ببداية تقريبية، فاستخدم نقطة قريبة من المحطة. الجهاز قد يستخدم خوارزمية ووزنًا مختلفين، فتتوقع فروقًا صغيرة.','The default data was generated from a known station (100, 100), so the result should return it. The solver starts from a rough point, so give one near the station. The instrument may use a different algorithm and weighting, so expect small differences.')+'</div><div class="hint">'+sim+'</div></div></div>';
-    h += '<div class="card">'+topic('elev')+'<div class="sim">'+B('<b>محاكي: نقل المنسوب</b>','<b>Simulator: height transfer</b>')+field('el-hi','ارتفاع الجهاز HI (م)','Instrument height HI (m)','1.500')+'<label>'+B('كل سطر: Z المعلوم، ارتفاع الهدف، المسافة المائلة SD، الزاوية الرأسية ZA (درجات)','One line each: known Z, target height, slope distance SD, zenith angle ZA (degrees)')+'</label><textarea id="el-in" dir="ltr" spellcheck="false">50.000 1.800 100.000 90\n50.010 1.800 100.000 90</textarea><button class="btn" id="el-go" type="button">'+B('احسب','Calculate')+'</button><div id="el-out" class="calcres" hidden></div><div class="hint">'+B('الصيغة: Z المحطة = Z المعلوم + ارتفاع الهدف − SD·cos(ZA) − HI، بدون تصحيح الانحناء والانكسار. صيغة الجهاز نفسها لم تُتحقق من الدليل.','Formula: station Z = known Z + target height − SD·cos(ZA) − HI, without curvature and refraction. The instrument\'s own formula is not verified from the manual.')+'</div><div class="hint">'+sim+'</div></div></div>';
+    h += '<div class="card">'+topic('elev')+'<div class="sim">'+B('<b>محاكي: نقل المنسوب</b>','<b>Simulator: height transfer</b>')+field('el-hi','ارتفاع الجهاز (م)','Instrument height HI (m)','1.500')+'<label>'+B('كل سطر: Z المعلوم، ارتفاع الهدف، المسافة المائلة SD، الزاوية الرأسية ZA (درجات)','One line each: known Z, target height, slope distance SD, zenith angle ZA (degrees)')+'</label><textarea id="el-in" dir="ltr" spellcheck="false">50.000 1.800 100.000 90\n50.010 1.800 100.000 90</textarea><button class="btn" id="el-go" type="button">'+B('احسب','Calculate')+'</button><div id="el-out" class="calcres" hidden></div><div class="hint">'+B('الصيغة: Z المحطة = Z المعلوم + ارتفاع الهدف − SD·cos(ZA) − ارتفاع الجهاز، بدون تصحيح الانحناء والانكسار. صيغة الجهاز نفسها لم تُتحقق من الدليل.','Formula: station Z = known Z + target height − SD·cos(ZA) − HI, without curvature and refraction. The instrument\'s own formula is not verified from the manual.')+'</div><div class="hint">'+sim+'</div></div></div>';
     h += '<div class="card">'+topic('line')+'<div class="sim">'+B('<b>محاكي: إحداثيات نقطة على خط</b>','<b>Simulator: coordinates of a point on a line</b>')+'<div class="row"><div>'+field('ln-n1','N للنقطة الأولى','Point 1 N','0')+'</div><div>'+field('ln-e1','E للنقطة الأولى','Point 1 E','0')+'</div></div><div class="row"><div>'+field('ln-n2','N للنقطة الثانية','Point 2 N','0')+'</div><div>'+field('ln-e2','E للنقطة الثانية','Point 2 E','100')+'</div></div><div class="row"><div>'+field('ln-l','Line (م)','Line (m)','30')+'</div><div>'+field('ln-o','Offset (م، + يمين)','Offset (m, + right)','5')+'</div></div><button class="btn" id="ln-go" type="button">'+B('احسب','Calculate')+'</button><div id="ln-out" class="calcres" hidden></div><div class="hint">'+sim+'</div></div></div>';
     h += '<div class="card">'+topic('mlm')+'<div class="sim">'+B('<b>محاكي: المسافة بين هدفين</b>','<b>Simulator: distance between two targets</b>')+'<div class="row"><div>'+field('ml-sd1','SD للهدف 1','SD to target 1','30')+'</div><div>'+field('ml-za1','ZA للهدف 1','ZA target 1','90')+'</div><div>'+field('ml-ha1','HA للهدف 1','HA target 1','0')+'</div></div><div class="row"><div>'+field('ml-sd2','SD للهدف 2','SD to target 2','40')+'</div><div>'+field('ml-za2','ZA للهدف 2','ZA target 2','90')+'</div><div>'+field('ml-ha2','HA للهدف 2','HA target 2','90')+'</div></div><div class="row"><div>'+field('ml-hr1','ارتفاع هدف 1','Target 1 height','0')+'</div><div>'+field('ml-hr2','ارتفاع هدف 2','Target 2 height','0')+'</div></div><button class="btn" id="ml-go" type="button">'+B('احسب','Calculate')+'</button><div id="ml-out" class="calcres" hidden></div><div class="hint">'+B('VD يخص نقطتي الأرض (بعد طرح ارتفاع الهدف). الجهاز قد يتعامل مع ارتفاع الهدف بشكل مختلف، فتحقق على جهازك.','VD is between the two ground points (target heights subtracted). Your instrument may treat target height differently, so check on it.')+'</div><div class="hint">'+sim+'</div></div></div>';
     h += '<div class="card">'+topic('arc')+'<div class="sim">'+B('<b>محاكي: قوس من الوتر ونصف القطر</b>','<b>Simulator: arc from chord and radius</b>')+'<div class="row"><div>'+field('ac-nf','N للبداية','From N','100')+'</div><div>'+field('ac-ef','E للبداية','From E','0')+'</div></div><div class="row"><div>'+field('ac-nt','N للنهاية','To N','0')+'</div><div>'+field('ac-et','E للنهاية','To E','100')+'</div></div><div class="row"><div>'+field('ac-r','نصف القطر (م)','Radius (m)','100')+'</div><div><label>'+B('الاتجاه','Direction')+'</label><select id="ac-dir"><option value="right">Right</option><option value="left">Left</option></select></div></div><div class="row"><div>'+field('ac-len','طول القوس للنقطة (م)','Arc length to set out (m)','78.540')+'</div><div>'+field('ac-off','Offset (+ يمين)','Offset (+ right)','0')+'</div></div><button class="btn" id="ac-go" type="button">'+B('احسب','Calculate')+'</button><div id="ac-out" class="calcres" hidden></div><div class="hint">'+B('القيم الافتراضية هي مثال الدليل (يمين، نصف القطر 100، زاوية 90°): Arc 157.080 وChord 141.421.','Defaults are the manual example (Right, radius 100, 90° angle): Arc 157.080 and Chord 141.421.')+'</div><div class="hint">'+sim+'</div></div></div>';
@@ -3079,10 +3345,10 @@ const EDU = (function(){
    ['lv',1,'الجهاز اسمه الميزان. بنقف بيه في النص ونبص على القامة. القامة هي المسطرة الواقفة على النقطة.','The instrument is the level. We stand in the middle and look at the staff, the ruler standing on the point.'],
    ['lv',2,'الروبير نقطة منسوبها معروف. كل شغلنا بيبدأ منها. في المثال: منسوب الروبير 10.000 م.','The benchmark is a point with a known level. All work starts from it. In the example: 10.000 m.'],
    ['lv',3,'القراءة الخلفية (زائد) هي قراءة القامة وهي واقفة على الروبير. في المثال: 1.520 م.','The backsight reading (BS, "plus") is the staff reading on the benchmark. In the example: 1.520 m.'],
-   ['lv',4,'منسوب سطح الميزان (HI) = منسوب الروبير + القراءة الخلفية. يعني 10.000 + 1.520 = 11.520 م.','Level height (HI) = benchmark level + backsight reading. So 10.000 + 1.520 = 11.520 m.'],
-   ['lv',5,'القراءة الأمامية هي قراءة القامة على النقطة الجديدة. في المثال: 0.870 م. منسوب النقطة = HI − القراءة الأمامية = 11.520 − 0.870 = 10.650 م.','The foresight reading (FS) is the staff reading on the new point: 0.870 m. Point level = HI − FS = 11.520 − 0.870 = 10.650 m.'],
-   ['lv',6,'القراءة الوسطية (IS) هي أي قراءة تانية على نقطة جديدة من نفس وقفة الجهاز. منسوبها كمان = HI − القراءة.','The intermediate reading (IS) is any other reading on a new point from the same instrument position. Its level is also HI − reading.'],
-   ['lv',7,'عايز توقّع منسوب معين؟ القراءة المطلوبة = HI − المنسوب المطلوب. مثال: 11.520 − 10.800 = 0.720 م. حرّك القامة لحد ما تقرا 0.720.','Setting out a level? Required reading = HI − required level. Example: 11.520 − 10.800 = 0.720 m. Move the staff until it reads 0.720.'],
+   ['lv',4,'منسوب الأداة = منسوب الروبير + القراءة الخلفية. يعني 10.000 + 1.520 = 11.520 م.','Level height (HI) = benchmark level + backsight reading. So 10.000 + 1.520 = 11.520 m.'],
+   ['lv',5,'القراءة الأمامية هي قراءة القامة على النقطة الجديدة. في المثال: 0.870 م. منسوب النقطة = منسوب الأداة − القراءة الأمامية = 11.520 − 0.870 = 10.650 م.','The foresight reading (FS) is the staff reading on the new point: 0.870 m. Point level = HI − FS = 11.520 − 0.870 = 10.650 m.'],
+   ['lv',6,'القراءة الوسيطة هي أي قراءة تانية على نقطة جديدة من نفس وقفة الجهاز. منسوبها كمان = منسوب الأداة − القراءة.','The intermediate reading (IS) is any other reading on a new point from the same instrument position. Its level is also HI − reading.'],
+   ['lv',7,'عايز توقّع منسوب معين؟ القراءة المطلوبة = منسوب الأداة − المنسوب المطلوب. مثال: 11.520 − 10.800 = 0.720 م. حرّك القامة لحد ما تقرا 0.720.','Setting out a level? Required reading = HI − required level. Example: 11.520 − 10.800 = 0.720 m. Move the staff until it reads 0.720.'],
    ['lv',8,'راجع شغلك: اقفل الميزانية على روبير تاني معلوم. لو الفرق كبير، اعد القراءات قبل ما تكمل.','Check your work: close the run on a second known benchmark. If the difference is big, re-read before you go on.'],
    ['ts',9,'التوتال ستيشن بيقيس زاوية ومسافة لأي نقطة. من الاتنين بيطلع الإحداثيات.','The total station measures an angle and a distance to any point. From both it gives coordinates.'],
    ['ts',10,'قبل أي شغل: قف الجهاز على نقطة معلومة ووجّهه على نقطة معلومة تانية (الوقوف على نقطة معلومة وتوجيه الجهاز، Orientation).','Before any work: set up on a known point and aim at a second known point (Orientation).'],
@@ -3094,12 +3360,12 @@ const EDU = (function(){
     if(kind==='ts'){ return '<svg viewBox="0 0 300 150" class="beg-svg"><path d="M40 130 L150 130" stroke="#94a3b8" stroke-width="3"/><path d="M60 130 L75 85 M90 130 L75 85 M75 130 L75 85" stroke="#334155" stroke-width="3"/><rect x="62" y="60" width="26" height="26" rx="4" fill="#0F766E"/><path d="M88 72 L250 72" stroke="#D97706" stroke-width="2" stroke-dasharray="6 4"/><path d="M250 130 L250 55" stroke="#334155" stroke-width="4"/><circle cx="250" cy="52" r="7" fill="#fff" stroke="#334155" stroke-width="3"/></svg>'; }
     const hiLn = hl>=4, bm=hl>=2, bs=hl>=3, fs=hl>=5;
     return '<svg viewBox="0 0 300 150" class="beg-svg"><path d="M10 120 L290 120" stroke="#94a3b8" stroke-width="3"/>'+
-     '<rect x="40" y="62" width="10" height="58" fill="#fff" stroke="'+(bm?'#0F766E':'#334155')+'" stroke-width="3"/><text x="45" y="136" font-size="11" text-anchor="middle" fill="#334155">'+(bm?'BM':'')+'</text>'+
+     '<rect x="40" y="62" width="10" height="58" fill="#fff" stroke="'+(bm?'#0F766E':'#334155')+'" stroke-width="3"/><text class="lng-ar" x="45" y="136" font-size="11" text-anchor="middle" fill="#334155">'+(bm?'روبير':'')+'</text><text class="lng-en" x="45" y="136" font-size="11" text-anchor="middle" fill="#334155">'+(bm?'BM':'')+'</text>'+
      '<rect x="240" y="76" width="10" height="44" fill="#fff" stroke="#334155" stroke-width="3"/>'+
      '<path d="M130 120 L145 92 M160 120 L145 92" stroke="#334155" stroke-width="3"/><rect x="133" y="80" width="24" height="12" rx="3" fill="#0F766E"/>'+
-     (hiLn?'<path d="M10 62 L290 62" stroke="#D97706" stroke-width="2" stroke-dasharray="6 4"/><text x="290" y="56" font-size="11" text-anchor="end" fill="#D97706">HI</text>':'')+
-     (bs?'<path d="M45 62 L45 120" stroke="#2563eb" stroke-width="3"/><text x="62" y="95" font-size="11" fill="#2563eb">BS</text>':'')+
-     (fs?'<path d="M245 62 L245 120" stroke="#dc2626" stroke-width="3" opacity=".0"/><path d="M245 62 L245 76" stroke="#dc2626" stroke-width="3"/><text x="222" y="72" font-size="11" fill="#dc2626">FS</text>':'')+'</svg>';
+     (hiLn?'<path d="M10 62 L290 62" stroke="#D97706" stroke-width="2" stroke-dasharray="6 4"/><text class="lng-ar" x="290" y="56" font-size="11" text-anchor="end" fill="#D97706">منسوب الأداة</text><text class="lng-en" x="290" y="56" font-size="11" text-anchor="end" fill="#D97706">HI</text>':'')+
+     (bs?'<path d="M45 62 L45 120" stroke="#2563eb" stroke-width="3"/><text class="lng-ar" x="62" y="95" font-size="11" fill="#2563eb">خلفية</text><text class="lng-en" x="62" y="95" font-size="11" fill="#2563eb">BS</text>':'')+
+     (fs?'<path d="M245 62 L245 120" stroke="#dc2626" stroke-width="3" opacity=".0"/><path d="M245 62 L245 76" stroke="#dc2626" stroke-width="3"/><text class="lng-ar" x="222" y="72" font-size="11" fill="#dc2626">أمامية</text><text class="lng-en" x="222" y="72" font-size="11" fill="#dc2626">FS</text>':'')+'</svg>';
   }
   function begHtml(){
     return '<div class="card beg"><h2><span class="lng-ar">للمبتدئين</span><span class="lng-en">For beginners</span></h2>'+
@@ -3257,7 +3523,7 @@ EDU.build();
     c.fillStyle='#fff'; c.fillRect(0,0,W,H); c.textBaseline='middle';
     const T=(s,x,y,sz,col,wt,al,dir)=>{ c.font=(wt||'normal')+' '+sz+'px '+FONT; c.fillStyle=col; c.textAlign=al||'center'; c.direction=dir||'ltr'; c.fillText(s,x,y); };
     const d=new Date(), ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-    T(L2('المساحة من الأضلاع والوتر','Area from sides and diagonal'),W/2,80,54,'#0f172a','bold','center',dirNow()); T(ds,W/2,138,34,'#475569'); c.strokeStyle='#0F766E'; c.lineWidth=3; c.beginPath(); c.moveTo(60,172); c.lineTo(W-60,172); c.stroke();
+    T(L2('حساب مساحة بالمقاسات','Area by measurements'),W/2,80,54,'#0f172a','bold','center',dirNow()); T(ds,W/2,138,34,'#475569'); c.strokeStyle='#0F766E'; c.lineWidth=3; c.beginPath(); c.moveTo(60,172); c.lineTo(W-60,172); c.stroke();
     let y=200;
     if(LASTRES){
       const R=LASTRES, names=R.names, n=names.length, P=R.P;
@@ -3707,12 +3973,10 @@ function PDFFROMCANVAS(pc){
 })();
 // ----- Home screen -----
 const HOME_TILES = [
-  ['tool-area','المساحة','مساحة ومحيط وأقطار قطعة الأرض من الإحداثيات','<path d="M3 17 L17 3 L21 7 L7 21 Z"/>'],
-  ['tool-sides','المساحة من الأضلاع','مساحة قطعة من أطوال الأضلاع والوتر (هيرون)','<path d="M4 18 L8 5 L20 8 L17 19 Z"/><path d="M8 5 L17 19" stroke-dasharray="2 2"/>'],
-  ['tool-forward','اتجاه ومسافة','حساب إحداثيات من اتجاه ومسافة','<circle cx="12" cy="12" r="9"/><path d="M12 3 L15 12 L12 21 L9 12 Z" fill="currentColor" stroke="none"/>'],
+  ['tool-area','حساب مساحة بالإحداثيات','مساحة ومحيط وأقطار قطعة الأرض من الإحداثيات','<path d="M3 17 L17 3 L21 7 L7 21 Z"/>'],
+  ['tool-sides','حساب مساحة بالمقاسات','مساحة قطعة من مقاسات الأضلاع والوتر (هيرون)','<path d="M4 18 L8 5 L20 8 L17 19 Z"/><path d="M8 5 L17 19" stroke-dasharray="2 2"/>'],
   ['tool-inverse','بين نقطتين','المسافة والسمت بين نقطتين','<circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12 L17 12"/>'],
-  ['tool-leveling','الميزان','دفتر الميزان مع فحص القفل','<path d="M3 12 L21 12"/><circle cx="12" cy="12" r="3"/><path d="M3 8 L3 16 M21 8 L21 16"/>'],
-  ['tool-traverse','مضلع','تقفيل مضلع مغلق أو مفتوح','<path d="M12 3 L21 9 L17 21 L7 21 L3 9 Z"/>'],
+  ['tool-traverse','ترافيرس','تقفيل ترافيرس مغلق أو مفتوح','<path d="M12 3 L21 9 L17 21 L7 21 L3 9 Z"/>'],
   ['tool-earth','كميات','حفر وردم بالمثلثات TIN','<path d="M3 18 L9 8 L14 14 L17 10 L21 18 Z"/>'],
   ['tool-compass','البوصلة','اتجاه الشمال والجنوب والشرق والغرب','<circle cx="12" cy="12" r="9"/><path d="M12 4 L15 12 L12 20 L9 12 Z" fill="currentColor" stroke="none"/>'],
   ['tool-sketch','رسم بالقلم','ارسم بإصبعك أو القلم، واكتب الأطوال بالمتر، واحفظ PDF','<path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z"/>'],
@@ -3721,7 +3985,7 @@ const HOME_TILES = [
   ['tool-learn-level','تعلّم الميزان','كل صيغ الميزانية بأمثلة محلولة وحاسبات','<path d="M4 5 L12 3 L20 5 L20 19 L12 21 L4 19 Z"/><path d="M12 3 L12 21"/>'],
   ['tool-learn-ts','تدريب التوتال ستيشن','Sokkia iM-52 وTopcon ES: خطوات ومحاكي رياضي','<path d="M12 3 L12 9"/><rect x="8" y="9" width="8" height="6" rx="1"/><path d="M12 15 L7 21 M12 15 L17 21 M12 15 L12 21"/>'],
   ['tool-record','تسجيل','تسجيل نقاط GPS وملفات SDR','<circle cx="12" cy="10" r="3"/><path d="M12 2 C7 2 4 6 4 10 c0 6 8 12 8 12 s8-6 8-12 c0-4-3-8-8-8 Z"/>'],
-  ['tool-stake','توقيع','توقيع منسوب بالقامة','<path d="M12 3 L12 21 M8 7 L16 7 M9 12 L15 12 M10 17 L14 17"/>'],
+  ['tool-stake','توقيع بالميزان','توقيع منسوب بالقامة','<path d="M12 3 L12 21 M8 7 L16 7 M9 12 L15 12 M10 17 L14 17"/>'],
   ['tool-learn-beg','للمبتدئين','تدريب مبسط: فكرة واحدة في كل شاشة','<circle cx="12" cy="12" r="9"/><path d="M12 8 L12 12 L15 14"/>'],
   ['tool-road','منحنيات ومقاطع','منحنى أفقي، مساحة المقطع العرضي وكميات الطريق','<path d="M4 20 C4 10 12 14 14 8 L20 4"/>'],
   ['tool-projects','مشاريعي','احفظ المشروع بالاسم والتاريخ وافتحه لاحقًا','<path d="M3 7 L9 7 L11 9 L21 9 L21 19 L3 19 Z"/>'],
@@ -3729,8 +3993,8 @@ const HOME_TILES = [
   ['tool-units','الوحدات','فدان وقيراط وسهم وهكتار','<path d="M5 6 L19 6 M5 12 L19 12 M5 18 L19 18"/>']
 ];
 const HOME_GROUPS = [
-  ['المناسيب', ['tool-stake','tool-leveling','tool-learn-beg','tool-learn-level']],
-  ['الإحداثيات', ['tool-sketch','tool-area','tool-sides','tool-inverse','tool-forward','tool-traverse','tool-learn-ts']],
+  ['المناسيب', ['tool-stake','tool-learn-beg','tool-learn-level']],
+  ['الإحداثيات', ['tool-sketch','tool-area','tool-sides','tool-inverse','tool-traverse','tool-learn-ts']],
   ['GPS وملفات SDR', ['tool-compass','tool-target','tool-target#dms-card','tool-record']],
   ['الكميات والوحدات', ['tool-earth','tool-road','tool-units']],
   ['المشاريع والإعدادات', ['tool-projects','tool-settings']]
@@ -3771,16 +4035,12 @@ function showHome(){ activateTool('tool-home'); }
   const q = new URLSearchParams(location.search);
   activateTool('tool-home');
   if(q.get('tool')){
-    const map = {road:'tool-road', beg:'tool-learn-beg', projects:'tool-projects', settings:'tool-settings', learn:'tool-learn-level', ts:'tool-learn-ts', area:'tool-area', forward:'tool-forward', inverse:'tool-inverse', leveling:'tool-leveling', traverse:'tool-traverse', units:'tool-units', target:'tool-target', record:'tool-record', stake:'tool-stake', earth:'tool-earth', dms:'tool-target', home:'tool-home'};
+    const map = {road:'tool-road', beg:'tool-learn-beg', projects:'tool-projects', settings:'tool-settings', learn:'tool-learn-level', ts:'tool-learn-ts', area:'tool-area', inverse:'tool-inverse', traverse:'tool-traverse', units:'tool-units', target:'tool-target', record:'tool-record', stake:'tool-stake', earth:'tool-earth', dms:'tool-target', home:'tool-home'};
     if(map[q.get('tool')]) activateTool(map[q.get('tool')]);
     if(q.get('tool')==='dms'){ const el=document.getElementById('dms-card'); if(el) el.scrollIntoView({block:'start'}); }
   }
   if(q.get('demo')==='1'){
     [[1000,1000],[1000,1150],[1080,1180],[1160,1150],[1160,1000]].forEach((p,i)=> addPointRow('P'+(i+1), p[0], p[1]));
-    $('lv-start').value = 10.000;
-    addLvRow('BM1',1.520,'',''); addLvRow('S1','',1.010,''); addLvRow('CP1','','',1.230);
-    addLvRow('CP1',1.830,'',''); addLvRow('S2','',1.400,''); addLvRow('BM2','','',0.910);
-    $('fw-n').value=1000; $('fw-e').value=1000; $('fw-az').value=45; $('fw-d').value=100;
     $('iv-n1').value=1000; $('iv-e1').value=1000; $('iv-n2').value=1080; $('iv-e2').value=1160;
     $('tg-grid').value='EG_RED'; $('tg-e').value='637570.862'; $('tg-n').value='814926.669';
     runUnits();
@@ -3816,7 +4076,7 @@ function showHome(){ activateTool('tool-home'); }
       if(q.get('sdwarn')==='1'){ SDX.demo('quad',Object.assign({},D.quad,{'sd-bd':87})); } })();
     if(q.get('run')==='1'){
       setTimeout(()=>{
-        $('calc-area').click(); $('sd-calc').click(); $('calc-forward').click(); $('calc-inverse').click(); $('calc-leveling').click();
+        $('calc-area').click(); $('sd-calc').click(); $('calc-inverse').click();
         $('tg-convert').click(); $('dm-go1').click(); $('ew-go').click();
         $('dm-lat').value='30°02′39.84″N'; $('dm-lon').value='31°14′08.52″E'; $('dm-go2').click();
         if(TARGET) simulateFix(TARGET.lat-0.00028, TARGET.lon-0.00033, 4.2, 65);
@@ -3829,7 +4089,6 @@ function showHome(){ activateTool('tool-home'); }
     }
   } else {
     ['P1','P2','P3'].forEach(n=> addPointRow(n));
-    addLvRow('BM1'); addLvRow('CP1'); addLvRow('BM2');
     addStakeRow();
     runUnits();
   }
@@ -3911,7 +4170,7 @@ function showHome(){ activateTool('tool-home'); }
     t('حفر 2 سم', (()=>{ const c = E.cutFill(11.520, 9.500, 2.000); return c.action==='cut' && near(c.diff, 0.020); })());
     t('مظبوط عند تطابق القراءة', E.cutFill(11.520, 9.500, 2.020).action==='ok');
     t('نقطة تغيير', (()=>{ const c = E.changePoint(11.520, 1.230, 1.830); return near(c.cpLevel, 10.290) && near(c.newHI, 12.120); })());
-    // تقفيل مضلع مغلق (مرجع: حساب مستقل في tests/traverse-vectors.json)
+    // تقفيل ترافيرس مغلق (مرجع: حساب مستقل في tests/traverse-vectors.json)
     const tv = E.traverse({type:'closed',dir:'left',start:{E:1000,N:1000},startAz:30,legs:[{angle:90.004,dist:100.02},{angle:89.995,dist:99.98},{angle:90.006,dist:100.01},{angle:89.997,dist:100}]});
     t('مضلع مغلق: خطأ زاوي 7.2″', near(tv.angMisclosureSec, 7.2, 1e-6));
     t('مضلع مغلق: بوديتش يقفل على البداية تمامًا', near(tv.adjusted[4].N,1000,1e-9) && near(tv.adjusted[4].E,1000,1e-9));
