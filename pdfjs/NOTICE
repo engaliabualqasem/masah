@@ -1,0 +1,3 @@
+pdf.js (pdfjs-dist 6.5.438, legacy build), Copyright Mozilla Foundation and contributors.
+Licensed under the Apache License, Version 2.0 (see LICENSE-Apache-2.0 in this folder).
+Source: https://github.com/mozilla/pdf.js . Files pdf.min.mjs and pdf.worker.min.mjs are the unmodified published legacy build.

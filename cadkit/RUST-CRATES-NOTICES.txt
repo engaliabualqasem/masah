@@ -1,0 +1,54 @@
+Third-party Rust crates compiled into cadkit/cadkit_wasm_bg.wasm (cadkit-wasm 0.5.4)
+
+Found by reading the crate names and versions stored inside the .wasm file, then checking each crate's licence on crates.io (licence field) and its GitHub licence file.
+All are MIT, Apache-2.0 or BSD-3-Clause compatible. The cadkit LICENSE-APACHE text in this folder is the Apache-2.0 text.
+
+Crate (version) - licence as published - copyright line in its licence file
+cfb 0.14.0 - MIT - Copyright (c) 2017 Matthew D. Steele
+quick-xml 0.41.0 - MIT - Copyright (c) 2016 Johann Tuffe
+encoding_rs 0.8.35 - (Apache-2.0 OR MIT) AND BSD-3-Clause - Copyright Mozilla Foundation; BSD-3-Clause part: Copyright (c) WHATWG (Apple, Google, Mozilla, Microsoft), full text below
+miniz_oxide 0.9.1 - MIT OR Zlib OR Apache-2.0 - Copyright 2013-2014 RAD Game Tools and Valve Software; Copyright 2010-2014 Rich Geldreich and Tenacious Software LLC; Copyright (c) 2017 Frommi; Copyright (c) 2017-2026 oyvindln and miniz_oxide contributors
+flate2 1.1.10 - MIT OR Apache-2.0 - Copyright (c) 2014-2026 Alex Crichton
+hashbrown 0.17.1 - MIT OR Apache-2.0 - Copyright (c) 2016 Amanieu d'Antras
+uuid 1.26.1 - Apache-2.0 OR MIT - Copyright (c) 2014 The Rust Project Developers; Copyright (c) 2018 Ashley Mannix, Christopher Armstrong, Dylan DPC, Hunar Roop Kahlon
+dlmalloc 0.2.14 - MIT/Apache-2.0 - Copyright (c) 2014 Alex Crichton
+wasm-bindgen 0.2.129 and js-sys 0.3.106 - MIT OR Apache-2.0 - Copyright (c) 2014 Alex Crichton
+web-time 1.1.0 - MIT OR Apache-2.0 - Copyright (c) 2023 dAxpeDDa
+serde 1.0.229, serde_core 1.0.229, serde_json 1.0.151, itoa 1.0.18 - MIT OR Apache-2.0 - their MIT licence files carry no copyright line (Erick Tryzelaar and David Tolnay are the authors)
+Rust standard library (core, alloc, std; rustc 1.100.0) - MIT OR Apache-2.0 - The Rust Project Developers
+
+MIT licence text (applies to the MIT-licensed crates above, each with its own copyright line from the list):
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+encoding_rs: BSD-3-Clause licence of the WHATWG data
+Copyright © WHATWG (Apple, Google, Mozilla, Microsoft).
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+ list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+ this list of conditions and the following disclaimer in the documentation
+ and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+ contributors may be used to endorse or promote products derived from
+ this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
