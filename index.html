@@ -251,6 +251,8 @@
   #tool-dxf .dx-shp{border-top:1px solid var(--line); padding:6px 0; font-size:14px} #tool-dxf .dx-shp:first-child{border-top:0}
   #tool-dxf .dx-seg{width:100%; border-collapse:collapse; font-size:12.5px; direction:ltr; margin-top:4px} #tool-dxf .dx-seg td{padding:3px 4px; border-top:1px solid var(--line); text-align:left}
   #tool-dxf .dx-draw .row input{padding:8px 10px}
+/* v6.7 iPhone: inputs under 16px make Safari zoom the page on focus; small delete buttons */
+@media (pointer:coarse){ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{ font-size:16px !important; } .del{ min-width:36px; min-height:36px; font-size:18px; } }
 </style>
 </head>
 <body class="at-home">
@@ -507,8 +509,11 @@
       <select id="of-src"><option value="dxf" selected>ملف رسمة DXF</option><option value="draw">شاشة الرسم (رسمة أوتوكاد)</option><option value="paste">أكتب أو ألصق الإحداثيات</option></select>
       <div id="of-src-dxf"><input type="file" id="of-file" accept=".dxf,.txt"><p class="hint"><span class="lng-ar" data-keep>بيتقرأ الخط المتعدد المقفول (LWPOLYLINE/POLYLINE). مستطيل مرسوم بـ 4 خطوط LINE منفصلة مش بيتقرأ، حوّله لـ بوليلاين.</span><span class="lng-en" data-keep>Closed polylines (LWPOLYLINE/POLYLINE) are read. A rectangle drawn as 4 separate LINEs is not read; convert it to a polyline.</span></p></div>
       <div id="of-src-draw" hidden><button class="btn ghost" type="button" id="of-from-draw"><span class="lng-ar" data-keep>خد الأشكال المقفولة من شاشة الرسم</span><span class="lng-en" data-keep>Take closed shapes from the drawing screen</span></button></div>
-      <div id="of-src-paste" hidden><textarea id="of-paste" rows="6" inputmode="decimal" placeholder="E N"></textarea><p class="hint"><span class="lng-ar" data-keep>كل قاعدة في مجموعة سطور: سطر لكل ركن «E N»، وسطر فاضي بين القاعدة والتانية.</span><span class="lng-en" data-keep>Each footing is a group of lines: one line per corner as "E N", and an empty line between footings.</span></p><button class="btn ghost" type="button" id="of-from-paste"><span class="lng-ar" data-keep>اقرأ الإحداثيات</span><span class="lng-en" data-keep>Read the coordinates</span></button></div>
+      <div id="of-src-paste" hidden><textarea id="of-paste" rows="6" dir="ltr" inputmode="decimal" placeholder="E N"></textarea><p class="hint"><span class="lng-ar" data-keep>كل قاعدة في مجموعة سطور: سطر لكل ركن «E N»، وسطر فاضي بين القاعدة والتانية.</span><span class="lng-en" data-keep>Each footing is a group of lines: one line per corner as "E N", and an empty line between footings.</span></p><button class="btn ghost" type="button" id="of-from-paste"><span class="lng-ar" data-keep>اقرأ الإحداثيات</span><span class="lng-en" data-keep>Read the coordinates</span></button></div>
       <p class="hint" id="of-src-st"></p>
+      <div id="of-layers" class="hint" hidden style="margin:6px 0"></div>
+      <label id="of-outer-box" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="of-outer" checked style="width:22px;height:22px;flex:none;margin:0"><span><span class="lng-ar" data-keep>الأشكال الخارجية بس (تجاهل أي شكل جوه شكل تاني، زي حديد التسليح جوه القاعدة)</span><span class="lng-en" data-keep>Outer shapes only (ignore any shape inside another shape, such as the steel inside a footing)</span></span></label>
+      <div id="of-first" class="hint" hidden style="margin:6px 0;padding:8px;border:1px solid #cbd5e1;border-radius:8px"></div>
       <div class="row"><div><label><span class="lng-ar" data-keep>مسافة الإزاحة</span><span class="lng-en" data-keep>Offset distance</span></label><input type="text" id="of-dist" inputmode="decimal" value="30"></div><div><label><span class="lng-ar" data-keep>الوحدة</span><span class="lng-en" data-keep>Unit</span></label><select id="of-unit"><option value="cm" selected>سم</option><option value="m">متر</option></select></div></div>
       <div class="row"><div><label><span class="lng-ar" data-keep>الاتجاه</span><span class="lng-en" data-keep>Side</span></label><select id="of-side"><option value="out">لبره (خارج القاعدة)</option><option value="in">لجوه (داخل القاعدة)</option></select></div><div><label><span class="lng-ar" data-keep>رقم أول نقطة</span><span class="lng-en" data-keep>First point number</span></label><input type="text" id="of-no" inputmode="numeric" value="201"></div></div>
       <div class="row"><div><label><span class="lng-ar" data-keep>ركن البداية</span><span class="lng-en" data-keep>Start corner</span></label><select id="of-start"><option value="ne" selected>أعلى اليمين</option><option value="nw">أعلى اليسار</option><option value="sw">أسفل اليسار</option><option value="se">أسفل اليمين</option><option value="first">أول ركن في الرسمة</option></select></div><div><label><span class="lng-ar" data-keep>اتجاه الترقيم</span><span class="lng-en" data-keep>Numbering direction</span></label><select id="of-dir"><option value="ccw" selected>عكس الساعة</option><option value="cw">مع الساعة</option></select></div></div>
@@ -3022,11 +3027,68 @@ const MasahEngine = (() => {
     return ['Point #,Easting,Northing'].concat(points.map(p=>p.no+','+f4(p.E)+','+f4(p.N))).join('\r\n')+'\r\n';
   }
   function ringsFromDxf(text){
-    const r=dxfParse(text); const rings=[]; let skipped=0;
-    (r.polylines||[]).forEach(pl=>{ const v=pl.pts.map(p=>({x:p.E,y:p.N})); if(v.length<3){ skipped++; return; } const a=v[0], b=v[v.length-1]; if(!pl.closed && Math.hypot(a.x-b.x,a.y-b.y)>1e-6){ skipped++; return; } rings.push(v); });
-    return { rings, skipped };
+    // v6.7: يقرأ قسم ENTITIES بس (الرسم الفعلي). أشكال تعريفات البلوكات (BLOCKS) مش بتتقرا لوحدها لأنها بإحداثيات محلية، لكن كل INSERT موجود في الرسم بيتفرد بمكانه ودورانه ومقياسه.
+    const raw=String(text).split(/\r\n|\r|\n/); const pairs=[];
+    for(let i=0;i+1<raw.length;i+=2){ const c=parseInt(raw[i].trim(),10); if(isNaN(c)) continue; pairs.push([c,raw[i+1].trim()]); }
+    const hasSec=pairs.some(q=>q[0]===0&&q[1]==='SECTION');
+    let sec=hasSec?null:'ENTITIES'; const ents=[]; let cur=null;
+    const flush=()=>{ if(cur){ if(cur.type!=='SECTION'&&cur.type!=='ENDSEC'&&cur.type!=='EOF') ents.push(cur); cur=null; } };
+    for(let i=0;i<pairs.length;i++){ const [c,v]=pairs[i];
+      if(c===0){ flush();
+        if(v==='SECTION'){ const n=pairs[i+1]; sec=(n&&n[0]===2)?n[1]:null; i++; continue; }
+        if(v==='ENDSEC'){ sec=hasSec?null:sec; continue; }
+        cur={type:v,sec,g:[]}; continue; }
+      if(cur) cur.g.push([c,v]); }
+    flush();
+    const num=(g,code,d)=>{ const f=g.find(x=>x[0]===code); const n=f?parseFloat(f[1]):NaN; return isFinite(n)?n:(d===undefined?NaN:d); };
+    const lay=g=>{ const f=g.find(x=>x[0]===8); return f?f[1]:'0'; };
+    const shapes=[]; const blocks={}; const topIns=[]; let pl=null, curBlk=null;
+    ents.forEach(e=>{
+      if(e.type==='BLOCK'){ const nf=e.g.find(q=>q[0]===2); curBlk=nf?nf[1]:null; if(curBlk) blocks[curBlk]={bx:num(e.g,10,0),by:num(e.g,20,0),shapes:[],ins:[]}; pl=null; return; }
+      if(e.type==='ENDBLK'){ curBlk=null; pl=null; return; }
+      const inB = e.sec==='BLOCKS' && curBlk && blocks[curBlk];
+      if(e.type==='LWPOLYLINE'){ const v=[]; let x=null; e.g.forEach(([c,val])=>{ if(c===10) x=parseFloat(val); else if(c===20&&x!=null){ v.push({x:x,y:parseFloat(val)}); x=null; } }); const s={sec:e.sec,layer:lay(e.g),closed:((num(e.g,70,0))&1)===1,v}; shapes.push(s); if(inB) blocks[curBlk].shapes.push(s); pl=null; }
+      else if(e.type==='POLYLINE'){ pl={sec:e.sec,layer:lay(e.g),closed:((num(e.g,70,0))&1)===1,v:[]}; shapes.push(pl); if(inB) blocks[curBlk].shapes.push(pl); }
+      else if(e.type==='VERTEX'&&pl){ const x=num(e.g,10),y=num(e.g,20); if(isFinite(x)&&isFinite(y)) pl.v.push({x,y}); }
+      else if(e.type==='SEQEND'){ pl=null; }
+      else if(e.type==='INSERT'){ const nf=e.g.find(q=>q[0]===2); const ins={name:nf?nf[1]:'',layer:lay(e.g),x:num(e.g,10,0),y:num(e.g,20,0),sx:num(e.g,41,1),sy:num(e.g,42,1),rot:num(e.g,50,0),cols:num(e.g,70,1),rows:num(e.g,71,1),flip:num(e.g,230,1)<0};
+        if(e.sec==='ENTITIES') topIns.push(ins); else if(inB) blocks[curBlk].ins.push(ins); }
+    });
+    const okRing=s=>{ const v=s.v; return v.length>=3 && (s.closed || Math.hypot(v[0].x-v[v.length-1].x,v[0].y-v[v.length-1].y)<=1e-6); };
+    const rings=[], ringLayers=[], layers={}, fromIns={}; let skipped=0, ignoredBlocks=0, insShapes=0, insUnsup=0, insMissing=0;
+    // شكل جوه بلوك (إحداثيات البلوك ناقص نقطة الأساس) مع تحويل INSERT
+    const expand=(name,depth)=>{ const B=blocks[name]; if(!B) return null; const out=[];
+      B.shapes.forEach(s=>{ if(okRing(s)) out.push({layer:s.layer,v:s.v.map(p=>({x:p.x-B.bx,y:p.y-B.by}))}); });
+      if(depth<4) B.ins.forEach(n=>{ const r=placeIns(n,depth+1); if(r) r.forEach(q=>out.push({layer:q.layer,v:q.v.map(p=>({x:p.x-B.bx,y:p.y-B.by}))})); });
+      return out; };
+    const placeIns=(n,depth)=>{ if(n.cols>1||n.rows>1){ insUnsup++; return null; } const sub=expand(n.name,depth); if(sub===null){ insMissing++; return null; }
+      const th=n.rot*Math.PI/180, cs=Math.cos(th), sn=Math.sin(th), sx=n.sx*(n.flip?-1:1), sy=n.sy;
+      return sub.map(s=>({layer:(s.layer==='0'?n.layer:s.layer),v:s.v.map(p=>({x:n.x+sx*p.x*cs-sy*p.y*sn, y:n.y+sx*p.x*sn+sy*p.y*cs}))})); };
+    shapes.forEach(s=>{
+      if(s.sec==='BLOCKS'){ if(okRing(s)) ignoredBlocks++; return; }
+      if(s.sec!=='ENTITIES') return;
+      if(!okRing(s)){ skipped++; return; }
+      rings.push(s.v); ringLayers.push(s.layer); layers[s.layer]=(layers[s.layer]||0)+1; });
+    topIns.forEach(n=>{ const r=placeIns(n,0); if(!r) return; r.forEach(q=>{ rings.push(q.v); ringLayers.push(q.layer); layers[q.layer]=(layers[q.layer]||0)+1; fromIns[q.layer]=(fromIns[q.layer]||0)+1; insShapes++; }); });
+    return { rings, skipped, ringLayers, layers, fromIns, ignoredBlocks, inserts:topIns.length, insShapes, insUnsup, insMissing };
   }
-  return { coordClose, coordPolygon, curveElements, curveStations, sectionAreas, endAreaVolumes, prismoidal, get FEDDAN_M2(){return FEDDAN_M2;}, dxfExport, dxfParse, csvParse, csvSafeCell, xlsxBuild, zipStore, crc32, xmlEsc, get QIRAT_M2(){return QIRAT_M2;}, get SAHM_M2(){return SAHM_M2;}, UNITS, escHtml, setFeddan, parseDegrees, dmsRound, traverseChecks, gridInputCheck, pointsQuality, polygonArea, heronArea, triangleValid, sidesQuadArea, sidesTriangleArea, sidesFanArea, triFlat, polyConvex, orientPlot, azimuthOf, compassIdx, COMPASS8, perimeter, forward, inverse, toDMS, formatDMS, toEgyptian, convertArea, leveling, latLonToLocal, GRIDS, tmForward, tmInverse, gridToWgs84, wgs84ToGrid, distanceM, bearingDeg, meanFix, sdr33Record, sdr33Export, sdr33Parse, csvExport, hiFromBS, requiredReading, levelFromReading, cutFill, changePoint, normAz, traverse, polygonDetails, segmentsProperlyIntersect, parseAngle, dmsToDeg, formatDMSp, gridToDMS, delaunay, makeSurface, surfaceZ, prismVolumes, earthwork, prepBoundary, parsePolygonText, splitSign, parsePointsText, curvRefr, riseFall, levelMisclosure, allowableMisclosureMm, levelAdjust, reciprocalLeveling, backsightAzimuth, turnAngle, resection, heightResection, mlm, lineSetOut, pointToLine, arcFromChord, arcSetOut, offsetRing, offsetFootings, sdr33Offset, csvOffset, ringsFromDxf };
+  function outerRings(rings){
+    // الشكل الجواني (جوه شكل تاني بالكامل) بيتحسب جواني. أشكال متطابقة: الأول بس بيفضل.
+    const n=rings.length, area=r=>{ let a=0; for(let i=0;i<r.length;i++){ const p=r[i],q=r[(i+1)%r.length]; a+=p.x*q.y-q.x*p.y; } return Math.abs(a)/2; };
+    const bb=rings.map(r=>{ let x0=1/0,x1=-1/0,y0=1/0,y1=-1/0; r.forEach(p=>{ x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y); }); return [x0,x1,y0,y1]; });
+    const ar=rings.map(area);
+    const onSeg=(p,a,b)=>{ const dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy; let t=L?((p.x-a.x)*dx+(p.y-a.y)*dy)/L:0; t=Math.max(0,Math.min(1,t)); return Math.hypot(p.x-(a.x+t*dx),p.y-(a.y+t*dy))<1e-6; };
+    const inside=(p,R)=>{ let c=false; for(let i=0,j=R.length-1;i<R.length;j=i++){ const a=R[i],b=R[j]; if(onSeg(p,a,b)) return true; if(((a.y>p.y)!==(b.y>p.y)) && (p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)) c=!c; } return c; };
+    const inner=new Array(n).fill(false);
+    for(let i=0;i<n;i++){ for(let j=0;j<n&&!inner[i];j++){ if(i===j) continue;
+      const bi=bb[i], bj=bb[j]; if(bi[0]<bj[0]-1e-6||bi[1]>bj[1]+1e-6||bi[2]<bj[2]-1e-6||bi[3]>bj[3]+1e-6) continue;
+      const same=Math.abs(ar[i]-ar[j])<=1e-9*Math.max(1,ar[j]);
+      if(same){ if(j>i) continue; } else if(ar[i]>ar[j]) continue;
+      if(rings[i].every(p=>inside(p,rings[j]))) inner[i]=true; } }
+    const outer=[], inn=[]; inner.forEach((f,i)=>(f?inn:outer).push(i));
+    return { outer, inner:inn };
+  }
+  return { coordClose, coordPolygon, curveElements, curveStations, sectionAreas, endAreaVolumes, prismoidal, get FEDDAN_M2(){return FEDDAN_M2;}, dxfExport, dxfParse, csvParse, csvSafeCell, xlsxBuild, zipStore, crc32, xmlEsc, get QIRAT_M2(){return QIRAT_M2;}, get SAHM_M2(){return SAHM_M2;}, UNITS, escHtml, setFeddan, parseDegrees, dmsRound, traverseChecks, gridInputCheck, pointsQuality, polygonArea, heronArea, triangleValid, sidesQuadArea, sidesTriangleArea, sidesFanArea, triFlat, polyConvex, orientPlot, azimuthOf, compassIdx, COMPASS8, perimeter, forward, inverse, toDMS, formatDMS, toEgyptian, convertArea, leveling, latLonToLocal, GRIDS, tmForward, tmInverse, gridToWgs84, wgs84ToGrid, distanceM, bearingDeg, meanFix, sdr33Record, sdr33Export, sdr33Parse, csvExport, hiFromBS, requiredReading, levelFromReading, cutFill, changePoint, normAz, traverse, polygonDetails, segmentsProperlyIntersect, parseAngle, dmsToDeg, formatDMSp, gridToDMS, delaunay, makeSurface, surfaceZ, prismVolumes, earthwork, prepBoundary, parsePolygonText, splitSign, parsePointsText, curvRefr, riseFall, levelMisclosure, allowableMisclosureMm, levelAdjust, reciprocalLeveling, backsightAzimuth, turnAngle, resection, heightResection, mlm, lineSetOut, pointToLine, arcFromChord, arcSetOut, offsetRing, offsetFootings, sdr33Offset, csvOffset, ringsFromDxf, outerRings };
 })();
 /*ENGINE-END*/
 
@@ -4160,8 +4222,43 @@ $('st-cp').addEventListener('click', ()=>{
     if(cfv===null||ffv===null){ showErr('ew-err',AE('المعاملين لازم يكونوا رقم أكبر من صفر (مثلاً 1.20) أو سيبهم فاضيين.','The factors must be numbers above zero (for example 1.20), or leave them empty.')); return; }
     cfg.cutFactor=cfv; cfg.fillFactor=ffv; cfg.keepOutliers=$('ew-keepout').checked;
     if($('ew-poly').value.trim()){ const PP=E.parsePolygonText($('ew-poly').value); if(PP.bad.length){ showErr('ew-err',AE('أسطر غير مفهومة في الحدود: '+PP.bad.slice(0,5).join('، '),'Unreadable boundary lines: '+PP.bad.slice(0,5).join(', '))); return; } cfg.boundary=PP.pts; }
-    let r;
-    try{ r = E.earthwork(cfg); }catch(e){ showErr('ew-err', e.message); return; }
+    let r, limNote=null;
+    const typedLim=(typeof maxEdge==='number'&&maxEdge>0)?maxEdge:null;
+    const runEw=me=>{ cfg.maxEdge=me; return E.earthwork(cfg); };
+    try{ r = runEw(maxEdge); }catch(e){
+      const small=/أقصر من اللازم/.test(e.message) || (typedLim!==null&&/لا توجد منطقة مشتركة/.test(e.message));
+      if(!small){
+        if(/يحتاج 3 نقاط/.test(e.message)){
+          const isB = /الثاني|بعد الحفر/.test(e.message);
+          const pts = isB ? cfg.after : A.pts, n = pts.length;
+          const u = new Set(pts.map(p=>p.x.toFixed(4)+'|'+p.y.toFixed(4))).size;
+          const nmAr = isB ? 'السطح الثاني (بعد الحفر)' : (cfg.mode==='level' ? 'السطح (الطبيعة)' : 'السطح الأول (الطبيعة)');
+          const nmEn = isB ? 'Surface 2 (after dig)' : (cfg.mode==='level' ? 'The surface (natural ground)' : 'Surface 1 (natural ground)');
+          const st = n===0 ? $(isB?'ew-sb':'ew-sa').textContent.trim() : '';
+          let ar, en;
+          if(n===0){
+            ar='الخانة فاضية: مفيش ولا نقطة اتقرت. يا إما الملف ما اتحملش، يا إما الصفحة اتعمل لها تحديث فالملفات اتمسحت. اختار الملف تاني أو الصق النقاط.';
+            en='The box is empty: 0 points were read. Either the file was not loaded or the page was reloaded and the files were cleared. Choose the file again or paste the points.';
+          } else if(n<3){
+            ar='اتقرا '+n+' نقطة بس. لازم 3 نقاط على الأقل. راجع إن الملف ملف نقاط (اسم E N Z أو E N Z) وإن الفاصل مسافة أو فاصلة.';
+            en='Only '+n+' point(s) were read. At least 3 are needed. Check that the file is a points file (name E N Z, or E N Z) with spaces or commas between columns.';
+          } else if(u<3){
+            ar='اتقرا '+n+' نقطة لكن بعد دمج المكرر (نفس E وN) فضل '+u+' بس. لازم 3 مواضع مختلفة.';
+            en=n+' points were read but after merging repeats (same E and N) only '+u+' remain. At least 3 different positions are needed.';
+          } else {
+            ar='اتقرا '+n+' نقطة ('+u+' موضع مختلف) لكن كلها على خط واحد تقريبًا فمفيش مثلث. اتأكد إن العمودين E وN مش متبدلين مع المنسوب Z، وإن الملف مش ملف تاني.';
+            en=n+' points were read ('+u+' different positions) but they all lie on one line, so no triangle can be made. Check that columns E and N are not mixed up with the level Z, and that this is the right file.';
+          }
+          showErr('ew-err', AE(nmAr+': '+ar+(st?' (الملف: '+st+')':'')+(cfg.mode==='surfaces'?' تأكد إن ملف الطبيعة في السطح الأول وملف بعد الحفر في السطح الثاني.':''), nmEn+': '+en+(st?' (file: '+st+')':'')+(cfg.mode==='surfaces'?' Make sure the natural-ground file is in Surface 1 and the after-dig file is in Surface 2.':'')));
+          return;
+        }
+        showErr('ew-err', e.message); return;
+      }
+      let usedMe=null;
+      for(const me of ['auto',0]){ if(me===maxEdge) continue; try{ r=runEw(me); usedMe=me; break; }catch(e2){} }
+      if(usedMe===null){ showErr('ew-err', typedLim!==null ? AE('الحد اللي كتبته ('+typedLim+' م) أصغر من المسافات بين النقاط، فمفيش مثلث اتكوّن. امسح الخانة (فاضي = تلقائي) أو اكتب 0، وبعدين دوس احسب الكميات.','The limit you typed ('+typedLim+' m) is smaller than the distances between points, so no triangle was formed. Clear the box (empty = automatic) or type 0, then press Calculate.') : e.message); return; }
+      limNote = AE('الحد اللي كتبته'+(typedLim!==null?' ('+typedLim+' م)':'')+' كان أصغر من المسافات بين النقاط ومفيش مثلث بيفضل، فاتحسبت '+(usedMe==='auto'?'بالحد التلقائي ('+f2(r.bnd.a.limit)+' م)':'بدون حد (0)')+'. امسح الخانة لو عايز التلقائي دايمًا.','The limit you typed'+(typedLim!==null?' ('+typedLim+' m)':'')+' was smaller than the distances between points and left no triangle, so the result was calculated '+(usedMe==='auto'?'with the automatic limit ('+f2(r.bnd.a.limit)+' m)':'with no limit (0)')+'. Clear the box if you always want automatic.');
+    }
     const tw=[]; [['الأول',A.pts],['الثاني',cfg.mode!=='level'?cfg.after:[]]].forEach(([nm,pp])=>{ if(!pp.length) return; const q=E.pointsQuality(pp);
       if(q.conflicts.length) tw.push(AE('السطح '+nm+': نقاط بنفس الإحداثيات E N ومناسيب مختلفة (','Surface '+(nm==='الأول'?'1':'2')+': points with the same E N but different levels (')+q.conflicts.slice(0,3).map(c=>esc(c[0])+'/'+esc(c[1])).join(', ')+AE('). احذف المكرر أو صحّحه.','). Delete the duplicate or correct it.'));
       else if(q.dups.length) tw.push(AE('السطح '+nm+': نقاط مكررة بنفس E N (','Surface '+(nm==='الأول'?'1':'2')+': repeated points with the same E N (')+q.dups.slice(0,3).map(c=>esc(c[0])+'/'+esc(c[1])).join(', ')+').');
@@ -4171,6 +4268,7 @@ $('st-cp').addEventListener('click', ()=>{
       const ca = r.areaTotal/r.hullAfter;
       if(ca < 0.9) tw.push(AE('منطقة الحفر (حدود سطح بعد الحفر) '+f2(r.hullAfter)+' م²، ومفيش نقاط طبيعة تحتها في '+f2(r.hullAfter-r.areaTotal)+' م² منها ('+Math.round((1-ca)*100)+'%)، فالجزء ده مش محسوب. الكميات بتتحسب جوه منطقة الحفر بس، ومنسوب الطبيعة من ملف الطبيعة. راجع إن الملفين لنفس الموقع ونفس نظام الإحداثيات، أو زوّد نقاط الطبيعة تحت منطقة الحفر.','Dug area (outline of the after-excavation surface): '+f2(r.hullAfter)+' m². There are no natural-ground points under '+f2(r.hullAfter-r.areaTotal)+' m² of it ('+Math.round((1-ca)*100)+'%), so that part is not counted. Quantities are computed only inside the dug area, with ground levels read from the natural-ground file. Check that both files are for the same site and coordinate system, or add natural-ground points under the dug area.'));
     }
+    if(limNote) tw.unshift(limNote);
     $('ew-warn').innerHTML = tw.map(t=>'<div class="err show" style="display:block;margin-top:8px">⚠ '+t+'</div>').join('');
     $('ew-cut').textContent = 'حفر: '+f2(r.cut)+' م³';
     $('ew-fill').textContent = 'ردم: '+f2(r.fill)+' م³';
@@ -7117,12 +7215,34 @@ const PDFDXF=(function(){
   const BB=(a,e)=>'<span class="lng-ar" data-keep>'+a+'</span><span class="lng-en" data-keep>'+e+'</span>';
   let RINGS=[], RES=null, META=null;
   function srcSwitch(){ const v=$('of-src').value; $('of-src-dxf').hidden=v!=='dxf'; $('of-src-draw').hidden=v!=='draw'; $('of-src-paste').hidden=v!=='paste'; }
-  function setRings(r,msg){ RINGS=r; $('of-src-st').innerHTML=msg; }
-  $('of-src').addEventListener('change',srcSwitch);
+  let DXFR=null, USEDR=[], INNERN=0;
+  function refreshUsed(){ USEDR=RINGS; INNERN=0; if(RINGS.length&&$('of-outer')&&$('of-outer').checked){ const o=E.outerRings(RINGS); USEDR=o.outer.map(i=>RINGS[i]); INNERN=o.inner.length; } }
+  function setRings(r,msg){ RINGS=r; DXFR=null; const b=$('of-layers'); if(b) b.hidden=true; $('of-src-st').innerHTML=msg; showFirst(); }
+  function showFirst(){
+    const el=$('of-first'); if(!el) return; refreshUsed(); if(!USEDR.length){ el.hidden=true; return; }
+    let x0=1/0,x1=-1/0,y0=1/0,y1=-1/0; USEDR.forEach(g=>g.forEach(p=>{ x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y); }));
+    const a=USEDR[0][0]; const f=v=>(Math.round(v*1000)/1000).toFixed(3);
+    el.hidden=false; el.innerHTML='<b>'+USEDR.length+BB(' شكل خارجي هيتحسبوا · ',' outer shapes will be used · ')+INNERN+BB(' شكل جواني اتجاهل','  inner shapes ignored')+'</b><br><b>'+BB('أول ركن في أول شكل (للمراجعة قبل الحساب):','First corner of the first shape (check before calculating):')+'</b><br><bdi dir="ltr">N '+f(a.y)+' &nbsp; E '+f(a.x)+'</bdi><br>'+BB('حدود كل الأشكال:','Extent of all shapes:')+' <bdi dir="ltr">N '+f(y0)+' → '+f(y1)+' &nbsp; E '+f(x0)+' → '+f(x1)+'</bdi>';
+  }
+  function applyLayers(){
+    if(!DXFR) return; const on={}; document.querySelectorAll('#of-layers input[type=checkbox]').forEach(c=>{ on[c.getAttribute('data-layer')]=c.checked; });
+    const rr=DXFR.rings.filter((g,i)=>on[DXFR.ringLayers[i]]);
+    RINGS=rr; const r=DXFR;
+    $('of-src-st').innerHTML=BB('اتقرا '+rr.length+' شكل مقفول من الرسم الفعلي (من '+r.rings.length+')'+(r.skipped?' · '+r.skipped+' خط اتجاهل: مش مقفول أو أقل من 3 أركان':'')+(r.insShapes?' · '+r.insShapes+' شكل اتفرد من بلوكات موجودة في الرسم (بمكانها ودورانها)':'')+(r.ignoredBlocks?' · '+r.ignoredBlocks+' شكل جوه تعريفات بلوكات ما اتقراش لوحده (إحداثيات محلية)':'')+(r.insUnsup?' · '+r.insUnsup+' بلوك مصفوفة (MINSERT) مش مدعوم':'')+(r.insMissing?' · '+r.insMissing+' بلوك اسمه مش موجود':'')+'.','Read '+rr.length+' closed shapes from the actual drawing (of '+r.rings.length+')'+(r.skipped?' · '+r.skipped+' lines ignored: not closed or fewer than 3 corners':'')+(r.insShapes?' · '+r.insShapes+' shapes expanded from blocks placed in the drawing (at their position and rotation)':'')+(r.ignoredBlocks?' · '+r.ignoredBlocks+' shapes inside block definitions not read on their own (local coordinates)':'')+(r.insUnsup?' · '+r.insUnsup+' array blocks (MINSERT) not supported':'')+(r.insMissing?' · '+r.insMissing+' blocks with missing definition':'')+'.');
+    showFirst();
+  }
+  function buildLayers(r){
+    const box=$('of-layers'); box.innerHTML=''; const names=Object.keys(r.layers).sort((a,b)=>r.layers[b]-r.layers[a]);
+    const h=document.createElement('div'); h.innerHTML='<b>'+BB('الطبقات (Layers): علّم اللي عايزه بس','Layers: tick only the ones you want')+'</b>'; box.appendChild(h);
+    names.forEach(n=>{ const l=document.createElement('label'); l.style.cssText='display:flex;gap:8px;align-items:center;margin:4px 0'; const c=document.createElement('input'); c.type='checkbox'; c.checked=true; c.style.cssText='width:22px;height:22px;flex:none;margin:0'; c.setAttribute('data-layer',n); c.addEventListener('change',applyLayers);
+      const s=document.createElement('span'); s.dir='ltr'; s.style.cssText='flex:1;text-align:start;white-space:nowrap'; const k=(r.fromIns&&r.fromIns[n])||0; s.textContent=n+'  ('+r.layers[n]+(k?' = '+(r.layers[n]-k)+' + '+k+' INSERT':'')+')'; l.appendChild(c); l.appendChild(s); box.appendChild(l); });
+    box.hidden=!names.length;
+  }
+  $('of-src').addEventListener('change',srcSwitch); $('of-outer').addEventListener('change',()=>{ if(DXFR) applyLayers(); else showFirst(); });
   $('of-file').addEventListener('change',()=>{
     const f=$('of-file').files[0]; if(!f) return; const rd=new FileReader();
     rd.onload=()=>{ let r; try{ r=E.ringsFromDxf(String(rd.result)); }catch(e){ setRings([],BB('⚠ ملف DXF مش مفهوم.','⚠ Cannot read this DXF.')); return; }
-      setRings(r.rings,BB('اتقرا '+r.rings.length+' شكل مقفول من الملف'+(r.skipped?' (و'+r.skipped+' خط اتجاهل: مش مقفول أو أقل من 3 أركان)':'')+'.','Read '+r.rings.length+' closed shapes from the file'+(r.skipped?' ('+r.skipped+' lines ignored: not closed or fewer than 3 corners)':'')+'.')); };
+      DXFR=r; buildLayers(r); applyLayers(); };
     rd.readAsText(f);
   });
   $('of-from-draw').addEventListener('click',()=>{
@@ -7133,17 +7253,17 @@ const PDFDXF=(function(){
   });
   $('of-from-paste').addEventListener('click',()=>{
     const blocks=$('of-paste').value.split(/\r?\n\s*\r?\n/); const rings=[]; let bad=0;
-    blocks.forEach(b=>{ const pts=[]; b.split(/\r?\n/).forEach(l=>{ const t=l.trim(); if(!t) return; const m=t.split(/[\s,;]+/).map(num); if(m.length>=2&&isFinite(m[0])&&isFinite(m[1])) pts.push({x:m[0],y:m[1]}); else bad++; }); if(pts.length>=3) rings.push(pts); else if(pts.length) bad++; });
+    blocks.forEach(b=>{ const pts=[]; b.split(/\r?\n/).forEach(l=>{ const t=l.trim(); if(!t) return; const ws=t.split(/\s+/).filter(Boolean); const m=(ws.length>=2&&!/;|,(\s|$)/.test(t))?ws.map(num):t.split(/[\s,;]+/).filter(Boolean).map(num); if(m.length>=2&&isFinite(m[0])&&isFinite(m[1])) pts.push({x:m[0],y:m[1]}); else bad++; }); if(pts.length>=3) rings.push(pts); else if(pts.length) bad++; });
     setRings(rings,BB('اتقرا '+rings.length+' شكل'+(bad?' ('+bad+' سطر أو شكل اتجاهل)':'')+'.','Read '+rings.length+' shapes'+(bad?' ('+bad+' lines or shapes ignored)':'')+'.'));
   });
   function err(a,e){ const x=$('of-err'); x.innerHTML=BB(a,e); x.classList.add('show'); $('of-res').classList.remove('show'); }
   $('of-go').addEventListener('click',()=>{
     $('of-err').classList.remove('show'); $('of-res').classList.remove('show');
-    if(!RINGS.length){ err('⚠ مفيش أشكال متقرية لسه. اختار المصدر واقرأ الأشكال الأول.','⚠ No shapes were read yet. Choose the source and read the shapes first.'); return; }
+    refreshUsed(); if(!USEDR.length){ err('⚠ مفيش أشكال متقرية لسه. اختار المصدر واقرأ الأشكال الأول.','⚠ No shapes were read yet. Choose the source and read the shapes first.'); return; }
     const dv=num($('of-dist').value); if(!isFinite(dv)||dv<=0){ err('⚠ مسافة الإزاحة لازم تكون رقم أكبر من صفر.','⚠ The offset distance must be a number greater than zero.'); return; }
     const sn=num($('of-no').value); if(!isFinite(sn)||sn<0||Math.round(sn)!==sn){ err('⚠ رقم أول نقطة لازم يكون رقم صحيح.','⚠ The first point number must be a whole number.'); return; }
     const unit=$('of-unit').value, dm=unit==='cm'?dv/100:dv, inward=$('of-side').value==='in';
-    let r; try{ r=E.offsetFootings(RINGS,{dist:inward?-dm:dm,startNo:sn,start:$('of-start').value,dir:$('of-dir').value,order:$('of-order').value}); }catch(e){ err('⚠ '+e.message,'⚠ The offset could not be calculated.'); return; }
+    let r; try{ r=E.offsetFootings(USEDR,{dist:inward?-dm:dm,startNo:sn,start:$('of-start').value,dir:$('of-dir').value,order:$('of-order').value}); }catch(e){ err('⚠ '+e.message,'⚠ The offset could not be calculated.'); return; }
     RES=r; META={dv,unit,dm,inward};
     const ut=unit==='cm'?BB('سم','cm'):BB('متر','m');
     $('of-sum').innerHTML='<b>'+BB('الإزاحة: ','Offset: ')+dv+' '+ut+'</b> ('+dm.toFixed(3)+' '+BB('م','m')+') '+(inward?BB('لجوه','inward'):BB('لبره','outward'))+'<br>'+BB(r.items.length+' قاعدة، '+r.points.length+' نقطة، من رقم '+(r.points.length?r.points[0].no:'-')+' إلى '+(r.points.length?r.points[r.points.length-1].no:'-'),r.items.length+' footings, '+r.points.length+' points, from no. '+(r.points.length?r.points[0].no:'-')+' to '+(r.points.length?r.points[r.points.length-1].no:'-'));
@@ -7151,8 +7271,8 @@ const PDFDXF=(function(){
     if(r.skipped.length) w+='<p class="hint" style="color:#b00020">'+BB('⚠ '+r.skipped.length+' قاعدة ما اتحسبتش (الإزاحة بتقفلها أو بتتقاطع أو الشكل مش سليم)، ومفيش نقاط غلط اتطلعت ليها. رقم القاعدة في الملف: '+r.skipped.slice(0,20).map(x=>x.src+1).join('، ')+(r.skipped.length>20?' ...':''),'⚠ '+r.skipped.length+' footings were not calculated (the offset collapses or crosses itself, or the shape is invalid); no wrong points were produced for them. Footing no. in the file: '+r.skipped.slice(0,20).map(x=>x.src+1).join(', ')+(r.skipped.length>20?' ...':''))+'</p>';
     if(r.warnings.length) w+='<p class="hint" style="color:#b36b00">'+BB('تنبيه: '+r.warnings.length+' قاعدة فيها ركن حاد جدا (الركن الجديد بعيد عن الأصلي أكتر من 4 أضعاف المسافة). راجعها.','Note: '+r.warnings.length+' footings have a very sharp corner (the new corner is more than 4 times the offset away from the original). Check them.')+'</p>';
     $('of-warn').innerHTML=w;
-    const rows=r.points.slice(0,300).map(p=>'<tr><td>'+p.footing+'</td><td>'+p.no+'</td><td>'+p.E.toFixed(4)+'</td><td>'+p.N.toFixed(4)+'</td></tr>').join('');
-    $('of-tbl').innerHTML='<tr><th>'+BB('قاعدة','Footing')+'</th><th>Point #</th><th>Easting</th><th>Northing</th></tr>'+rows+(r.points.length>300?'<tr><td colspan="4">'+BB('... أول 300 نقطة معروضة. الملفات فيها كل النقاط.','... first 300 points shown. The files contain all points.')+'</td></tr>':'');
+    const rows=r.points.slice(0,300).map(p=>'<tr><td dir="ltr">'+p.footing+'</td><td dir="ltr">'+p.no+'</td><td dir="ltr">'+p.N.toFixed(4)+'</td><td dir="ltr">'+p.E.toFixed(4)+'</td></tr>').join('');
+    $('of-tbl').innerHTML='<tr><th>'+BB('قاعدة','Footing')+'</th><th dir="ltr">Point #</th><th dir="ltr">Northing</th><th dir="ltr">Easting</th></tr>'+rows+(r.points.length>300?'<tr><td colspan="4">'+BB('... أول 300 نقطة معروضة. الملفات فيها كل النقاط.','... first 300 points shown. The files contain all points.')+'</td></tr>':'');
     $('of-pv-n').value=1; $('of-res').classList.add('show'); preview();
   });
   function preview(){
